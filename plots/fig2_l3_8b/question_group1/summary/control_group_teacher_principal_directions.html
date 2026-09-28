@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Teacher Reasoning Trajectories | group_03 | principal directions</title>
+  <script src="../_assets/plotly.min.js"></script>
+</head>
+<body style="margin:0; background:#ffffff;">
+  
+    <div style="padding: 12px 16px; border-bottom: 1px solid #ddd; font-family: sans-serif; display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+      <label for="chain-highlight-input"><strong>Highlight Task ID:</strong></label>
+      <input id="chain-highlight-input" type="text" inputmode="numeric" placeholder="e.g. 12" style="padding:6px 8px; min-width:120px; border:1px solid #bbb; border-radius:4px;" />
+      <button id="chain-highlight-apply" type="button" style="padding:6px 12px;">Highlight</button>
+      <button id="chain-highlight-clear" type="button" style="padding:6px 12px;">Clear</button>
+      <span id="chain-highlight-status" style="color:#555;">Matches the task_id shown in hover text.</span>
+    </div>
+    <div style="padding: 10px 16px; border-bottom: 1px solid #ddd; font-family: sans-serif; display:flex; flex-direction:column; gap:6px;">
+      <div><strong>PCA explained variance:</strong> PC1=6.46%, PC2=6.02%, PC3=5.30% | cumulative=17.79% | fit points: 376</div><div><strong>Teacher first-segment pairwise angle mean (high-dim):</strong> 83.70° | valid chains: 9 | pairs: 36</div><div><strong>Teacher principal-direction pairwise angle mean (high-dim):</strong> 78.74° | valid chains: 9 | pairs: 36</div><div><strong>Teacher principal-direction mean resultant length (high-dim, length-weighted):</strong> 0.5281 | valid chains: 9</div>
+    </div>
+    
+    
+  <div id="plot" style="width:100%; height:85vh;"></div>
+  
+  <script>
+    const data = [{"type": "scatter3d", "mode": "lines", "name": "task_20_teacher_principal_direction", "showlegend": false, "hoverinfo": "skip", "line": {"color": "#16a34a", "width": 5}, "meta": {"task_id": 20, "chain_role": "teacher", "trace_role": "principal_direction"}, "x": [-21.119970321655273, -22.028947830200195], "y": [-16.127492904663086, -17.716045379638672], "z": [-0.6421878933906555, 1.0439414978027344]}, {"type": "cone", "name": "task_20_teacher_principal_direction", "showlegend": false, "hoverinfo": "skip", "showscale": false, "colorscale": [[0.0, "#16a34a"], [1.0, "#16a34a"]], "cmin": 0.0, "cmax": 1.0, "anchor": "tip", "sizemode": "absolute", "sizeref": 1.6407566583683715, "x": [-22.028947830200195], "y": [-17.716045379638672], "z": [1.0439414978027344], "u": [-0.3652671277523041], "v": [-0.638350248336792], "w": [0.6775609254837036], "meta": {"task_id": 20, "chain_role": "teacher", "trace_role": "principal_direction"}}, {"type": "scatter3d", "mode": "lines", "name": "task_21_teacher_principal_direction", "showlegend": false, "hoverinfo": "skip", "line": {"color": "#16a34a", "width": 5}, "meta": {"task_id": 21, "chain_role": "teacher", "trace_role": "principal_direction"}, "x": [-8.720378875732422, -10.794465065002441], "y": [-7.5209760665893555, -15.733566284179688], "z": [-12.900880813598633, -12.64104175567627]}, {"type": "cone", "name": "task_21_teacher_principal_direction", "showlegend": false, "hoverinfo": "skip", "showscale": false, "colorscale": [[0.0, "#16a34a"], [1.0, "#16a34a"]], "cmin": 0.0, "cmax": 1.0, "anchor": "tip", "sizemode": "absolute", "sizeref": 1.9500000000000002, "x": [-10.794465065002441], "y": [-15.733566284179688], "z": [-12.64104175567627], "u": [-0.2447463721036911], "v": [-0.9691022634506226], "w": [0.030661534518003464], "meta": {"task_id": 21, "chain_role": "teacher", "trace_role": "principal_direction"}}, {"type": "scatter3d", "mode": "lines", "name": "task_22_teacher_principal_direction", "showlegend": false, "hoverinfo": "skip", "line": {"color": "#16a34a", "width": 5}, "meta": {"task_id": 22, "chain_role": "teacher", "trace_role": "principal_direction"}, "x": [8.264261245727539, 8.793312072753906], "y": [9.144793510437012, 6.306787490844727], "z": [-7.587037086486816, -5.4457173347473145]}, {"type": "cone", "name": "task_22_teacher_principal_direction", "showlegend": false, "hoverinfo": "skip", "showscale": false, "colorscale": [[0.0, "#16a34a"], [1.0, "#16a34a"]], "cmin": 0.0, "cmax": 1.0, "anchor": "tip", "sizemode": "absolute", "sizeref": 1.790256340823775, "x": [8.793312072753906], "y": [6.306787490844727], "z": [-5.4457173347473145], "u": [0.1471891701221466], "v": [-0.78957200050354], "w": [0.5957443714141846], "meta": {"task_id": 22, "chain_role": "teacher", "trace_role": "principal_direction"}}, {"type": "scatter3d", "mode": "lines", "name": "task_23_teacher_principal_direction", "showlegend": false, "hoverinfo": "skip", "line": {"color": "#16a34a", "width": 5}, "meta": {"task_id": 23, "chain_role": "teacher", "trace_role": "principal_direction"}, "x": [17.12091827392578, 17.45448112487793], "y": [-0.1325521320104599, -0.782008707523346], "z": [-5.060204982757568, -2.4550957679748535]}, {"type": "cone", "name": "task_23_teacher_principal_direction", "showlegend": false, "hoverinfo": "skip", "showscale": false, "colorscale": [[0.0, "#16a34a"], [1.0, "#16a34a"]], "cmin": 0.0, "cmax": 1.0, "anchor": "tip", "sizemode": "absolute", "sizeref": 1.6723726891265296, "x": [17.45448112487793], "y": [-0.782008707523346], "z": [-2.4550957679748535], "u": [0.12329130619764328], "v": [-0.2400517612695694], "w": [0.9628989696502686], "meta": {"task_id": 23, "chain_role": "teacher", "trace_role": "principal_direction"}}, {"type": "scatter3d", "mode": "lines", "name": "task_24_teacher_principal_direction", "showlegend": false, "hoverinfo": "skip", "line": {"color": "#16a34a", "width": 5}, "meta": {"task_id": 24, "chain_role": "teacher", "trace_role": "principal_direction"}, "x": [17.85940933227539, 18.518905639648438], "y": [-2.155879497528076, -3.968714952468872], "z": [0.6861183047294617, 5.631008148193359]}, {"type": "cone", "name": "task_24_teacher_principal_direction", "showlegend": false, "hoverinfo": "skip", "showscale": false, "colorscale": [[0.0, "#16a34a"], [1.0, "#16a34a"]], "cmin": 0.0, "cmax": 1.0, "anchor": "tip", "sizemode": "absolute", "sizeref": 1.9500000000000002, "x": [18.518905639648438], "y": [-3.968714952468872], "z": [5.631008148193359], "u": [0.12424929440021515], "v": [-0.3415387272834778], "w": [0.9316186904907227], "meta": {"task_id": 24, "chain_role": "teacher", "trace_role": "principal_direction"}}, {"type": "scatter3d", "mode": "lines", "name": "task_25_teacher_principal_direction", "showlegend": false, "hoverinfo": "skip", "line": {"color": "#16a34a", "width": 5}, "meta": {"task_id": 25, "chain_role": "teacher", "trace_role": "principal_direction"}, "x": [-9.87282657623291, -5.355610370635986], "y": [-10.319361686706543, -11.675893783569336], "z": [-3.938981056213379, -0.4084094762802124]}, {"type": "cone", "name": "task_25_teacher_principal_direction", "showlegend": false, "hoverinfo": "skip", "showscale": false, "colorscale": [[0.0, "#16a34a"], [1.0, "#16a34a"]], "cmin": 0.0, "cmax": 1.0, "anchor": "tip", "sizemode": "absolute", "sizeref": 1.9500000000000002, "x": [-5.355610370635986], "y": [-11.675893783569336], "z": [-0.4084094762802124], "u": [0.7667280435562134], "v": [-0.23025047779083252], "w": [0.5992602705955505], "meta": {"task_id": 25, "chain_role": "teacher", "trace_role": "principal_direction"}}, {"type": "scatter3d", "mode": "lines", "name": "task_27_teacher_principal_direction", "showlegend": false, "hoverinfo": "skip", "line": {"color": "#16a34a", "width": 5}, "meta": {"task_id": 27, "chain_role": "teacher", "trace_role": "principal_direction"}, "x": [10.070964813232422, 14.783902168273926], "y": [-4.8304338455200195, -8.613547325134277], "z": [12.948036193847656, 21.62822914123535]}, {"type": "cone", "name": "task_27_teacher_principal_direction", "showlegend": false, "hoverinfo": "skip", "showscale": false, "colorscale": [[0.0, "#16a34a"], [1.0, "#16a34a"]], "cmin": 0.0, "cmax": 1.0, "anchor": "tip", "sizemode": "absolute", "sizeref": 1.9500000000000002, "x": [14.783902168273926], "y": [-8.613547325134277], "z": [21.62822914123535], "u": [0.44559043645858765], "v": [-0.3576790988445282], "w": [0.8206794857978821], "meta": {"task_id": 27, "chain_role": "teacher", "trace_role": "principal_direction"}}, {"type": "scatter3d", "mode": "lines", "name": "task_28_teacher_principal_direction", "showlegend": false, "hoverinfo": "skip", "line": {"color": "#16a34a", "width": 5}, "meta": {"task_id": 28, "chain_role": "teacher", "trace_role": "principal_direction"}, "x": [23.653303146362305, 20.395648956298828], "y": [-11.30824089050293, -8.33043098449707], "z": [7.4924187660217285, 3.7816925048828125]}, {"type": "cone", "name": "task_28_teacher_principal_direction", "showlegend": false, "hoverinfo": "skip", "showscale": false, "colorscale": [[0.0, "#16a34a"], [1.0, "#16a34a"]], "cmin": 0.0, "cmax": 1.0, "anchor": "tip", "sizemode": "absolute", "sizeref": 1.9500000000000002, "x": [20.395648956298828], "y": [-8.33043098449707], "z": [3.7816925048828125], "u": [-0.5649560689926147], "v": [0.516424298286438], "w": [-0.6435297727584839], "meta": {"task_id": 28, "chain_role": "teacher", "trace_role": "principal_direction"}}, {"type": "scatter3d", "mode": "lines", "name": "task_29_teacher_principal_direction", "showlegend": false, "hoverinfo": "skip", "line": {"color": "#16a34a", "width": 5}, "meta": {"task_id": 29, "chain_role": "teacher", "trace_role": "principal_direction"}, "x": [-9.35515308380127, -10.01957893371582], "y": [-24.513580322265625, -27.438858032226562], "z": [-1.4462966918945312, 1.194610357284546]}, {"type": "cone", "name": "task_29_teacher_principal_direction", "showlegend": false, "hoverinfo": "skip", "showscale": false, "colorscale": [[0.0, "#16a34a"], [1.0, "#16a34a"]], "cmin": 0.0, "cmax": 1.0, "anchor": "tip", "sizemode": "absolute", "sizeref": 1.8387536014025572, "x": [-10.01957893371582], "y": [-27.438858032226562], "z": [1.194610357284546], "u": [-0.16624626517295837], "v": [-0.7319349050521851], "w": [0.6607823967933655], "meta": {"task_id": 29, "chain_role": "teacher", "trace_role": "principal_direction"}}];
+    const layout = {"title": {"text": "Teacher Reasoning Trajectories | group_03 | principal directions"}, "template": "plotly_white", "scene": {"xaxis": {"showgrid": true, "gridcolor": "#e8e8e8", "zeroline": false, "title": ""}, "yaxis": {"showgrid": true, "gridcolor": "#e8e8e8", "zeroline": false, "title": ""}, "zaxis": {"showgrid": true, "gridcolor": "#e8e8e8", "zeroline": false, "title": ""}}, "margin": {"l": 0, "r": 0, "t": 60, "b": 0}, "legend": {"orientation": "h"}, "hovermode": "closest"};
+    const plotDiv = document.getElementById('plot');
+    Plotly.newPlot(plotDiv, data, layout, {responsive: true, displaylogo: false});
+    
+    const highlightInput = document.getElementById('chain-highlight-input');
+    const highlightApply = document.getElementById('chain-highlight-apply');
+    const highlightClear = document.getElementById('chain-highlight-clear');
+    const highlightStatus = document.getElementById('chain-highlight-status');
+    const baseTraceStyles = plotDiv.data.map((trace) => ({
+      opacity: trace.opacity == null ? 1.0 : trace.opacity,
+      lineWidth: trace.line && trace.line.width != null ? trace.line.width : null,
+      markerSize: trace.marker && trace.marker.size != null ? trace.marker.size : null,
+    }));
+
+    function parseHighlightTarget(rawValue) {
+      const text = String(rawValue || '').trim();
+      if (!text) {
+        return null;
+      }
+      const parsed = Number.parseInt(text, 10);
+      return Number.isFinite(parsed) ? parsed : null;
+    }
+
+    function traceMatchesTarget(trace, target) {
+      if (!trace.meta || target === null) {
+        return false;
+      }
+      return Number(trace.meta.task_id) === target;
+    }
+
+    function restoreHighlight() {
+      plotDiv.data.forEach((trace, traceIndex) => {
+        const base = baseTraceStyles[traceIndex];
+        const update = {opacity: base.opacity};
+        if (trace.line && base.lineWidth != null) {
+          update['line.width'] = base.lineWidth;
+        }
+        if (trace.marker && base.markerSize != null) {
+          update['marker.size'] = base.markerSize;
+        }
+        Plotly.restyle(plotDiv, update, [traceIndex]);
+      });
+      if (highlightStatus) {
+        highlightStatus.textContent = 'Matches the task_id shown in hover text.';
+      }
+    }
+
+    function applyHighlight() {
+      const target = parseHighlightTarget(highlightInput ? highlightInput.value : '');
+      if (target === null) {
+        restoreHighlight();
+        return;
+      }
+      let matched = 0;
+      plotDiv.data.forEach((trace, traceIndex) => {
+        const base = baseTraceStyles[traceIndex];
+        const isMatch = traceMatchesTarget(trace, target);
+        if (isMatch) {
+          matched += 1;
+        }
+        const update = {opacity: isMatch ? base.opacity : 0.10};
+        if (trace.line && base.lineWidth != null) {
+          update['line.width'] = isMatch ? Math.max(base.lineWidth, 5) : Math.max(base.lineWidth * 0.6, 1);
+        }
+        if (trace.marker && base.markerSize != null) {
+          update['marker.size'] = isMatch ? base.markerSize + 2 : base.markerSize;
+        }
+        Plotly.restyle(plotDiv, update, [traceIndex]);
+      });
+      if (highlightStatus) {
+        highlightStatus.textContent = matched > 0
+          ? `Highlighted task ID ${target}.`
+          : `No chain found for task ID ${target}.`;
+      }
+    }
+
+    if (highlightApply) {
+      highlightApply.addEventListener('click', applyHighlight);
+    }
+    if (highlightClear) {
+      highlightClear.addEventListener('click', function() {
+        if (highlightInput) {
+          highlightInput.value = '';
+        }
+        restoreHighlight();
+      });
+    }
+    if (highlightInput) {
+      highlightInput.addEventListener('keydown', function(event) {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          applyHighlight();
+        }
+      });
+    }
+    
+    
+  </script>
+</body>
+</html>

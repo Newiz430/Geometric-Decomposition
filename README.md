@@ -1,4 +1,14 @@
-# Environment variables
+# 3-D plots
+
+The result plotly diagrams can be found in `./plots/`.
+
+# Quantitative results
+
+Just open the JSONs in any folder under `./results/` and search for the key `final_accuracy`.
+
+# Reproduction
+
+## Environment variables
 
 ```sh
 export HF_HOME=<HF_CACHE_PATH>/hf_cache
@@ -10,7 +20,7 @@ unset TRANSFORMERS_CACHE
 export RUN_ROOT=./results
 ```
 
-# Getting started with Llama 3.2-1B-Instruct, MATH
+## Getting started with Llama 3.2-1B-Instruct, MATH
 
 ```sh
 MATH_TRAIN=<DATASET_PATH>/processed/math/math_train.json
@@ -45,9 +55,9 @@ Check the accuracy:
 grep -n '"accuracy"\|"final_accuracy"' $RUN_ROOT/${EXPT_NAME}_eval/math_test.json
 ```
 
-# Changing configs
+## Changing configs
 
-## Datasets
+### Datasets
 
 * NuminaMath-CoT:
 
@@ -88,7 +98,7 @@ torchrun --standalone --nnodes 1 --nproc_per_node $NPROC_PER_NODE gd/train_speck
 python gd/test.py ... --data_name $GSM_TEST --model_max_length 512
 ```
 
-## Models
+### Models
 
 * Llama3.1-8B-Instruct:
 

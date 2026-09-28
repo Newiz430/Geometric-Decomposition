@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Task 7 | numinamath_cot test</title>
+  <script src="../_assets/plotly.min.js"></script>
+</head>
+<body style="margin:0; background:#ffffff;">
+  
+    
+    <div style="padding: 12px 16px; border-bottom: 1px solid #ddd; font-family: sans-serif; display:flex; gap:24px; align-items:center;">
+      <div><strong>Color Key:</strong></div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span style="display:inline-block; width:14px; height:14px; border-radius:50%; background:#08306b; border:1px solid #ffffff;"></span>
+        <span>Teacher chain (blue)</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span style="display:inline-block; width:14px; height:14px; transform:rotate(45deg); background:#99000d; border:1px solid #ffffff;"></span>
+        <span>Student chain (orange)</span>
+      </div>
+    </div>
+    
+    <div style="padding: 16px; border-bottom: 1px solid #ddd; font-family: sans-serif;">
+      <div><strong>Task ID:</strong> 7</div>
+      <div><strong>Student Accuracy:</strong> wrong</div>
+      <div><strong>Question:</strong> What day of the week will it be 100 days from Friday?</div>
+      <div><strong>Teacher CoT:</strong> &lt;&lt;To solve this problem:&gt;&gt; &lt;&lt;1. Divide 100 by 7 to find the remainder. This remainder represents the number of days beyond complete weeks.&gt;&gt; &lt;&lt;\[
+   100 \div 7 = 14 \text{ remainder } 2
+   \]&gt;&gt; &lt;&lt;2. Start from Friday and count forward by 2 days:&gt;&gt; &lt;&lt;- Saturday (1 day after Friday)&gt;&gt; &lt;&lt;- Sunday (2 days after Friday)&gt;&gt; &lt;&lt;Therefore, 100 days from Friday will be a $\boxed{\text{Sunday}}$.&gt;&gt;</div>
+      <div><strong>Gold Answer:</strong> The answer is: \text{Sunday}</div>
+      <div><strong>Student Final Output:</strong> The answer is: \text{Monday}</div>
+    </div>
+    
+        <div style="padding: 10px 16px; border-bottom: 1px solid #ddd; font-family: sans-serif;">
+          <div><strong>PCA explained variance:</strong> PC1=26.22%, PC2=6.28%, PC3=5.77% | cumulative=38.28% | fit points: 1128</div><div><strong>Teacher-student principal-axis alignment (high-dim, absolute cosine):</strong> 0.0451 | valid tasks: 1</div><div><strong>Student mean orthogonal step strength (high-dim):</strong> 18.8216 | valid chains: 1 | total hops: 5</div>
+        </div>
+        
+  <div id="plot" style="width:100%; height:85vh;"></div>
+  
+  <script>
+    const data = [{"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#80abc9", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 0}, "x": [32.41043472290039, 26.633777618408203], "y": [8.509468078613281, 2.0022823810577393], "z": [1.2236946821212769, 3.1986377239227295]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#628cb2", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 1}, "x": [26.633777618408203, 24.09169578552246], "y": [2.0022823810577393, 4.62861442565918], "z": [3.1986377239227295, 3.897322177886963]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#446e9a", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 2}, "x": [24.09169578552246, 24.528221130371094], "y": [4.62861442565918, 1.1213160753250122], "z": [3.897322177886963, 2.4966719150543213]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#264f83", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 3}, "x": [24.528221130371094, 25.075008392333984], "y": [1.1213160753250122, 4.7531914710998535], "z": [2.4966719150543213, -0.4473387598991394]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#08306b", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 4}, "x": [25.075008392333984, 24.70122528076172], "y": [4.7531914710998535, 4.603609085083008], "z": [-0.4473387598991394, -1.0812366008758545]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#e89683", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 0}, "x": [-7.4508233070373535, -50.03538131713867], "y": [-20.70716667175293, -1.0229687690734863], "z": [-34.49603271484375, 1.6304728984832764]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#d47066", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 1}, "x": [-50.03538131713867, -57.28174591064453], "y": [-1.0229687690734863, 8.659887313842773], "z": [1.6304728984832764, 11.458268165588379]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#c14b48", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 2}, "x": [-57.28174591064453, -57.08347702026367], "y": [8.659887313842773, 9.537010192871094], "z": [11.458268165588379, 11.92320442199707]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#ad252b", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 3}, "x": [-57.08347702026367, -57.08290481567383], "y": [9.537010192871094, 9.822029113769531], "z": [11.92320442199707, 12.107989311218262]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#99000d", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 4}, "x": [-57.08290481567383, -57.095733642578125], "y": [9.822029113769531, 10.006218910217285], "z": [12.107989311218262, 12.316754341125488]}, {"type": "scatter3d", "mode": "markers", "name": "Teacher", "showlegend": true, "text": ["task_id: 26<br>step_index: 0<br>step: To solve this problem:<br>student_accuracy: wrong<br>student_prediction: The answer is: \\text{Monday}", "task_id: 26<br>step_index: 1<br>step: 1. Divide 100 by 7 to find the remainder. This remainder represents the number of days beyond complete weeks.<br>student_accuracy: wrong<br>student_prediction: The answer is: \\text{Monday}", "task_id: 26<br>step_index: 2<br>step: \\[\n   100 \\div 7 = 14 \\text{ remainder } 2\n   \\]<br>student_accuracy: wrong<br>student_prediction: The answer is: \\text{Monday}", "task_id: 26<br>step_index: 3<br>step: 2. Start from Friday and count forward by 2 days:<br>student_accuracy: wrong<br>student_prediction: The answer is: \\text{Monday}", "task_id: 26<br>step_index: 4<br>step: - Saturday (1 day after Friday)<br>student_accuracy: wrong<br>student_prediction: The answer is: \\text{Monday}", "task_id: 26<br>step_index: 5<br>step: - Sunday (2 days after Friday)<br>student_accuracy: wrong<br>student_prediction: The answer is: \\text{Monday}"], "hoverinfo": "text", "marker": {"size": 4, "color": ["#9ecae1", "#80abc9", "#628cb2", "#446e9a", "#264f83", "#08306b"], "symbol": "circle", "line": {"width": 0.4, "color": "#ffffff"}}, "meta": {"trace_role": "marker"}, "x": [32.41043472290039, 26.633777618408203, 24.09169578552246, 24.528221130371094, 25.075008392333984, 24.70122528076172], "y": [8.509468078613281, 2.0022823810577393, 4.62861442565918, 1.1213160753250122, 4.7531914710998535, 4.603609085083008], "z": [1.2236946821212769, 3.1986377239227295, 3.897322177886963, 2.4966719150543213, -0.4473387598991394, -1.0812366008758545]}, {"type": "scatter3d", "mode": "markers", "name": "Student", "showlegend": true, "text": ["task_id: 26<br>latent_step: 0<br>student_accuracy: wrong<br>student_prediction: The answer is: \\text{Monday}<br>eval_latent_budget: 6<br>plot_latent_budget: 6", "task_id: 26<br>latent_step: 1<br>student_accuracy: wrong<br>student_prediction: The answer is: \\text{Monday}<br>eval_latent_budget: 6<br>plot_latent_budget: 6", "task_id: 26<br>latent_step: 2<br>student_accuracy: wrong<br>student_prediction: The answer is: \\text{Monday}<br>eval_latent_budget: 6<br>plot_latent_budget: 6", "task_id: 26<br>latent_step: 3<br>student_accuracy: wrong<br>student_prediction: The answer is: \\text{Monday}<br>eval_latent_budget: 6<br>plot_latent_budget: 6", "task_id: 26<br>latent_step: 4<br>student_accuracy: wrong<br>student_prediction: The answer is: \\text{Monday}<br>eval_latent_budget: 6<br>plot_latent_budget: 6", "task_id: 26<br>latent_step: 5<br>student_accuracy: wrong<br>student_prediction: The answer is: \\text{Monday}<br>eval_latent_budget: 6<br>plot_latent_budget: 6<br>student_eval_final_step: final output used for accuracy<br>student_final_step: final output"], "hoverinfo": "text", "marker": {"size": 4, "color": ["#fcbba1", "#e89683", "#d47066", "#c14b48", "#ad252b", "#99000d"], "symbol": "diamond", "line": {"width": 0.4, "color": "#ffffff"}}, "meta": {"trace_role": "marker"}, "x": [-7.4508233070373535, -50.03538131713867, -57.28174591064453, -57.08347702026367, -57.08290481567383, -57.095733642578125], "y": [-20.70716667175293, -1.0229687690734863, 8.659887313842773, 9.537010192871094, 9.822029113769531, 10.006218910217285], "z": [-34.49603271484375, 1.6304728984832764, 11.458268165588379, 11.92320442199707, 12.107989311218262, 12.316754341125488]}];
+    const layout = {"title": {"text": "Task 7 | numinamath_cot test"}, "template": "plotly_white", "scene": {"xaxis": {"showgrid": true, "gridcolor": "#e8e8e8", "zeroline": false, "title": ""}, "yaxis": {"showgrid": true, "gridcolor": "#e8e8e8", "zeroline": false, "title": ""}, "zaxis": {"showgrid": true, "gridcolor": "#e8e8e8", "zeroline": false, "title": ""}}, "margin": {"l": 0, "r": 0, "t": 60, "b": 0}, "legend": {"orientation": "h"}, "hovermode": "closest"};
+    const plotDiv = document.getElementById('plot');
+    Plotly.newPlot(plotDiv, data, layout, {responsive: true, displaylogo: false});
+    
+    
+  </script>
+</body>
+</html>

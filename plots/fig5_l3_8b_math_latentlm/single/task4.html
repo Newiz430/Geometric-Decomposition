@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Task 4 | math_test.json test</title>
+  <script src="../_assets/plotly.min.js"></script>
+</head>
+<body style="margin:0; background:#ffffff;">
+  
+    
+    <div style="padding: 12px 16px; border-bottom: 1px solid #ddd; font-family: sans-serif; display:flex; gap:24px; align-items:center;">
+      <div><strong>Color Key:</strong></div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span style="display:inline-block; width:14px; height:14px; border-radius:50%; background:#08306b; border:1px solid #ffffff;"></span>
+        <span>Teacher chain (blue)</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span style="display:inline-block; width:14px; height:14px; transform:rotate(45deg); background:#99000d; border:1px solid #ffffff;"></span>
+        <span>Student chain (orange)</span>
+      </div>
+    </div>
+    
+    <div style="padding: 16px; border-bottom: 1px solid #ddd; font-family: sans-serif;">
+      <div><strong>Task ID:</strong> 4</div>
+      <div><strong>Student Accuracy:</strong> wrong</div>
+      <div><strong>Question:</strong> How many vertical asymptotes does the graph of $y=\frac{2}{x^2+x-6}$ have?</div>
+      <div><strong>Teacher CoT:</strong> &lt;&lt;The denominator of the rational function factors into $x^2+x-6=(x-2)(x+3)$.&gt;&gt; &lt;&lt;Since the numerator is always nonzero, there is a vertical asymptote whenever the denominator is $0$, which occurs for $x = 2$ and $x = -3$.&gt;&gt; &lt;&lt;Therefore, the graph has $\boxed{2}$ vertical asymptotes.&gt;&gt;</div>
+      <div><strong>Gold Answer:</strong> The answer is: 2</div>
+      <div><strong>Student Final Output:</strong> The answer is: 1</div>
+    </div>
+    
+        <div style="padding: 10px 16px; border-bottom: 1px solid #ddd; font-family: sans-serif;">
+          <div><strong>PCA explained variance:</strong> PC1=75.01%, PC2=7.95%, PC3=2.22% | cumulative=85.18% | fit points: 9679</div><div><strong>Teacher-student principal-axis alignment (high-dim, absolute cosine):</strong> 0.0281 | valid tasks: 1</div><div><strong>Student mean orthogonal step strength (high-dim):</strong> 11.0181 | valid chains: 1 | total hops: 5</div>
+        </div>
+        
+  <div id="plot" style="width:100%; height:85vh;"></div>
+  
+  <script>
+    const data = [{"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#537da6", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 0}, "x": [92.75822448730469, 96.85167694091797], "y": [-4.075008869171143, 1.4554789066314697], "z": [-5.37559700012207, 22.00315284729004]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#08306b", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 1}, "x": [96.85167694091797, 91.10762786865234], "y": [1.4554789066314697, -1.108445167541504], "z": [22.00315284729004, 16.95931625366211]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#e89683", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 0}, "x": [-41.14337158203125, -61.786155700683594], "y": [69.27336120605469, -7.5494384765625], "z": [-2.0749058723449707, 0.23284761607646942]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#d47066", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 1}, "x": [-61.786155700683594, -62.27958297729492], "y": [-7.5494384765625, -10.963127136230469], "z": [0.23284761607646942, 0.7787418961524963]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#c14b48", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 2}, "x": [-62.27958297729492, -62.40406799316406], "y": [-10.963127136230469, -12.426708221435547], "z": [0.7787418961524963, 1.0021189451217651]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#ad252b", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 3}, "x": [-62.40406799316406, -62.37022018432617], "y": [-12.426708221435547, -14.291539192199707], "z": [1.0021189451217651, 1.3506156206130981]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#99000d", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 4}, "x": [-62.37022018432617, -62.17679977416992], "y": [-14.291539192199707, -15.741318702697754], "z": [1.3506156206130981, 1.642890214920044]}, {"type": "scatter3d", "mode": "markers", "name": "Teacher", "showlegend": true, "text": ["task_id: 0<br>step_index: 0<br>step: The denominator of the rational function factors into $x^2+x-6=(x-2)(x+3)$.<br>student_accuracy: wrong<br>student_prediction: The answer is: 1", "task_id: 0<br>step_index: 1<br>step: Since the numerator is always nonzero, there is a vertical asymptote whenever the denominator is $0$, which occurs for $x = 2$ and $x = -3$.<br>student_accuracy: wrong<br>student_prediction: The answer is: 1", "task_id: 0<br>step_index: 2<br>step: Therefore, the graph has $\\boxed{2}$ vertical asymptotes.<br>student_accuracy: wrong<br>student_prediction: The answer is: 1"], "hoverinfo": "text", "marker": {"size": 4, "color": ["#9ecae1", "#537da6", "#08306b"], "symbol": "circle", "line": {"width": 0.4, "color": "#ffffff"}}, "meta": {"trace_role": "marker"}, "x": [92.75822448730469, 96.85167694091797, 91.10762786865234], "y": [-4.075008869171143, 1.4554789066314697, -1.108445167541504], "z": [-5.37559700012207, 22.00315284729004, 16.95931625366211]}, {"type": "scatter3d", "mode": "markers", "name": "Student", "showlegend": true, "text": ["task_id: 0<br>latent_step: 0<br>student_accuracy: wrong<br>student_prediction: The answer is: 1<br>eval_latent_budget: 6<br>plot_latent_budget: 6", "task_id: 0<br>latent_step: 1<br>student_accuracy: wrong<br>student_prediction: The answer is: 1<br>eval_latent_budget: 6<br>plot_latent_budget: 6", "task_id: 0<br>latent_step: 2<br>student_accuracy: wrong<br>student_prediction: The answer is: 1<br>eval_latent_budget: 6<br>plot_latent_budget: 6", "task_id: 0<br>latent_step: 3<br>student_accuracy: wrong<br>student_prediction: The answer is: 1<br>eval_latent_budget: 6<br>plot_latent_budget: 6", "task_id: 0<br>latent_step: 4<br>student_accuracy: wrong<br>student_prediction: The answer is: 1<br>eval_latent_budget: 6<br>plot_latent_budget: 6", "task_id: 0<br>latent_step: 5<br>student_accuracy: wrong<br>student_prediction: The answer is: 1<br>eval_latent_budget: 6<br>plot_latent_budget: 6<br>student_eval_final_step: final output used for accuracy<br>student_final_step: final output"], "hoverinfo": "text", "marker": {"size": 4, "color": ["#fcbba1", "#e89683", "#d47066", "#c14b48", "#ad252b", "#99000d"], "symbol": "diamond", "line": {"width": 0.4, "color": "#ffffff"}}, "meta": {"trace_role": "marker"}, "x": [-41.14337158203125, -61.786155700683594, -62.27958297729492, -62.40406799316406, -62.37022018432617, -62.17679977416992], "y": [69.27336120605469, -7.5494384765625, -10.963127136230469, -12.426708221435547, -14.291539192199707, -15.741318702697754], "z": [-2.0749058723449707, 0.23284761607646942, 0.7787418961524963, 1.0021189451217651, 1.3506156206130981, 1.642890214920044]}];
+    const layout = {"title": {"text": "Task 4 | math_test.json test"}, "template": "plotly_white", "scene": {"xaxis": {"showgrid": true, "gridcolor": "#e8e8e8", "zeroline": false, "title": ""}, "yaxis": {"showgrid": true, "gridcolor": "#e8e8e8", "zeroline": false, "title": ""}, "zaxis": {"showgrid": true, "gridcolor": "#e8e8e8", "zeroline": false, "title": ""}}, "margin": {"l": 0, "r": 0, "t": 60, "b": 0}, "legend": {"orientation": "h"}, "hovermode": "closest"};
+    const plotDiv = document.getElementById('plot');
+    Plotly.newPlot(plotDiv, data, layout, {responsive: true, displaylogo: false});
+    
+    
+  </script>
+</body>
+</html>

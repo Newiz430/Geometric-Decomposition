@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Task 3 | numinamath_cot test</title>
+  <script src="../_assets/plotly.min.js"></script>
+</head>
+<body style="margin:0; background:#ffffff;">
+  
+    
+    <div style="padding: 12px 16px; border-bottom: 1px solid #ddd; font-family: sans-serif; display:flex; gap:24px; align-items:center;">
+      <div><strong>Color Key:</strong></div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span style="display:inline-block; width:14px; height:14px; border-radius:50%; background:#08306b; border:1px solid #ffffff;"></span>
+        <span>Teacher chain (blue)</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span style="display:inline-block; width:14px; height:14px; transform:rotate(45deg); background:#99000d; border:1px solid #ffffff;"></span>
+        <span>Student chain (orange)</span>
+      </div>
+    </div>
+    
+    <div style="padding: 16px; border-bottom: 1px solid #ddd; font-family: sans-serif;">
+      <div><strong>Task ID:</strong> 3</div>
+      <div><strong>Student Accuracy:</strong> wrong</div>
+      <div><strong>Question:</strong> Let $\mathbf{a}, \mathbf{b}, \mathbf{c}, \mathbf{d}$ be four distinct vectors in space, with magnitudes such that $|\mathbf{a}| = 1$, $|\mathbf{b}| = 2$, $|\mathbf{c}| = 3$, $|\mathbf{d}| = 2$. These vectors satisfy the following conditions:
+\[
+\mathbf{a} \cdot \mathbf{b} = 1, \quad \mathbf{a} \cdot \mathbf{c} = -1, \quad \mathbf{b} \cdot \mathbf{c} = 0, \quad \mathbf{b} \cdot \mathbf{d} = -1, \quad \mathbf{c} \cdot \mathbf{d} = 3.
+\]
+Find $\mathbf{a} \cdot \mathbf{d}$.</div>
+      <div><strong>Teacher CoT:</strong> &lt;&lt;Let $O$ be the origin, and let $A, B, C, D$ be points such that $\overrightarrow{OA} = \mathbf{a}, \overrightarrow{OB} = \mathbf{b}, \overrightarrow{OC} = \mathbf{c}, \overrightarrow{OD} = \mathbf{d}$.&gt;&gt; &lt;&lt;Using the dot product and the magnitudes, we have:
+\[
+\mathbf{a} \cdot \mathbf{b} = |\mathbf{a}||\mathbf{b}|\cos \angle AOB = 1 \times 2 \cos \angle AOB = 2 \cos \angle AOB
+\]
+Since $\mathbf{a} \cdot \mathbf{b} = 1$, it follows that $\cos \angle AOB = \frac{1}{2}$.&gt;&gt; &lt;&lt;Similarly, for $\mathbf{a} \cdot \mathbf{c}$:
+\[
+\mathbf{a} \cdot \mathbf{c} = |\mathbf{a}||\mathbf{c}|\cos \angle AOC = 1 \times 3 \cos \angle AOC
+\]
+Since $\mathbf{a} \cdot \mathbf{c} = -1$, $\cos \angle AOC = -\frac{1}{3}$.&gt;&gt; &lt;&lt;Now, consider $\mathbf{b} \cdot \mathbf{d}$:
+\[
+\mathbf{b} \cdot \mathbf{d} = |\mathbf{b}||\mathbf{d}|\cos \angle BOD = 2 \times 2 \cos \angle BOD
+\]
+Given that $\mathbf{b} \cdot \mathbf{d} = -1$, $\cos \angle BOD = -\frac{1}{4}$.&gt;&gt; &lt;&lt;For $\mathbf{c} \cdot \mathbf{d}$:
+\[
+\mathbf{c} \cdot \mathbf{d} = |\mathbf{c}||\mathbf{d}|\cos \angle COD = 3 \times 2 \cos \angle COD
+\]
+Given $\mathbf{c} \cdot \mathbf{d} = 3$, $\cos \angle COD = \frac{1}{2}$.&gt;&gt; &lt;&lt;To find $\mathbf{a} \cdot \mathbf{d}$, we need $\cos \angle AOD$:
+\[
+\mathbf{a} \cdot \mathbf{d} = |\mathbf{a}||\mathbf{d}|\cos \angle AOD = 1 \times 2 \cos \angle AOD = 2 \cos \angle AOD
+\]
+Using the geometric relationship, analyzing the position of $D$ relative to $A$:
+\[
+\mathbf{a} \cdot \mathbf{d} = \frac{\mathbf{a} \cdot \mathbf{b} + \mathbf{b} \cdot \mathbf{d}}{2} = \frac{1 - 1}{2} = 0
+\]
+$\mathbf{a} \cdot \mathbf{d} = 0$, so $\cos \angle AOD = 0$.&gt;&gt; &lt;&lt;Finally, $\mathbf{a} \cdot \mathbf{d} = 2 \cos \angle AOD = \boxed{0}$.&gt;&gt;</div>
+      <div><strong>Gold Answer:</strong> The answer is: 0</div>
+      <div><strong>Student Final Output:</strong> The answer is: \frac{5}{2}</div>
+    </div>
+    
+        <div style="padding: 10px 16px; border-bottom: 1px solid #ddd; font-family: sans-serif;">
+          <div><strong>PCA explained variance:</strong> PC1=43.32%, PC2=5.10%, PC3=4.11% | cumulative=52.53% | fit points: 1128</div><div><strong>Teacher-student principal-axis alignment (high-dim, absolute cosine):</strong> 0.0260 | valid tasks: 1</div><div><strong>Student mean orthogonal step strength (high-dim):</strong> 11.2078 | valid chains: 1 | total hops: 5</div>
+        </div>
+        
+  <div id="plot" style="width:100%; height:85vh;"></div>
+  
+  <script>
+    const data = [{"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#80abc9", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 0}, "x": [50.82070541381836, 54.6434211730957], "y": [-12.32498836517334, -13.161307334899902], "z": [-1.7433384656906128, 0.5012248754501343]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#628cb2", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 1}, "x": [54.6434211730957, 56.78298568725586], "y": [-13.161307334899902, -15.424593925476074], "z": [0.5012248754501343, 0.08586042374372482]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#446e9a", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 2}, "x": [56.78298568725586, 56.94645309448242], "y": [-15.424593925476074, -15.592312812805176], "z": [0.08586042374372482, 0.3950284719467163]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#264f83", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 3}, "x": [56.94645309448242, 56.64421844482422], "y": [-15.592312812805176, -15.362664222717285], "z": [0.3950284719467163, 0.5194393992424011]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#08306b", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 4}, "x": [56.64421844482422, 57.22227096557617], "y": [-15.362664222717285, -14.543359756469727], "z": [0.5194393992424011, 0.42941126227378845]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#e89683", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 0}, "x": [-53.34007263183594, -73.778564453125], "y": [20.621597290039062, -8.001419067382812], "z": [-59.62239456176758, 12.860814094543457]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#d47066", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 1}, "x": [-73.778564453125, -73.61865997314453], "y": [-8.001419067382812, -7.5773844718933105], "z": [12.860814094543457, 12.141714096069336]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#c14b48", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 2}, "x": [-73.61865997314453, -74.09971618652344], "y": [-7.5773844718933105, -7.301191806793213], "z": [12.141714096069336, 12.072157859802246]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#ad252b", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 3}, "x": [-74.09971618652344, -74.82921600341797], "y": [-7.301191806793213, -7.025905609130859], "z": [12.072157859802246, 12.207836151123047]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#99000d", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 4}, "x": [-74.82921600341797, -75.27857971191406], "y": [-7.025905609130859, -7.033461093902588], "z": [12.207836151123047, 12.865374565124512]}, {"type": "scatter3d", "mode": "markers", "name": "Teacher", "showlegend": true, "text": ["task_id: 6<br>step_index: 0<br>step: Let $O$ be the origin, and let $A, B, C, D$ be points such that $\\overrightarrow{OA} = \\mathbf{a}, \\overrightarrow{OB} = \\mathbf{b}, \\overrightarrow{OC} = \\mathbf{c}, \\overrightarrow{OD} = \\mathbf{d}$.<br>student_accuracy: wrong<br>student_prediction: The answer is: \\frac{5}{2}", "task_id: 6<br>step_index: 1<br>step: Using the dot product and the magnitudes, we have:\n\\[\n\\mathbf{a} \\cdot \\mathbf{b} = |\\mathbf{a}||\\mathbf{b}|\\cos \\angle AOB = 1 \\times 2 \\cos \\angle AOB = 2 \\cos \\angle AOB\n\\]\nSince $\\mathbf{a} \\cdot \\mathbf{b} = 1$, it follows that $\\cos \\angle AOB = \\frac{1}{2}$.<br>student_accuracy: wrong<br>student_prediction: The answer is: \\frac{5}{2}", "task_id: 6<br>step_index: 2<br>step: Similarly, for $\\mathbf{a} \\cdot \\mathbf{c}$:\n\\[\n\\mathbf{a} \\cdot \\mathbf{c} = |\\mathbf{a}||\\mathbf{c}|\\cos \\angle AOC = 1 \\times 3 \\cos \\angle AOC\n\\]\nSince $\\mathbf{a} \\cdot \\mathbf{c} = -1$, $\\cos \\angle AOC = -\\frac{1}{3}$.<br>student_accuracy: wrong<br>student_prediction: The answer is: \\frac{5}{2}", "task_id: 6<br>step_index: 3<br>step: Now, consider $\\mathbf{b} \\cdot \\mathbf{d}$:\n\\[\n\\mathbf{b} \\cdot \\mathbf{d} = |\\mathbf{b}||\\mathbf{d}|\\cos \\angle BOD = 2 \\times 2 \\cos \\angle BOD\n\\]\nGiven that $\\mathbf{b} \\cdot \\mathbf{d} = -1$, $\\cos \\angle BOD = -\\frac{1}{4}$.<br>student_accuracy: wrong<br>student_prediction: The answer is: \\frac{5}{2}", "task_id: 6<br>step_index: 4<br>step: For $\\mathbf{c} \\cdot \\mathbf{d}$:\n\\[\n\\mathbf{c} \\cdot \\mathbf{d} = |\\mathbf{c}||\\mathbf{d}|\\cos \\angle COD = 3 \\times 2 \\cos \\angle COD\n\\]\nGiven $\\mathbf{c} \\cdot \\mathbf{d} = 3$, $\\cos \\angle COD = \\frac{1}{2}$.<br>student_accuracy: wrong<br>student_prediction: The answer is: \\frac{5}{2}", "task_id: 6<br>step_index: 5<br>step: To find $\\mathbf{a} \\cdot \\mathbf{d}$, we need $\\cos \\angle AOD$:\n\\[\n\\mathbf{a} \\cdot \\mathbf{d} = |\\mathbf{a}||\\mathbf{d}|\\cos \\angle AOD = 1 \\times 2 \\cos \\angle AOD = 2 \\cos \\angle AOD\n\\]\nUsing the geometric relationship, analyzing the position of $D$ relative to $A$:\n\\[\n\\mathbf{a} \\cdot \\mathbf{d} = \\frac{\\mathbf{a} \\cdot \\mathbf{b} + \\mathbf{b} \\cdot \\mathbf{d}}{2} = \\frac{1 - 1}{2} = 0\n\\]\n$\\mathbf{a} \\cdot \\mathbf{d} = 0$, so $\\cos \\angle AOD = 0$.<br>student_accuracy: wrong<br>student_prediction: The answer is: \\frac{5}{2}"], "hoverinfo": "text", "marker": {"size": 4, "color": ["#9ecae1", "#80abc9", "#628cb2", "#446e9a", "#264f83", "#08306b"], "symbol": "circle", "line": {"width": 0.4, "color": "#ffffff"}}, "meta": {"trace_role": "marker"}, "x": [50.82070541381836, 54.6434211730957, 56.78298568725586, 56.94645309448242, 56.64421844482422, 57.22227096557617], "y": [-12.32498836517334, -13.161307334899902, -15.424593925476074, -15.592312812805176, -15.362664222717285, -14.543359756469727], "z": [-1.7433384656906128, 0.5012248754501343, 0.08586042374372482, 0.3950284719467163, 0.5194393992424011, 0.42941126227378845]}, {"type": "scatter3d", "mode": "markers", "name": "Student", "showlegend": true, "text": ["task_id: 6<br>latent_step: 0<br>student_accuracy: wrong<br>student_prediction: The answer is: \\frac{5}{2}<br>eval_latent_budget: 6<br>plot_latent_budget: 6", "task_id: 6<br>latent_step: 1<br>student_accuracy: wrong<br>student_prediction: The answer is: \\frac{5}{2}<br>eval_latent_budget: 6<br>plot_latent_budget: 6", "task_id: 6<br>latent_step: 2<br>student_accuracy: wrong<br>student_prediction: The answer is: \\frac{5}{2}<br>eval_latent_budget: 6<br>plot_latent_budget: 6", "task_id: 6<br>latent_step: 3<br>student_accuracy: wrong<br>student_prediction: The answer is: \\frac{5}{2}<br>eval_latent_budget: 6<br>plot_latent_budget: 6", "task_id: 6<br>latent_step: 4<br>student_accuracy: wrong<br>student_prediction: The answer is: \\frac{5}{2}<br>eval_latent_budget: 6<br>plot_latent_budget: 6", "task_id: 6<br>latent_step: 5<br>student_accuracy: wrong<br>student_prediction: The answer is: \\frac{5}{2}<br>eval_latent_budget: 6<br>plot_latent_budget: 6<br>student_eval_final_step: final output used for accuracy<br>student_final_step: final output"], "hoverinfo": "text", "marker": {"size": 4, "color": ["#fcbba1", "#e89683", "#d47066", "#c14b48", "#ad252b", "#99000d"], "symbol": "diamond", "line": {"width": 0.4, "color": "#ffffff"}}, "meta": {"trace_role": "marker"}, "x": [-53.34007263183594, -73.778564453125, -73.61865997314453, -74.09971618652344, -74.82921600341797, -75.27857971191406], "y": [20.621597290039062, -8.001419067382812, -7.5773844718933105, -7.301191806793213, -7.025905609130859, -7.033461093902588], "z": [-59.62239456176758, 12.860814094543457, 12.141714096069336, 12.072157859802246, 12.207836151123047, 12.865374565124512]}];
+    const layout = {"title": {"text": "Task 3 | numinamath_cot test"}, "template": "plotly_white", "scene": {"xaxis": {"showgrid": true, "gridcolor": "#e8e8e8", "zeroline": false, "title": ""}, "yaxis": {"showgrid": true, "gridcolor": "#e8e8e8", "zeroline": false, "title": ""}, "zaxis": {"showgrid": true, "gridcolor": "#e8e8e8", "zeroline": false, "title": ""}}, "margin": {"l": 0, "r": 0, "t": 60, "b": 0}, "legend": {"orientation": "h"}, "hovermode": "closest"};
+    const plotDiv = document.getElementById('plot');
+    Plotly.newPlot(plotDiv, data, layout, {responsive: true, displaylogo: false});
+    
+    
+  </script>
+</body>
+</html>

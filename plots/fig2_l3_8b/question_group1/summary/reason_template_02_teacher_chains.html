@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Teacher Reasoning Trajectories | group_02 | chains</title>
+  <script src="../_assets/plotly.min.js"></script>
+</head>
+<body style="margin:0; background:#ffffff;">
+  
+    <div style="padding: 12px 16px; border-bottom: 1px solid #ddd; font-family: sans-serif; display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+      <label for="chain-highlight-input"><strong>Highlight Task ID:</strong></label>
+      <input id="chain-highlight-input" type="text" inputmode="numeric" placeholder="e.g. 12" style="padding:6px 8px; min-width:120px; border:1px solid #bbb; border-radius:4px;" />
+      <button id="chain-highlight-apply" type="button" style="padding:6px 12px;">Highlight</button>
+      <button id="chain-highlight-clear" type="button" style="padding:6px 12px;">Clear</button>
+      <span id="chain-highlight-status" style="color:#555;">Matches the task_id shown in hover text.</span>
+    </div>
+    <div style="padding: 10px 16px; border-bottom: 1px solid #ddd; font-family: sans-serif; display:flex; flex-direction:column; gap:6px;">
+      <div><strong>PCA explained variance:</strong> PC1=6.46%, PC2=6.02%, PC3=5.30% | cumulative=17.79% | fit points: 376</div><div><strong>Teacher first-segment pairwise angle mean (high-dim):</strong> 35.68° | valid chains: 10 | pairs: 45</div><div><strong>Teacher principal-direction pairwise angle mean (high-dim):</strong> 37.67° | valid chains: 10 | pairs: 45</div><div><strong>Teacher principal-direction mean resultant length (high-dim, length-weighted):</strong> 0.8997 | valid chains: 10</div>
+    </div>
+    
+    
+  <div id="plot" style="width:100%; height:85vh;"></div>
+  
+  <script>
+    const data = [{"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#537da6", "width": 3}, "meta": {"task_id": 10, "chain_role": "teacher", "trace_role": "segment", "segment_index": 0}, "x": [-11.715829849243164, -11.29981517791748], "y": [5.723515033721924, -0.46634018421173096], "z": [5.957618236541748, 19.252344131469727]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#08306b", "width": 3}, "meta": {"task_id": 10, "chain_role": "teacher", "trace_role": "segment", "segment_index": 1}, "x": [-11.29981517791748, -13.588589668273926], "y": [-0.46634018421173096, 3.21201229095459], "z": [19.252344131469727, 22.09490203857422]}, {"type": "scatter3d", "mode": "markers", "name": "task_10_teacher", "showlegend": false, "text": ["task_id: 10<br>step_index: 0<br>step: If all 1,250 cases contributed 3 each, the total would be 1,250 * 3 = 3,750.<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 10<br>step_index: 1<br>step: The second group differs from that baseline by 8 - 3 per case, so the adjustment is 450 * (8 - 3) = 2,250.<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 10<br>step_index: 2<br>step: The last group gives none, so remove 300 * 3 = 900, leaving 3,750 + 2,250 - 900 = 5,100.<br>student_accuracy: correct<br>student_prediction: (teacher-only)"], "hoverinfo": "text", "marker": {"size": 4, "color": ["#9ecae1", "#537da6", "#08306b"], "symbol": "circle", "line": {"width": 0.4, "color": "#ffffff"}}, "meta": {"task_id": 10, "chain_role": "teacher", "trace_role": "marker"}, "x": [-11.715829849243164, -11.29981517791748, -13.588589668273926], "y": [5.723515033721924, -0.46634018421173096, 3.21201229095459], "z": [5.957618236541748, 19.252344131469727, 22.09490203857422]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#537da6", "width": 3}, "meta": {"task_id": 11, "chain_role": "teacher", "trace_role": "segment", "segment_index": 0}, "x": [-13.643253326416016, -12.84774112701416], "y": [7.373883247375488, 1.878801941871643], "z": [7.8636698722839355, 21.33289909362793]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#08306b", "width": 3}, "meta": {"task_id": 11, "chain_role": "teacher", "trace_role": "segment", "segment_index": 1}, "x": [-12.84774112701416, -15.716412544250488], "y": [1.878801941871643, 4.135280132293701], "z": [21.33289909362793, 25.127187728881836]}, {"type": "scatter3d", "mode": "markers", "name": "task_11_teacher", "showlegend": false, "text": ["task_id: 11<br>step_index: 0<br>step: If all 2,400 cases contributed 12 each, the total would be 2,400 * 12 = 28,800.<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 11<br>step_index: 1<br>step: The second group differs from that baseline by 4 - 12 per case, so the adjustment is 1,300 * (4 - 12) = -10,400.<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 11<br>step_index: 2<br>step: The last group gives none, so remove 500 * 12 = 6,000, leaving 28,800 + (-10,400) - 6,000 = 12,400.<br>student_accuracy: correct<br>student_prediction: (teacher-only)"], "hoverinfo": "text", "marker": {"size": 4, "color": ["#9ecae1", "#537da6", "#08306b"], "symbol": "circle", "line": {"width": 0.4, "color": "#ffffff"}}, "meta": {"task_id": 11, "chain_role": "teacher", "trace_role": "marker"}, "x": [-13.643253326416016, -12.84774112701416, -15.716412544250488], "y": [7.373883247375488, 1.878801941871643, 4.135280132293701], "z": [7.8636698722839355, 21.33289909362793, 25.127187728881836]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#537da6", "width": 3}, "meta": {"task_id": 12, "chain_role": "teacher", "trace_role": "segment", "segment_index": 0}, "x": [-10.023630142211914, -9.200632095336914], "y": [8.560746192932129, 1.662325382232666], "z": [5.347078323364258, 18.942289352416992]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#08306b", "width": 3}, "meta": {"task_id": 12, "chain_role": "teacher", "trace_role": "segment", "segment_index": 1}, "x": [-9.200632095336914, -12.104839324951172], "y": [1.662325382232666, 5.988815784454346], "z": [18.942289352416992, 20.97239112854004]}, {"type": "scatter3d", "mode": "markers", "name": "task_12_teacher", "showlegend": false, "text": ["task_id: 12<br>step_index: 0<br>step: If all 18,000 cases contributed 4 each, the total would be 18,000 * 4 = 72,000.<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 12<br>step_index: 1<br>step: The second group differs from that baseline by 7 - 4 per case, so the adjustment is 3,200 * (7 - 4) = 9,600.<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 12<br>step_index: 2<br>step: The last group gives none, so remove 7,300 * 4 = 29,200, leaving 72,000 + 9,600 - 29,200 = 52,400.<br>student_accuracy: correct<br>student_prediction: (teacher-only)"], "hoverinfo": "text", "marker": {"size": 4, "color": ["#9ecae1", "#537da6", "#08306b"], "symbol": "circle", "line": {"width": 0.4, "color": "#ffffff"}}, "meta": {"task_id": 12, "chain_role": "teacher", "trace_role": "marker"}, "x": [-10.023630142211914, -9.200632095336914, -12.104839324951172], "y": [8.560746192932129, 1.662325382232666, 5.988815784454346], "z": [5.347078323364258, 18.942289352416992, 20.97239112854004]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#537da6", "width": 3}, "meta": {"task_id": 13, "chain_role": "teacher", "trace_role": "segment", "segment_index": 0}, "x": [-9.993850708007812, -10.104231834411621], "y": [14.036179542541504, 5.163333415985107], "z": [11.340484619140625, 23.24022102355957]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#08306b", "width": 3}, "meta": {"task_id": 13, "chain_role": "teacher", "trace_role": "segment", "segment_index": 1}, "x": [-10.104231834411621, -15.636444091796875], "y": [5.163333415985107, 9.432901382446289], "z": [23.24022102355957, 25.4975528717041]}, {"type": "scatter3d", "mode": "markers", "name": "task_13_teacher", "showlegend": false, "text": ["task_id: 13<br>step_index: 0<br>step: If all 75,000 cases contributed 5 each, the total would be 75,000 * 5 = 375,000.<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 13<br>step_index: 1<br>step: The second group differs from that baseline by 9 - 5 per case, so the adjustment is 18,000 * (9 - 5) = 72,000.<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 13<br>step_index: 2<br>step: The last group gives none, so remove 25,000 * 5 = 125,000, leaving 375,000 + 72,000 - 125,000 = 322,000.<br>student_accuracy: correct<br>student_prediction: (teacher-only)"], "hoverinfo": "text", "marker": {"size": 4, "color": ["#9ecae1", "#537da6", "#08306b"], "symbol": "circle", "line": {"width": 0.4, "color": "#ffffff"}}, "meta": {"task_id": 13, "chain_role": "teacher", "trace_role": "marker"}, "x": [-9.993850708007812, -10.104231834411621, -15.636444091796875], "y": [14.036179542541504, 5.163333415985107, 9.432901382446289], "z": [11.340484619140625, 23.24022102355957, 25.4975528717041]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#537da6", "width": 3}, "meta": {"task_id": 14, "chain_role": "teacher", "trace_role": "segment", "segment_index": 0}, "x": [-14.180876731872559, -12.173047065734863], "y": [10.241388320922852, 4.323639869689941], "z": [13.713380813598633, 24.93950080871582]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#08306b", "width": 3}, "meta": {"task_id": 14, "chain_role": "teacher", "trace_role": "segment", "segment_index": 1}, "x": [-12.173047065734863, -17.34636116027832], "y": [4.323639869689941, 5.948062419891357], "z": [24.93950080871582, 25.7276554107666]}, {"type": "scatter3d", "mode": "markers", "name": "task_14_teacher", "showlegend": false, "text": ["task_id: 14<br>step_index: 0<br>step: If all 420,000 cases contributed 8 each, the total would be 420,000 * 8 = 3,360,000.<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 14<br>step_index: 1<br>step: The second group differs from that baseline by 3 - 8 per case, so the adjustment is 175,000 * (3 - 8) = -875,000.<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 14<br>step_index: 2<br>step: The last group gives none, so remove 120,000 * 8 = 960,000, leaving 3,360,000 + (-875,000) - 960,000 = 1,525,000.<br>student_accuracy: correct<br>student_prediction: (teacher-only)"], "hoverinfo": "text", "marker": {"size": 4, "color": ["#9ecae1", "#537da6", "#08306b"], "symbol": "circle", "line": {"width": 0.4, "color": "#ffffff"}}, "meta": {"task_id": 14, "chain_role": "teacher", "trace_role": "marker"}, "x": [-14.180876731872559, -12.173047065734863, -17.34636116027832], "y": [10.241388320922852, 4.323639869689941, 5.948062419891357], "z": [13.713380813598633, 24.93950080871582, 25.7276554107666]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#537da6", "width": 3}, "meta": {"task_id": 15, "chain_role": "teacher", "trace_role": "segment", "segment_index": 0}, "x": [-7.909797668457031, -8.396197319030762], "y": [14.448002815246582, 5.295733451843262], "z": [9.371537208557129, 20.84075355529785]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#08306b", "width": 3}, "meta": {"task_id": 15, "chain_role": "teacher", "trace_role": "segment", "segment_index": 1}, "x": [-8.396197319030762, -12.804330825805664], "y": [5.295733451843262, 10.204170227050781], "z": [20.84075355529785, 24.932889938354492]}, {"type": "scatter3d", "mode": "markers", "name": "task_15_teacher", "showlegend": false, "text": ["task_id: 15<br>step_index: 0<br>step: If all 8,000 cases contributed 16 each, the total would be 8,000 * 16 = 128,000.<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 15<br>step_index: 1<br>step: The second group differs from that baseline by 22 - 16 per case, so the adjustment is 1,500 * (22 - 16) = 9,000.<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 15<br>step_index: 2<br>step: The last group gives none, so remove 4,000 * 16 = 64,000, leaving 128,000 + 9,000 - 64,000 = 73,000.<br>student_accuracy: correct<br>student_prediction: (teacher-only)"], "hoverinfo": "text", "marker": {"size": 4, "color": ["#9ecae1", "#537da6", "#08306b"], "symbol": "circle", "line": {"width": 0.4, "color": "#ffffff"}}, "meta": {"task_id": 15, "chain_role": "teacher", "trace_role": "marker"}, "x": [-7.909797668457031, -8.396197319030762, -12.804330825805664], "y": [14.448002815246582, 5.295733451843262, 10.204170227050781], "z": [9.371537208557129, 20.84075355529785, 24.932889938354492]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#537da6", "width": 3}, "meta": {"task_id": 16, "chain_role": "teacher", "trace_role": "segment", "segment_index": 0}, "x": [-8.916291236877441, -8.504469871520996], "y": [11.245316505432129, 4.467695713043213], "z": [11.06881332397461, 25.006732940673828]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#08306b", "width": 3}, "meta": {"task_id": 16, "chain_role": "teacher", "trace_role": "segment", "segment_index": 1}, "x": [-8.504469871520996, -14.992593765258789], "y": [4.467695713043213, 7.692053318023682], "z": [25.006732940673828, 24.3557071685791]}, {"type": "scatter3d", "mode": "markers", "name": "task_16_teacher", "showlegend": false, "text": ["task_id: 16<br>step_index: 0<br>step: If all 90,000 cases contributed 12 each, the total would be 90,000 * 12 = 1,080,000.<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 16<br>step_index: 1<br>step: The second group differs from that baseline by 20 - 12 per case, so the adjustment is 25,000 * (20 - 12) = 200,000.<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 16<br>step_index: 2<br>step: The last group gives none, so remove 30,000 * 12 = 360,000, leaving 1,080,000 + 200,000 - 360,000 = 920,000.<br>student_accuracy: correct<br>student_prediction: (teacher-only)"], "hoverinfo": "text", "marker": {"size": 4, "color": ["#9ecae1", "#537da6", "#08306b"], "symbol": "circle", "line": {"width": 0.4, "color": "#ffffff"}}, "meta": {"task_id": 16, "chain_role": "teacher", "trace_role": "marker"}, "x": [-8.916291236877441, -8.504469871520996, -14.992593765258789], "y": [11.245316505432129, 4.467695713043213, 7.692053318023682], "z": [11.06881332397461, 25.006732940673828, 24.3557071685791]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#537da6", "width": 3}, "meta": {"task_id": 17, "chain_role": "teacher", "trace_role": "segment", "segment_index": 0}, "x": [-6.513288974761963, -6.888524532318115], "y": [13.175972938537598, 3.4296345710754395], "z": [12.89268970489502, 25.557594299316406]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#08306b", "width": 3}, "meta": {"task_id": 17, "chain_role": "teacher", "trace_role": "segment", "segment_index": 1}, "x": [-6.888524532318115, -13.267069816589355], "y": [3.4296345710754395, 7.409422397613525], "z": [25.557594299316406, 26.238256454467773]}, {"type": "scatter3d", "mode": "markers", "name": "task_17_teacher", "showlegend": false, "text": ["task_id: 17<br>step_index: 0<br>step: If all 12,000 cases contributed 15 each, the total would be 12,000 * 15 = 180,000.<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 17<br>step_index: 1<br>step: The second group differs from that baseline by 60 - 15 per case, so the adjustment is 2,000 * (60 - 15) = 90,000.<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 17<br>step_index: 2<br>step: The last group gives none, so remove 4,000 * 15 = 60,000, leaving 180,000 + 90,000 - 60,000 = 210,000.<br>student_accuracy: correct<br>student_prediction: (teacher-only)"], "hoverinfo": "text", "marker": {"size": 4, "color": ["#9ecae1", "#537da6", "#08306b"], "symbol": "circle", "line": {"width": 0.4, "color": "#ffffff"}}, "meta": {"task_id": 17, "chain_role": "teacher", "trace_role": "marker"}, "x": [-6.513288974761963, -6.888524532318115, -13.267069816589355], "y": [13.175972938537598, 3.4296345710754395, 7.409422397613525], "z": [12.89268970489502, 25.557594299316406, 26.238256454467773]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#537da6", "width": 3}, "meta": {"task_id": 18, "chain_role": "teacher", "trace_role": "segment", "segment_index": 0}, "x": [-6.219486236572266, -5.849471569061279], "y": [10.202856063842773, 3.29317569732666], "z": [7.083412170410156, 23.239389419555664]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#08306b", "width": 3}, "meta": {"task_id": 18, "chain_role": "teacher", "trace_role": "segment", "segment_index": 1}, "x": [-5.849471569061279, -12.989968299865723], "y": [3.29317569732666, 5.813287258148193], "z": [23.239389419555664, 25.21612548828125]}, {"type": "scatter3d", "mode": "markers", "name": "task_18_teacher", "showlegend": false, "text": ["task_id: 18<br>step_index: 0<br>step: If all 18,000 cases contributed 25 each, the total would be 18,000 * 25 = 450,000.<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 18<br>step_index: 1<br>step: The second group differs from that baseline by 12 - 25 per case, so the adjustment is 8,000 * (12 - 25) = -104,000.<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 18<br>step_index: 2<br>step: The last group gives none, so remove 3,000 * 25 = 75,000, leaving 450,000 + (-104,000) - 75,000 = 271,000.<br>student_accuracy: correct<br>student_prediction: (teacher-only)"], "hoverinfo": "text", "marker": {"size": 4, "color": ["#9ecae1", "#537da6", "#08306b"], "symbol": "circle", "line": {"width": 0.4, "color": "#ffffff"}}, "meta": {"task_id": 18, "chain_role": "teacher", "trace_role": "marker"}, "x": [-6.219486236572266, -5.849471569061279, -12.989968299865723], "y": [10.202856063842773, 3.29317569732666, 5.813287258148193], "z": [7.083412170410156, 23.239389419555664, 25.21612548828125]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#537da6", "width": 3}, "meta": {"task_id": 19, "chain_role": "teacher", "trace_role": "segment", "segment_index": 0}, "x": [-13.623117446899414, -13.920217514038086], "y": [6.918139457702637, 0.702840268611908], "z": [13.34221363067627, 23.01455307006836]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#08306b", "width": 3}, "meta": {"task_id": 19, "chain_role": "teacher", "trace_role": "segment", "segment_index": 1}, "x": [-13.920217514038086, -19.542194366455078], "y": [0.702840268611908, 4.375231742858887], "z": [23.01455307006836, 25.397844314575195]}, {"type": "scatter3d", "mode": "markers", "name": "task_19_teacher", "showlegend": false, "text": ["task_id: 19<br>step_index: 0<br>step: If all 750,000 cases contributed 10 each, the total would be 750,000 * 10 = 7,500,000.<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 19<br>step_index: 1<br>step: The second group differs from that baseline by 18 - 10 per case, so the adjustment is 250,000 * (18 - 10) = 2,000,000.<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 19<br>step_index: 2<br>step: The last group gives none, so remove 200,000 * 10 = 2,000,000, leaving 7,500,000 + 2,000,000 - 2,000,000 = 7,500,000.<br>student_accuracy: correct<br>student_prediction: (teacher-only)"], "hoverinfo": "text", "marker": {"size": 4, "color": ["#9ecae1", "#537da6", "#08306b"], "symbol": "circle", "line": {"width": 0.4, "color": "#ffffff"}}, "meta": {"task_id": 19, "chain_role": "teacher", "trace_role": "marker"}, "x": [-13.623117446899414, -13.920217514038086, -19.542194366455078], "y": [6.918139457702637, 0.702840268611908, 4.375231742858887], "z": [13.34221363067627, 23.01455307006836, 25.397844314575195]}];
+    const layout = {"title": {"text": "Teacher Reasoning Trajectories | group_02 | chains"}, "template": "plotly_white", "scene": {"xaxis": {"showgrid": true, "gridcolor": "#e8e8e8", "zeroline": false, "title": ""}, "yaxis": {"showgrid": true, "gridcolor": "#e8e8e8", "zeroline": false, "title": ""}, "zaxis": {"showgrid": true, "gridcolor": "#e8e8e8", "zeroline": false, "title": ""}}, "margin": {"l": 0, "r": 0, "t": 60, "b": 0}, "legend": {"orientation": "h"}, "hovermode": "closest"};
+    const plotDiv = document.getElementById('plot');
+    Plotly.newPlot(plotDiv, data, layout, {responsive: true, displaylogo: false});
+    
+    const highlightInput = document.getElementById('chain-highlight-input');
+    const highlightApply = document.getElementById('chain-highlight-apply');
+    const highlightClear = document.getElementById('chain-highlight-clear');
+    const highlightStatus = document.getElementById('chain-highlight-status');
+    const baseTraceStyles = plotDiv.data.map((trace) => ({
+      opacity: trace.opacity == null ? 1.0 : trace.opacity,
+      lineWidth: trace.line && trace.line.width != null ? trace.line.width : null,
+      markerSize: trace.marker && trace.marker.size != null ? trace.marker.size : null,
+    }));
+
+    function parseHighlightTarget(rawValue) {
+      const text = String(rawValue || '').trim();
+      if (!text) {
+        return null;
+      }
+      const parsed = Number.parseInt(text, 10);
+      return Number.isFinite(parsed) ? parsed : null;
+    }
+
+    function traceMatchesTarget(trace, target) {
+      if (!trace.meta || target === null) {
+        return false;
+      }
+      return Number(trace.meta.task_id) === target;
+    }
+
+    function restoreHighlight() {
+      plotDiv.data.forEach((trace, traceIndex) => {
+        const base = baseTraceStyles[traceIndex];
+        const update = {opacity: base.opacity};
+        if (trace.line && base.lineWidth != null) {
+          update['line.width'] = base.lineWidth;
+        }
+        if (trace.marker && base.markerSize != null) {
+          update['marker.size'] = base.markerSize;
+        }
+        Plotly.restyle(plotDiv, update, [traceIndex]);
+      });
+      if (highlightStatus) {
+        highlightStatus.textContent = 'Matches the task_id shown in hover text.';
+      }
+    }
+
+    function applyHighlight() {
+      const target = parseHighlightTarget(highlightInput ? highlightInput.value : '');
+      if (target === null) {
+        restoreHighlight();
+        return;
+      }
+      let matched = 0;
+      plotDiv.data.forEach((trace, traceIndex) => {
+        const base = baseTraceStyles[traceIndex];
+        const isMatch = traceMatchesTarget(trace, target);
+        if (isMatch) {
+          matched += 1;
+        }
+        const update = {opacity: isMatch ? base.opacity : 0.10};
+        if (trace.line && base.lineWidth != null) {
+          update['line.width'] = isMatch ? Math.max(base.lineWidth, 5) : Math.max(base.lineWidth * 0.6, 1);
+        }
+        if (trace.marker && base.markerSize != null) {
+          update['marker.size'] = isMatch ? base.markerSize + 2 : base.markerSize;
+        }
+        Plotly.restyle(plotDiv, update, [traceIndex]);
+      });
+      if (highlightStatus) {
+        highlightStatus.textContent = matched > 0
+          ? `Highlighted task ID ${target}.`
+          : `No chain found for task ID ${target}.`;
+      }
+    }
+
+    if (highlightApply) {
+      highlightApply.addEventListener('click', applyHighlight);
+    }
+    if (highlightClear) {
+      highlightClear.addEventListener('click', function() {
+        if (highlightInput) {
+          highlightInput.value = '';
+        }
+        restoreHighlight();
+      });
+    }
+    if (highlightInput) {
+      highlightInput.addEventListener('keydown', function(event) {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          applyHighlight();
+        }
+      });
+    }
+    
+    
+  </script>
+</body>
+</html>

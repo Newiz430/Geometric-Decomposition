@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Task 5 | numinamath_cot test</title>
+  <script src="../_assets/plotly.min.js"></script>
+</head>
+<body style="margin:0; background:#ffffff;">
+  
+    
+    <div style="padding: 12px 16px; border-bottom: 1px solid #ddd; font-family: sans-serif; display:flex; gap:24px; align-items:center;">
+      <div><strong>Color Key:</strong></div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span style="display:inline-block; width:14px; height:14px; border-radius:50%; background:#08306b; border:1px solid #ffffff;"></span>
+        <span>Teacher chain (blue)</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span style="display:inline-block; width:14px; height:14px; transform:rotate(45deg); background:#99000d; border:1px solid #ffffff;"></span>
+        <span>Student chain (orange)</span>
+      </div>
+    </div>
+    
+    <div style="padding: 16px; border-bottom: 1px solid #ddd; font-family: sans-serif;">
+      <div><strong>Task ID:</strong> 5</div>
+      <div><strong>Student Accuracy:</strong> wrong</div>
+      <div><strong>Question:</strong> If $\cos\left(\frac{\pi}{8}-\alpha\right) = \frac{1}{6}$, then the value of $\cos\left(\frac{3\pi}{4}+2\alpha\right)$ is $\boxed{(\quad)}$
+
+A: $\frac{17}{18}$
+B: $-\frac{17}{18}$
+C: $\frac{18}{19}$
+D: $-\frac{18}{19}$</div>
+      <div><strong>Teacher CoT:</strong> &lt;&lt;To solve this problem, we utilize the double-angle cosine formula and trigonometric identities.&gt;&gt; &lt;&lt;Given $\cos\left(\dfrac{\pi}{8}-\alpha\right) = \frac{1}{6}$, let&#x27;s find the value of $\cos\left(\dfrac{\pi}{4}-2\alpha\right)$ using the double-angle formula:&gt;&gt; &lt;&lt;\[
+\begin{aligned}
+\cos(2\theta) &amp;= 2\cos^2(\theta) - 1 \\
+\cos\left(\dfrac{\pi}{4}-2\alpha\right) &amp;= 2\cos^2\left(\dfrac{\pi}{8}-\alpha\right) - 1 \\
+&amp;= 2\left(\dfrac{1}{6}\right)^2 - 1 \\
+&amp;= 2\left(\dfrac{1}{36}\right) - 1 \\
+&amp;= \dfrac{2}{36} - 1 \\
+&amp;= - \dfrac{17}{18}.
+\end{aligned}
+\]&gt;&gt; &lt;&lt;Next, to find the value of $\cos\left(\dfrac{3\pi}{4}+2\alpha\right)$, we use the identity for cosine of a negative angle:&gt;&gt; &lt;&lt;\[
+\begin{aligned}
+\cos(\pi - \theta) &amp;= -\cos(\theta) \\
+\cos\left(\dfrac{3\pi}{4}+2\alpha\right) &amp;= \cos\left(\pi - \left(\dfrac{\pi}{4}-2\alpha\right)\right) \\
+&amp;= -\cos\left(\dfrac{\pi}{4}-2\alpha\right) \\
+&amp;= -\left(-\dfrac{17}{18}\right) \\
+&amp;= \boxed{\dfrac{17}{18}}.
+\end{aligned}
+\]&gt;&gt;</div>
+      <div><strong>Gold Answer:</strong> The answer is: \dfrac{17}{18}</div>
+      <div><strong>Student Final Output:</strong> The answer is: \frac{17}{18}</div>
+    </div>
+    
+        <div style="padding: 10px 16px; border-bottom: 1px solid #ddd; font-family: sans-serif;">
+          <div><strong>PCA explained variance:</strong> PC1=26.22%, PC2=6.28%, PC3=5.77% | cumulative=38.28% | fit points: 1128</div><div><strong>Teacher-student principal-axis alignment (high-dim, absolute cosine):</strong> 0.0582 | valid tasks: 1</div><div><strong>Student mean orthogonal step strength (high-dim):</strong> 23.0390 | valid chains: 1 | total hops: 5</div>
+        </div>
+        
+  <div id="plot" style="width:100%; height:85vh;"></div>
+  
+  <script>
+    const data = [{"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#6c97ba", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 0}, "x": [29.645999908447266, 28.589698791503906], "y": [6.457291603088379, 12.339924812316895], "z": [-2.2598633766174316, 2.944795846939087]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#3a6392", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 1}, "x": [28.589698791503906, 25.032108306884766], "y": [12.339924812316895, 7.208431720733643], "z": [2.944795846939087, 4.515997886657715]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#08306b", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 2}, "x": [25.032108306884766, 28.773656845092773], "y": [7.208431720733643, 8.821261405944824], "z": [4.515997886657715, 3.894116163253784]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#e89683", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 0}, "x": [6.086981296539307, -45.105613708496094], "y": [-33.96706008911133, -3.9823005199432373], "z": [-21.080608367919922, -1.5602322816848755]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#d47066", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 1}, "x": [-45.105613708496094, -56.3946418762207], "y": [-3.9823005199432373, 14.982665061950684], "z": [-1.5602322816848755, 4.838402271270752]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#c14b48", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 2}, "x": [-56.3946418762207, -55.50855255126953], "y": [14.982665061950684, 18.916162490844727], "z": [4.838402271270752, 1.0025497674942017]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#ad252b", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 3}, "x": [-55.50855255126953, -54.938385009765625], "y": [18.916162490844727, 20.216981887817383], "z": [1.0025497674942017, -1.639751672744751]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#99000d", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 4}, "x": [-54.938385009765625, -54.4696044921875], "y": [20.216981887817383, 20.878902435302734], "z": [-1.639751672744751, -2.943974494934082]}, {"type": "scatter3d", "mode": "markers", "name": "Teacher", "showlegend": true, "text": ["task_id: 19<br>step_index: 0<br>step: To solve this problem, we utilize the double-angle cosine formula and trigonometric identities.<br>student_accuracy: wrong<br>student_prediction: The answer is: \\frac{17}{18}", "task_id: 19<br>step_index: 1<br>step: Given $\\cos\\left(\\dfrac{\\pi}{8}-\\alpha\\right) = \\frac{1}{6}$, let&#x27;s find the value of $\\cos\\left(\\dfrac{\\pi}{4}-2\\alpha\\right)$ using the double-angle formula:<br>student_accuracy: wrong<br>student_prediction: The answer is: \\frac{17}{18}", "task_id: 19<br>step_index: 2<br>step: \\[\n\\begin{aligned}\n\\cos(2\\theta) &amp;= 2\\cos^2(\\theta) - 1 \\\\\n\\cos\\left(\\dfrac{\\pi}{4}-2\\alpha\\right) &amp;= 2\\cos^2\\left(\\dfrac{\\pi}{8}-\\alpha\\right) - 1 \\\\\n&amp;= 2\\left(\\dfrac{1}{6}\\right)^2 - 1 \\\\\n&amp;= 2\\left(\\dfrac{1}{36}\\right) - 1 \\\\\n&amp;= \\dfrac{2}{36} - 1 \\\\\n&amp;= - \\dfrac{17}{18}.\n\\end{aligned}\n\\]<br>student_accuracy: wrong<br>student_prediction: The answer is: \\frac{17}{18}", "task_id: 19<br>step_index: 3<br>step: Next, to find the value of $\\cos\\left(\\dfrac{3\\pi}{4}+2\\alpha\\right)$, we use the identity for cosine of a negative angle:<br>student_accuracy: wrong<br>student_prediction: The answer is: \\frac{17}{18}"], "hoverinfo": "text", "marker": {"size": 4, "color": ["#9ecae1", "#6c97ba", "#3a6392", "#08306b"], "symbol": "circle", "line": {"width": 0.4, "color": "#ffffff"}}, "meta": {"trace_role": "marker"}, "x": [29.645999908447266, 28.589698791503906, 25.032108306884766, 28.773656845092773], "y": [6.457291603088379, 12.339924812316895, 7.208431720733643, 8.821261405944824], "z": [-2.2598633766174316, 2.944795846939087, 4.515997886657715, 3.894116163253784]}, {"type": "scatter3d", "mode": "markers", "name": "Student", "showlegend": true, "text": ["task_id: 19<br>latent_step: 0<br>student_accuracy: wrong<br>student_prediction: The answer is: \\frac{17}{18}<br>eval_latent_budget: 6<br>plot_latent_budget: 6", "task_id: 19<br>latent_step: 1<br>student_accuracy: wrong<br>student_prediction: The answer is: \\frac{17}{18}<br>eval_latent_budget: 6<br>plot_latent_budget: 6", "task_id: 19<br>latent_step: 2<br>student_accuracy: wrong<br>student_prediction: The answer is: \\frac{17}{18}<br>eval_latent_budget: 6<br>plot_latent_budget: 6", "task_id: 19<br>latent_step: 3<br>student_accuracy: wrong<br>student_prediction: The answer is: \\frac{17}{18}<br>eval_latent_budget: 6<br>plot_latent_budget: 6", "task_id: 19<br>latent_step: 4<br>student_accuracy: wrong<br>student_prediction: The answer is: \\frac{17}{18}<br>eval_latent_budget: 6<br>plot_latent_budget: 6", "task_id: 19<br>latent_step: 5<br>student_accuracy: wrong<br>student_prediction: The answer is: \\frac{17}{18}<br>eval_latent_budget: 6<br>plot_latent_budget: 6<br>student_eval_final_step: final output used for accuracy<br>student_final_step: final output"], "hoverinfo": "text", "marker": {"size": 4, "color": ["#fcbba1", "#e89683", "#d47066", "#c14b48", "#ad252b", "#99000d"], "symbol": "diamond", "line": {"width": 0.4, "color": "#ffffff"}}, "meta": {"trace_role": "marker"}, "x": [6.086981296539307, -45.105613708496094, -56.3946418762207, -55.50855255126953, -54.938385009765625, -54.4696044921875], "y": [-33.96706008911133, -3.9823005199432373, 14.982665061950684, 18.916162490844727, 20.216981887817383, 20.878902435302734], "z": [-21.080608367919922, -1.5602322816848755, 4.838402271270752, 1.0025497674942017, -1.639751672744751, -2.943974494934082]}];
+    const layout = {"title": {"text": "Task 5 | numinamath_cot test"}, "template": "plotly_white", "scene": {"xaxis": {"showgrid": true, "gridcolor": "#e8e8e8", "zeroline": false, "title": ""}, "yaxis": {"showgrid": true, "gridcolor": "#e8e8e8", "zeroline": false, "title": ""}, "zaxis": {"showgrid": true, "gridcolor": "#e8e8e8", "zeroline": false, "title": ""}}, "margin": {"l": 0, "r": 0, "t": 60, "b": 0}, "legend": {"orientation": "h"}, "hovermode": "closest"};
+    const plotDiv = document.getElementById('plot');
+    Plotly.newPlot(plotDiv, data, layout, {responsive: true, displaylogo: false});
+    
+    
+  </script>
+</body>
+</html>

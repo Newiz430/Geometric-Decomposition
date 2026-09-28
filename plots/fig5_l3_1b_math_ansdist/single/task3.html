@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Task 3 | math_test.json test</title>
+  <script src="../_assets/plotly.min.js"></script>
+</head>
+<body style="margin:0; background:#ffffff;">
+  
+    
+    <div style="padding: 12px 16px; border-bottom: 1px solid #ddd; font-family: sans-serif; display:flex; gap:24px; align-items:center;">
+      <div><strong>Color Key:</strong></div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span style="display:inline-block; width:14px; height:14px; border-radius:50%; background:#08306b; border:1px solid #ffffff;"></span>
+        <span>Teacher chain (blue)</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span style="display:inline-block; width:14px; height:14px; transform:rotate(45deg); background:#99000d; border:1px solid #ffffff;"></span>
+        <span>Student chain (orange)</span>
+      </div>
+    </div>
+    
+    <div style="padding: 16px; border-bottom: 1px solid #ddd; font-family: sans-serif;">
+      <div><strong>Task ID:</strong> 3</div>
+      <div><strong>Student Accuracy:</strong> wrong</div>
+      <div><strong>Question:</strong> If $f(c)=\frac{3}{2c-3}$, find $\frac{kn^2}{lm}$ when $f^{-1}(c)\times c \times f(c)$ equals the simplified fraction$\frac{kc+l}{mc+n}$, where $k,l,m,\text{ and }n$ are integers.</div>
+      <div><strong>Teacher CoT:</strong> &lt;&lt;Apply the definition of $f$ to the identity $f(f^{-1}(c))=c$ to find \begin{align*}
+c&amp;=\frac{3}{2f^{-1}(c)-3}\quad\Rightarrow\\
+c(2f^{-1}(c)-3)&amp;=3\quad\Rightarrow\\
+2f^{-1}(c)-3&amp;=\frac{3}{c}\quad\Rightarrow\\
+2f^{-1}(c)&amp;=\frac{3}{c}+3\quad\Rightarrow\\
+f^{-1}(c)&amp;=\frac{3}{2c}+\frac{3}{2}\quad\Rightarrow\\
+&amp;=\frac{3}{2}\left(\frac{1}{c}+1\right).
+\end{align*}&gt;&gt; &lt;&lt;Therefore, $f^{-1}(c)\times c \times f(c)$ can be found: \begin{align*}
+f^{-1}(c)\times c \times f(c)&amp;=\left(\frac{3}{2}\left(\frac{1}{c}+1\right)\right)\times c \times \frac{3}{2c-3}\quad\Rightarrow\\
+&amp;=\frac{3}{2}\times\frac{1+c}{c}\times c \times\frac{3}{2c-3}\quad\Rightarrow\\
+&amp;=\frac{3\times (1+c)\times 3}{2 \times (2c-3)}\quad\Rightarrow\\
+&amp;=\frac{9+9c}{4c-6}\quad\Rightarrow\\
+&amp;=\frac{9c+9}{4c-6}.
+\end{align*}&gt;&gt; &lt;&lt;Thus, $k=9$, $l=9$, $m=4$, and $n=-6$.&gt;&gt; &lt;&lt;So, $\frac{kn^2}{lm}=\frac{9\times(-6)^2}{9\times 4}=\boxed{9}$.&gt;&gt;</div>
+      <div><strong>Gold Answer:</strong> The answer is: 9</div>
+      <div><strong>Student Final Output:</strong> The answer is: 2</div>
+    </div>
+    
+        <div style="padding: 10px 16px; border-bottom: 1px solid #ddd; font-family: sans-serif;">
+          <div><strong>PCA explained variance:</strong> PC1=70.90%, PC2=10.14%, PC3=1.43% | cumulative=82.46% | fit points: 9679</div><div><strong>Teacher-student principal-axis alignment (high-dim, absolute cosine):</strong> 0.0635 | valid tasks: 1</div><div><strong>Student mean orthogonal step strength (high-dim):</strong> 5.2506 | valid chains: 1 | total hops: 5</div>
+        </div>
+        
+  <div id="plot" style="width:100%; height:85vh;"></div>
+  
+  <script>
+    const data = [{"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#6c97ba", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 0}, "x": [58.68475341796875, 60.180110931396484], "y": [0.03077625297009945, -0.219511479139328], "z": [20.286209106445312, 18.732892990112305]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#3a6392", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 1}, "x": [60.180110931396484, 62.019813537597656], "y": [-0.219511479139328, -3.6532747745513916], "z": [18.732892990112305, -0.7645699977874756]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#08306b", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 2}, "x": [62.019813537597656, 59.98210525512695], "y": [-3.6532747745513916, -1.2079280614852905], "z": [-0.7645699977874756, 16.389266967773438]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#e89683", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 0}, "x": [-24.470796585083008, -38.07119369506836], "y": [54.913516998291016, -7.45021915435791], "z": [0.23188111186027527, -0.6617740988731384]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#d47066", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 1}, "x": [-38.07119369506836, -38.70269775390625], "y": [-7.45021915435791, -8.918120384216309], "z": [-0.6617740988731384, -0.23719893395900726]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#c14b48", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 2}, "x": [-38.70269775390625, -38.91141128540039], "y": [-8.918120384216309, -9.403697967529297], "z": [-0.23719893395900726, -0.08540862053632736]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#ad252b", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 3}, "x": [-38.91141128540039, -38.936588287353516], "y": [-9.403697967529297, -9.982222557067871], "z": [-0.08540862053632736, 0.03617439046502113]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#99000d", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 4}, "x": [-38.936588287353516, -38.821693420410156], "y": [-9.982222557067871, -10.297142028808594], "z": [0.03617439046502113, 0.09619137644767761]}, {"type": "scatter3d", "mode": "markers", "name": "Teacher", "showlegend": true, "text": ["task_id: 339<br>step_index: 0<br>step: Apply the definition of $f$ to the identity $f(f^{-1}(c))=c$ to find \\begin{align*}\nc&amp;=\\frac{3}{2f^{-1}(c)-3}\\quad\\Rightarrow\\\\\nc(2f^{-1}(c)-3)&amp;=3\\quad\\Rightarrow\\\\\n2f^{-1}(c)-3&amp;=\\frac{3}{c}\\quad\\Rightarrow\\\\\n2f^{-1}(c)&amp;=\\frac{3}{c}+3\\quad\\Rightarrow\\\\\nf^{-1}(c)&amp;=\\frac{3}{2c}+\\frac{3}{2}\\quad\\Rightarrow\\\\\n&amp;=\\frac{3}{2}\\left(\\frac{1}{c}+1\\right).\n\\end{align*}<br>student_accuracy: wrong<br>student_prediction: The answer is: 2", "task_id: 339<br>step_index: 1<br>step: Therefore, $f^{-1}(c)\\times c \\times f(c)$ can be found: \\begin{align*}\nf^{-1}(c)\\times c \\times f(c)&amp;=\\left(\\frac{3}{2}\\left(\\frac{1}{c}+1\\right)\\right)\\times c \\times \\frac{3}{2c-3}\\quad\\Rightarrow\\\\\n&amp;=\\frac{3}{2}\\times\\frac{1+c}{c}\\times c \\times\\frac{3}{2c-3}\\quad\\Rightarrow\\\\\n&amp;=\\frac{3\\times (1+c)\\times 3}{2 \\times (2c-3)}\\quad\\Rightarrow\\\\\n&amp;=\\frac{9+9c}{4c-6}\\quad\\Rightarrow\\\\\n&amp;=\\frac{9c+9}{4c-6}.\n\\end{align*}<br>student_accuracy: wrong<br>student_prediction: The answer is: 2", "task_id: 339<br>step_index: 2<br>step: Thus, $k=9$, $l=9$, $m=4$, and $n=-6$.<br>student_accuracy: wrong<br>student_prediction: The answer is: 2", "task_id: 339<br>step_index: 3<br>step: So, $\\frac{kn^2}{lm}=\\frac{9\\times(-6)^2}{9\\times 4}=\\boxed{9}$.<br>student_accuracy: wrong<br>student_prediction: The answer is: 2"], "hoverinfo": "text", "marker": {"size": 4, "color": ["#9ecae1", "#6c97ba", "#3a6392", "#08306b"], "symbol": "circle", "line": {"width": 0.4, "color": "#ffffff"}}, "meta": {"trace_role": "marker"}, "x": [58.68475341796875, 60.180110931396484, 62.019813537597656, 59.98210525512695], "y": [0.03077625297009945, -0.219511479139328, -3.6532747745513916, -1.2079280614852905], "z": [20.286209106445312, 18.732892990112305, -0.7645699977874756, 16.389266967773438]}, {"type": "scatter3d", "mode": "markers", "name": "Student", "showlegend": true, "text": ["task_id: 339<br>latent_step: 0<br>student_accuracy: wrong<br>student_prediction: The answer is: 2<br>eval_latent_budget: 6<br>plot_latent_budget: 6", "task_id: 339<br>latent_step: 1<br>student_accuracy: wrong<br>student_prediction: The answer is: 2<br>eval_latent_budget: 6<br>plot_latent_budget: 6", "task_id: 339<br>latent_step: 2<br>student_accuracy: wrong<br>student_prediction: The answer is: 2<br>eval_latent_budget: 6<br>plot_latent_budget: 6", "task_id: 339<br>latent_step: 3<br>student_accuracy: wrong<br>student_prediction: The answer is: 2<br>eval_latent_budget: 6<br>plot_latent_budget: 6", "task_id: 339<br>latent_step: 4<br>student_accuracy: wrong<br>student_prediction: The answer is: 2<br>eval_latent_budget: 6<br>plot_latent_budget: 6", "task_id: 339<br>latent_step: 5<br>student_accuracy: wrong<br>student_prediction: The answer is: 2<br>eval_latent_budget: 6<br>plot_latent_budget: 6<br>student_eval_final_step: final output used for accuracy<br>student_final_step: final output"], "hoverinfo": "text", "marker": {"size": 4, "color": ["#fcbba1", "#e89683", "#d47066", "#c14b48", "#ad252b", "#99000d"], "symbol": "diamond", "line": {"width": 0.4, "color": "#ffffff"}}, "meta": {"trace_role": "marker"}, "x": [-24.470796585083008, -38.07119369506836, -38.70269775390625, -38.91141128540039, -38.936588287353516, -38.821693420410156], "y": [54.913516998291016, -7.45021915435791, -8.918120384216309, -9.403697967529297, -9.982222557067871, -10.297142028808594], "z": [0.23188111186027527, -0.6617740988731384, -0.23719893395900726, -0.08540862053632736, 0.03617439046502113, 0.09619137644767761]}];
+    const layout = {"title": {"text": "Task 3 | math_test.json test"}, "template": "plotly_white", "scene": {"xaxis": {"showgrid": true, "gridcolor": "#e8e8e8", "zeroline": false, "title": ""}, "yaxis": {"showgrid": true, "gridcolor": "#e8e8e8", "zeroline": false, "title": ""}, "zaxis": {"showgrid": true, "gridcolor": "#e8e8e8", "zeroline": false, "title": ""}}, "margin": {"l": 0, "r": 0, "t": 60, "b": 0}, "legend": {"orientation": "h"}, "hovermode": "closest"};
+    const plotDiv = document.getElementById('plot');
+    Plotly.newPlot(plotDiv, data, layout, {responsive: true, displaylogo: false});
+    
+    
+  </script>
+</body>
+</html>

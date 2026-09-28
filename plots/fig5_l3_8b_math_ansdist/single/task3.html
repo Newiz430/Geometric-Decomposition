@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Task 3 | math_test.json test</title>
+  <script src="../_assets/plotly.min.js"></script>
+</head>
+<body style="margin:0; background:#ffffff;">
+  
+    
+    <div style="padding: 12px 16px; border-bottom: 1px solid #ddd; font-family: sans-serif; display:flex; gap:24px; align-items:center;">
+      <div><strong>Color Key:</strong></div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span style="display:inline-block; width:14px; height:14px; border-radius:50%; background:#08306b; border:1px solid #ffffff;"></span>
+        <span>Teacher chain (blue)</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span style="display:inline-block; width:14px; height:14px; transform:rotate(45deg); background:#99000d; border:1px solid #ffffff;"></span>
+        <span>Student chain (orange)</span>
+      </div>
+    </div>
+    
+    <div style="padding: 16px; border-bottom: 1px solid #ddd; font-family: sans-serif;">
+      <div><strong>Task ID:</strong> 3</div>
+      <div><strong>Student Accuracy:</strong> wrong</div>
+      <div><strong>Question:</strong> Let $m$ and $n$ satisfy $mn=7$ and $m+n=8$. What is $|m-n|$?</div>
+      <div><strong>Teacher CoT:</strong> &lt;&lt;We have two equations and two variables, so it&#x27;s possible to solve for $m$ and $n$ directly and then calculate $|m-n|$.&gt;&gt; &lt;&lt;However, doing so is messy, so we look for an alternative approach.&gt;&gt; &lt;&lt;We square the second equation to get $(m+n)^2 = m^2 + 2mn +n^2 = 64$.&gt;&gt; &lt;&lt;We know that $mn=7$, so we can subtract the equation $4mn=28$ to get that $m^2 -2mn + n^2 = (m-n)^2 = 36$.&gt;&gt; &lt;&lt;This gives us that $m-n=\pm 6$ so $|m-n|=\boxed{6}$.&gt;&gt;</div>
+      <div><strong>Gold Answer:</strong> The answer is: 6</div>
+      <div><strong>Student Final Output:</strong> The answer is: 8</div>
+    </div>
+    
+        <div style="padding: 10px 16px; border-bottom: 1px solid #ddd; font-family: sans-serif;">
+          <div><strong>PCA explained variance:</strong> PC1=64.83%, PC2=11.12%, PC3=2.76% | cumulative=78.71% | fit points: 9679</div><div><strong>Teacher-student principal-axis alignment (high-dim, absolute cosine):</strong> 0.0571 | valid tasks: 1</div><div><strong>Student mean orthogonal step strength (high-dim):</strong> 16.9955 | valid chains: 1 | total hops: 5</div>
+        </div>
+        
+  <div id="plot" style="width:100%; height:85vh;"></div>
+  
+  <script>
+    const data = [{"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#78a4c4", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 0}, "x": [82.79615020751953, 76.37312316894531], "y": [0.006766046397387981, 2.5157341957092285], "z": [27.01288604736328, 43.162330627441406]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#537da6", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 1}, "x": [76.37312316894531, 84.72633361816406], "y": [2.5157341957092285, -4.701870918273926], "z": [43.162330627441406, -9.252124786376953]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#2e5688", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 2}, "x": [84.72633361816406, 86.3724365234375], "y": [-4.701870918273926, -5.62702751159668], "z": [-9.252124786376953, -2.792699098587036]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#08306b", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 3}, "x": [86.3724365234375, 82.29893493652344], "y": [-5.62702751159668, -4.709146976470947], "z": [-2.792699098587036, -10.9473295211792]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#e89683", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 0}, "x": [-24.33740997314453, -48.07581329345703], "y": [76.52330017089844, 4.519038677215576], "z": [1.3609919548034668, 8.503060340881348]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#d47066", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 1}, "x": [-48.07581329345703, -52.8887939453125], "y": [4.519038677215576, -6.338271617889404], "z": [8.503060340881348, 4.223013401031494]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#c14b48", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 2}, "x": [-52.8887939453125, -55.18167495727539], "y": [-6.338271617889404, -11.499740600585938], "z": [4.223013401031494, 1.809309720993042]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#ad252b", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 3}, "x": [-55.18167495727539, -56.14345932006836], "y": [-11.499740600585938, -15.670356750488281], "z": [1.809309720993042, 0.17976874113082886]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#99000d", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 4}, "x": [-56.14345932006836, -56.37541961669922], "y": [-15.670356750488281, -18.19828224182129], "z": [0.17976874113082886, -0.7940701842308044]}, {"type": "scatter3d", "mode": "markers", "name": "Teacher", "showlegend": true, "text": ["task_id: 65<br>step_index: 0<br>step: We have two equations and two variables, so it&#x27;s possible to solve for $m$ and $n$ directly and then calculate $|m-n|$.<br>student_accuracy: wrong<br>student_prediction: The answer is: 8", "task_id: 65<br>step_index: 1<br>step: However, doing so is messy, so we look for an alternative approach.<br>student_accuracy: wrong<br>student_prediction: The answer is: 8", "task_id: 65<br>step_index: 2<br>step: We square the second equation to get $(m+n)^2 = m^2 + 2mn +n^2 = 64$.<br>student_accuracy: wrong<br>student_prediction: The answer is: 8", "task_id: 65<br>step_index: 3<br>step: We know that $mn=7$, so we can subtract the equation $4mn=28$ to get that $m^2 -2mn + n^2 = (m-n)^2 = 36$.<br>student_accuracy: wrong<br>student_prediction: The answer is: 8", "task_id: 65<br>step_index: 4<br>step: This gives us that $m-n=\\pm 6$ so $|m-n|=\\boxed{6}$.<br>student_accuracy: wrong<br>student_prediction: The answer is: 8"], "hoverinfo": "text", "marker": {"size": 4, "color": ["#9ecae1", "#78a4c4", "#537da6", "#2e5688", "#08306b"], "symbol": "circle", "line": {"width": 0.4, "color": "#ffffff"}}, "meta": {"trace_role": "marker"}, "x": [82.79615020751953, 76.37312316894531, 84.72633361816406, 86.3724365234375, 82.29893493652344], "y": [0.006766046397387981, 2.5157341957092285, -4.701870918273926, -5.62702751159668, -4.709146976470947], "z": [27.01288604736328, 43.162330627441406, -9.252124786376953, -2.792699098587036, -10.9473295211792]}, {"type": "scatter3d", "mode": "markers", "name": "Student", "showlegend": true, "text": ["task_id: 65<br>latent_step: 0<br>student_accuracy: wrong<br>student_prediction: The answer is: 8<br>eval_latent_budget: 6<br>plot_latent_budget: 6", "task_id: 65<br>latent_step: 1<br>student_accuracy: wrong<br>student_prediction: The answer is: 8<br>eval_latent_budget: 6<br>plot_latent_budget: 6", "task_id: 65<br>latent_step: 2<br>student_accuracy: wrong<br>student_prediction: The answer is: 8<br>eval_latent_budget: 6<br>plot_latent_budget: 6", "task_id: 65<br>latent_step: 3<br>student_accuracy: wrong<br>student_prediction: The answer is: 8<br>eval_latent_budget: 6<br>plot_latent_budget: 6", "task_id: 65<br>latent_step: 4<br>student_accuracy: wrong<br>student_prediction: The answer is: 8<br>eval_latent_budget: 6<br>plot_latent_budget: 6", "task_id: 65<br>latent_step: 5<br>student_accuracy: wrong<br>student_prediction: The answer is: 8<br>eval_latent_budget: 6<br>plot_latent_budget: 6<br>student_eval_final_step: final output used for accuracy<br>student_final_step: final output"], "hoverinfo": "text", "marker": {"size": 4, "color": ["#fcbba1", "#e89683", "#d47066", "#c14b48", "#ad252b", "#99000d"], "symbol": "diamond", "line": {"width": 0.4, "color": "#ffffff"}}, "meta": {"trace_role": "marker"}, "x": [-24.33740997314453, -48.07581329345703, -52.8887939453125, -55.18167495727539, -56.14345932006836, -56.37541961669922], "y": [76.52330017089844, 4.519038677215576, -6.338271617889404, -11.499740600585938, -15.670356750488281, -18.19828224182129], "z": [1.3609919548034668, 8.503060340881348, 4.223013401031494, 1.809309720993042, 0.17976874113082886, -0.7940701842308044]}];
+    const layout = {"title": {"text": "Task 3 | math_test.json test"}, "template": "plotly_white", "scene": {"xaxis": {"showgrid": true, "gridcolor": "#e8e8e8", "zeroline": false, "title": ""}, "yaxis": {"showgrid": true, "gridcolor": "#e8e8e8", "zeroline": false, "title": ""}, "zaxis": {"showgrid": true, "gridcolor": "#e8e8e8", "zeroline": false, "title": ""}}, "margin": {"l": 0, "r": 0, "t": 60, "b": 0}, "legend": {"orientation": "h"}, "hovermode": "closest"};
+    const plotDiv = document.getElementById('plot');
+    Plotly.newPlot(plotDiv, data, layout, {responsive: true, displaylogo: false});
+    
+    
+  </script>
+</body>
+</html>

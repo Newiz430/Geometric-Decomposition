@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Task 5 | math_test.json test</title>
+  <script src="../_assets/plotly.min.js"></script>
+</head>
+<body style="margin:0; background:#ffffff;">
+  
+    
+    <div style="padding: 12px 16px; border-bottom: 1px solid #ddd; font-family: sans-serif; display:flex; gap:24px; align-items:center;">
+      <div><strong>Color Key:</strong></div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span style="display:inline-block; width:14px; height:14px; border-radius:50%; background:#08306b; border:1px solid #ffffff;"></span>
+        <span>Teacher chain (blue)</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span style="display:inline-block; width:14px; height:14px; transform:rotate(45deg); background:#99000d; border:1px solid #ffffff;"></span>
+        <span>Student chain (orange)</span>
+      </div>
+    </div>
+    
+    <div style="padding: 16px; border-bottom: 1px solid #ddd; font-family: sans-serif;">
+      <div><strong>Task ID:</strong> 5</div>
+      <div><strong>Student Accuracy:</strong> correct</div>
+      <div><strong>Question:</strong> What is the positive difference between $120\%$ of 30 and $130\%$ of 20?</div>
+      <div><strong>Teacher CoT:</strong> &lt;&lt;One hundred twenty percent of 30 is $120\cdot30\cdot\frac{1}{100}=36$, and $130\%$ of 20 is $ 130\cdot 20\cdot\frac{1}{100}=26$.&gt;&gt; &lt;&lt;The difference between 36 and 26 is $\boxed{10}$.&gt;&gt;</div>
+      <div><strong>Gold Answer:</strong> The answer is: 10</div>
+      <div><strong>Student Final Output:</strong> The answer is: 10</div>
+    </div>
+    
+        <div style="padding: 10px 16px; border-bottom: 1px solid #ddd; font-family: sans-serif;">
+          <div><strong>PCA explained variance:</strong> PC1=64.83%, PC2=11.12%, PC3=2.76% | cumulative=78.71% | fit points: 9679</div><div><strong>Teacher-student principal-axis alignment (high-dim, absolute cosine):</strong> 0.0402 | valid tasks: 1</div><div><strong>Student mean orthogonal step strength (high-dim):</strong> 15.7528 | valid chains: 1 | total hops: 5</div>
+        </div>
+        
+  <div id="plot" style="width:100%; height:85vh;"></div>
+  
+  <script>
+    const data = [{"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#08306b", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 0}, "x": [80.16263580322266, 79.0784683227539], "y": [-6.218783378601074, -4.511518955230713], "z": [-12.045188903808594, 12.368536949157715]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#e89683", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 0}, "x": [-29.510278701782227, -51.11424255371094], "y": [73.19676208496094, -0.3452155888080597], "z": [-0.2122664600610733, 4.648165225982666]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#d47066", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 1}, "x": [-51.11424255371094, -55.06496047973633], "y": [-0.3452155888080597, -9.045232772827148], "z": [4.648165225982666, 0.13465917110443115]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#c14b48", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 2}, "x": [-55.06496047973633, -56.76286697387695], "y": [-9.045232772827148, -13.74344253540039], "z": [0.13465917110443115, -1.9879785776138306]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#ad252b", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 3}, "x": [-56.76286697387695, -57.56084442138672], "y": [-13.74344253540039, -17.645809173583984], "z": [-1.9879785776138306, -3.534836530685425]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#99000d", "width": 3}, "meta": {"trace_role": "segment", "segment_index": 4}, "x": [-57.56084442138672, -57.54306411743164], "y": [-17.645809173583984, -19.819091796875], "z": [-3.534836530685425, -4.660125255584717]}, {"type": "scatter3d", "mode": "markers", "name": "Teacher", "showlegend": true, "text": ["task_id: 1<br>step_index: 0<br>step: One hundred twenty percent of 30 is $120\\cdot30\\cdot\\frac{1}{100}=36$, and $130\\%$ of 20 is $ 130\\cdot 20\\cdot\\frac{1}{100}=26$.<br>student_accuracy: correct<br>student_prediction: The answer is: 10", "task_id: 1<br>step_index: 1<br>step: The difference between 36 and 26 is $\\boxed{10}$.<br>student_accuracy: correct<br>student_prediction: The answer is: 10"], "hoverinfo": "text", "marker": {"size": 4, "color": ["#9ecae1", "#08306b"], "symbol": "circle", "line": {"width": 0.4, "color": "#ffffff"}}, "meta": {"trace_role": "marker"}, "x": [80.16263580322266, 79.0784683227539], "y": [-6.218783378601074, -4.511518955230713], "z": [-12.045188903808594, 12.368536949157715]}, {"type": "scatter3d", "mode": "markers", "name": "Student", "showlegend": true, "text": ["task_id: 1<br>latent_step: 0<br>student_accuracy: correct<br>student_prediction: The answer is: 10<br>eval_latent_budget: 6<br>plot_latent_budget: 6", "task_id: 1<br>latent_step: 1<br>student_accuracy: correct<br>student_prediction: The answer is: 10<br>eval_latent_budget: 6<br>plot_latent_budget: 6", "task_id: 1<br>latent_step: 2<br>student_accuracy: correct<br>student_prediction: The answer is: 10<br>eval_latent_budget: 6<br>plot_latent_budget: 6", "task_id: 1<br>latent_step: 3<br>student_accuracy: correct<br>student_prediction: The answer is: 10<br>eval_latent_budget: 6<br>plot_latent_budget: 6", "task_id: 1<br>latent_step: 4<br>student_accuracy: correct<br>student_prediction: The answer is: 10<br>eval_latent_budget: 6<br>plot_latent_budget: 6", "task_id: 1<br>latent_step: 5<br>student_accuracy: correct<br>student_prediction: The answer is: 10<br>eval_latent_budget: 6<br>plot_latent_budget: 6<br>student_eval_final_step: final output used for accuracy<br>student_final_step: final output"], "hoverinfo": "text", "marker": {"size": 4, "color": ["#fcbba1", "#e89683", "#d47066", "#c14b48", "#ad252b", "#99000d"], "symbol": "diamond", "line": {"width": 0.4, "color": "#ffffff"}}, "meta": {"trace_role": "marker"}, "x": [-29.510278701782227, -51.11424255371094, -55.06496047973633, -56.76286697387695, -57.56084442138672, -57.54306411743164], "y": [73.19676208496094, -0.3452155888080597, -9.045232772827148, -13.74344253540039, -17.645809173583984, -19.819091796875], "z": [-0.2122664600610733, 4.648165225982666, 0.13465917110443115, -1.9879785776138306, -3.534836530685425, -4.660125255584717]}];
+    const layout = {"title": {"text": "Task 5 | math_test.json test"}, "template": "plotly_white", "scene": {"xaxis": {"showgrid": true, "gridcolor": "#e8e8e8", "zeroline": false, "title": ""}, "yaxis": {"showgrid": true, "gridcolor": "#e8e8e8", "zeroline": false, "title": ""}, "zaxis": {"showgrid": true, "gridcolor": "#e8e8e8", "zeroline": false, "title": ""}}, "margin": {"l": 0, "r": 0, "t": 60, "b": 0}, "legend": {"orientation": "h"}, "hovermode": "closest"};
+    const plotDiv = document.getElementById('plot');
+    Plotly.newPlot(plotDiv, data, layout, {responsive: true, displaylogo: false});
+    
+    
+  </script>
+</body>
+</html>

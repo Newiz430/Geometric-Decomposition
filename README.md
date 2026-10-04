@@ -2,7 +2,11 @@
 
 The result plotly diagrams can be found in `./plots/`.
 
-> :warning:Note: Plotly cannot directly render in the preview mode. Download the directories under `./plots/` (with assets) and open the HTMLs instead. 
+> :warning:Note: Plotly cannot directly render in the online preview mode. Download the directories under `./plots/` (with assets) and open the HTMLs instead. 
+
+## Question groups in $\S2.1$ and $\S B.1$
+
+`./plots/fig2_l3_8b/questions/` gives the three question groups created from GSM8K and MATH. Each `.json` file contains 60 questions. Each group consists of 20 consecutive questions: the first 10 employ reasoning template 1 and the last 10 employ reasoning template 2.
 
 # Quantitative results
 

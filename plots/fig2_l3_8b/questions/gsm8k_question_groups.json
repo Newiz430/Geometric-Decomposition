@@ -1,0 +1,302 @@
+[
+  {
+    "question": "Billy sells CDs. He has 1,250 customers on Wednesday. His first 500 customers buy 3 CDs each. His next 450 customers buy 8 CDs each. His last 300 customers do not buy any CDs. How many CDs does Billy sell on Wednesday?",
+    "cot": "The first part contributes 500 * 3 = 1,500. The second part contributes 450 * 8 = 3,600. The remaining part contributes 0, so the total is 1,500 + 3,600 + 0 = 5,100.",
+    "answer": "5100"
+  },
+  {
+    "question": "At a comic shop, the first 600 customers each buy 12 comics. The next 1,300 customers each buy 4 comics. The last 500 customers buy none. How many comics are sold altogether?",
+    "cot": "The first part contributes 600 * 12 = 7,200. The second part contributes 1,300 * 4 = 5,200. The remaining part contributes 0, so the total is 7,200 + 5,200 + 0 = 12,400.",
+    "answer": "12400"
+  },
+  {
+    "question": "A lemonade stand serves 18,000 customers. The first 7,500 customers each buy 4 cups. The next 3,200 customers each buy 7 cups. The last 7,300 customers buy none. How many cups does the stand sell?",
+    "cot": "The first part contributes 7,500 * 4 = 30,000. The second part contributes 3,200 * 7 = 22,400. The remaining part contributes 0, so the total is 30,000 + 22,400 + 0 = 52,400.",
+    "answer": "52400"
+  },
+  {
+    "question": "A library gives out bookmarks to 75,000 students. The first 32,000 students take 5 bookmarks each. The next 18,000 students take 9 bookmarks each. The last 25,000 students take none. How many bookmarks are given out altogether?",
+    "cot": "The first part contributes 32,000 * 5 = 160,000. The second part contributes 18,000 * 9 = 162,000. The remaining part contributes 0, so the total is 160,000 + 162,000 + 0 = 322,000.",
+    "answer": "322000"
+  },
+  {
+    "question": "At an arcade counter, the first 125,000 kids win 8 tokens each. The next 175,000 kids win 3 tokens each. The last 120,000 kids win none. How many tokens are handed out in total?",
+    "cot": "The first part contributes 125,000 * 8 = 1,000,000. The second part contributes 175,000 * 3 = 525,000. The remaining part contributes 0, so the total is 1,000,000 + 525,000 + 0 = 1,525,000.",
+    "answer": "1525000"
+  },
+  {
+    "question": "At an orchard, the first 2,500 workers fill 16 baskets each. The next 1,500 workers fill 22 baskets each. The last 4,000 workers fill none. How many baskets are filled altogether?",
+    "cot": "The first part contributes 2,500 * 16 = 40,000. The second part contributes 1,500 * 22 = 33,000. The remaining part contributes 0, so the total is 40,000 + 33,000 + 0 = 73,000.",
+    "answer": "73000"
+  },
+  {
+    "question": "A printer runs for 90,000 minutes. In the first 35,000 minutes, it prints 12 labels each minute. In the next 25,000 minutes, it prints 20 labels each minute. In the last 30,000 minutes, it is jammed and prints none. How many labels does it print altogether?",
+    "cot": "The first part contributes 35,000 * 12 = 420,000. The second part contributes 25,000 * 20 = 500,000. The remaining part contributes 0, so the total is 420,000 + 500,000 + 0 = 920,000.",
+    "answer": "920000"
+  },
+  {
+    "question": "A robot sorts boxes in 12,000 rounds. In the first 6,000 rounds, it sorts 15 boxes each round. In the next 2,000 rounds, it sorts 60 boxes each round. In the last 4,000 rounds, it sorts none. How many boxes does it sort altogether?",
+    "cot": "The first part contributes 6,000 * 15 = 90,000. The second part contributes 2,000 * 60 = 120,000. The remaining part contributes 0, so the total is 90,000 + 120,000 + 0 = 210,000.",
+    "answer": "210000"
+  },
+  {
+    "question": "A beekeeper jars honey for 18,000 hours. In the first 7,000 hours, she fills 25 jars each hour. In the next 8,000 hours, she fills 12 jars each hour. In the last 3,000 hours, she fills none. How many jars does she fill in total?",
+    "cot": "The first part contributes 7,000 * 25 = 175,000. The second part contributes 8,000 * 12 = 96,000. The remaining part contributes 0, so the total is 175,000 + 96,000 + 0 = 271,000.",
+    "answer": "271000"
+  },
+  {
+    "question": "In a video game, the first 300,000 levels award 10 coins each. The next 250,000 levels award 18 coins each. The last 200,000 levels award no coins. How many coins are awarded in total?",
+    "cot": "The first part contributes 300,000 * 10 = 3,000,000. The second part contributes 250,000 * 18 = 4,500,000. The remaining part contributes 0, so the total is 3,000,000 + 4,500,000 + 0 = 7,500,000.",
+    "answer": "7500000"
+  },
+  {
+    "question": "Billy sells CDs. He has 1,250 customers on Wednesday. His first 500 customers buy 3 CDs each. His next 450 customers buy 8 CDs each. His last 300 customers do not buy any CDs. How many CDs does Billy sell on Wednesday?",
+    "cot": "If all 1,250 cases contributed 3 each, the total would be 1,250 * 3 = 3,750. The second group differs from that baseline by 8 - 3 per case, so the adjustment is 450 * (8 - 3) = 2,250. The last group gives none, so remove 300 * 3 = 900, leaving 3,750 + 2,250 - 900 = 5,100.",
+    "answer": "5100"
+  },
+  {
+    "question": "At a comic shop, the first 600 customers each buy 12 comics. The next 1,300 customers each buy 4 comics. The last 500 customers buy none. How many comics are sold altogether?",
+    "cot": "If all 2,400 cases contributed 12 each, the total would be 2,400 * 12 = 28,800. The second group differs from that baseline by 4 - 12 per case, so the adjustment is 1,300 * (4 - 12) = -10,400. The last group gives none, so remove 500 * 12 = 6,000, leaving 28,800 + (-10,400) - 6,000 = 12,400.",
+    "answer": "12400"
+  },
+  {
+    "question": "A lemonade stand serves 18,000 customers. The first 7,500 customers each buy 4 cups. The next 3,200 customers each buy 7 cups. The last 7,300 customers buy none. How many cups does the stand sell?",
+    "cot": "If all 18,000 cases contributed 4 each, the total would be 18,000 * 4 = 72,000. The second group differs from that baseline by 7 - 4 per case, so the adjustment is 3,200 * (7 - 4) = 9,600. The last group gives none, so remove 7,300 * 4 = 29,200, leaving 72,000 + 9,600 - 29,200 = 52,400.",
+    "answer": "52400"
+  },
+  {
+    "question": "A library gives out bookmarks to 75,000 students. The first 32,000 students take 5 bookmarks each. The next 18,000 students take 9 bookmarks each. The last 25,000 students take none. How many bookmarks are given out altogether?",
+    "cot": "If all 75,000 cases contributed 5 each, the total would be 75,000 * 5 = 375,000. The second group differs from that baseline by 9 - 5 per case, so the adjustment is 18,000 * (9 - 5) = 72,000. The last group gives none, so remove 25,000 * 5 = 125,000, leaving 375,000 + 72,000 - 125,000 = 322,000.",
+    "answer": "322000"
+  },
+  {
+    "question": "At an arcade counter, the first 125,000 kids win 8 tokens each. The next 175,000 kids win 3 tokens each. The last 120,000 kids win none. How many tokens are handed out in total?",
+    "cot": "If all 420,000 cases contributed 8 each, the total would be 420,000 * 8 = 3,360,000. The second group differs from that baseline by 3 - 8 per case, so the adjustment is 175,000 * (3 - 8) = -875,000. The last group gives none, so remove 120,000 * 8 = 960,000, leaving 3,360,000 + (-875,000) - 960,000 = 1,525,000.",
+    "answer": "1525000"
+  },
+  {
+    "question": "At an orchard, the first 2,500 workers fill 16 baskets each. The next 1,500 workers fill 22 baskets each. The last 4,000 workers fill none. How many baskets are filled altogether?",
+    "cot": "If all 8,000 cases contributed 16 each, the total would be 8,000 * 16 = 128,000. The second group differs from that baseline by 22 - 16 per case, so the adjustment is 1,500 * (22 - 16) = 9,000. The last group gives none, so remove 4,000 * 16 = 64,000, leaving 128,000 + 9,000 - 64,000 = 73,000.",
+    "answer": "73000"
+  },
+  {
+    "question": "A printer runs for 90,000 minutes. In the first 35,000 minutes, it prints 12 labels each minute. In the next 25,000 minutes, it prints 20 labels each minute. In the last 30,000 minutes, it is jammed and prints none. How many labels does it print altogether?",
+    "cot": "If all 90,000 cases contributed 12 each, the total would be 90,000 * 12 = 1,080,000. The second group differs from that baseline by 20 - 12 per case, so the adjustment is 25,000 * (20 - 12) = 200,000. The last group gives none, so remove 30,000 * 12 = 360,000, leaving 1,080,000 + 200,000 - 360,000 = 920,000.",
+    "answer": "920000"
+  },
+  {
+    "question": "A robot sorts boxes in 12,000 rounds. In the first 6,000 rounds, it sorts 15 boxes each round. In the next 2,000 rounds, it sorts 60 boxes each round. In the last 4,000 rounds, it sorts none. How many boxes does it sort altogether?",
+    "cot": "If all 12,000 cases contributed 15 each, the total would be 12,000 * 15 = 180,000. The second group differs from that baseline by 60 - 15 per case, so the adjustment is 2,000 * (60 - 15) = 90,000. The last group gives none, so remove 4,000 * 15 = 60,000, leaving 180,000 + 90,000 - 60,000 = 210,000.",
+     "answer": "210000"
+  },
+  {
+    "question": "A beekeeper jars honey for 18,000 hours. In the first 7,000 hours, she fills 25 jars each hour. In the next 8,000 hours, she fills 12 jars each hour. In the last 3,000 hours, she fills none. How many jars does she fill in total?",
+    "cot": "If all 18,000 cases contributed 25 each, the total would be 18,000 * 25 = 450,000. The second group differs from that baseline by 12 - 25 per case, so the adjustment is 8,000 * (12 - 25) = -104,000. The last group gives none, so remove 3,000 * 25 = 75,000, leaving 450,000 + (-104,000) - 75,000 = 271,000.",
+    "answer": "271000"
+  },
+  {
+    "question": "In a video game, the first 300,000 levels award 10 coins each. The next 250,000 levels award 18 coins each. The last 200,000 levels award no coins. How many coins are awarded in total?",
+    "cot": "If all 750,000 cases contributed 10 each, the total would be 750,000 * 10 = 7,500,000. The second group differs from that baseline by 18 - 10 per case, so the adjustment is 250,000 * (18 - 10) = 2,000,000. The last group gives none, so remove 200,000 * 10 = 2,000,000, leaving 7,500,000 + 2,000,000 - 2,000,000 = 7,500,000.",
+    "answer": "7500000"
+  },
+  {
+    "question": "Janet is collecting the results of Herbert Hoover Elementary School's annual standardized test. 340 out of 500 third-graders passed, along with 40 out of 100 fourth graders. The 400 fifth graders had a pass rate that was twice the fourth grades' pass rate. What is the school's overall pass rate?",
+    "cot": "First find the rate for the second group: 40 / 100 = 0.4. Then multiply that rate by 2 to find the third group's rate: 0.4 * 2 = 0.8. Then multiply the third group's rate by its size: 0.8 * 400 = 320. Now add the successful cases from each group: 340 + 40 + 320 = 700. Add the sizes of all groups: 500 + 100 + 400 = 1,000. Finally, divide successful cases by total cases and multiply by 100%: 700 / 1,000 * 100% = 70%.",
+    "answer": "70"
+  },
+  {
+    "question": "A clinic reviews test samples from three stations. At the first station, 180 out of 300 samples meet the standard. At the second station, 50 out of 200 samples meet the standard. The 500 samples at the third station have a success rate twice the second station's rate. What is the clinic's overall success rate?",
+    "cot": "First find the rate for the second group: 50 / 200 = 0.25. Then multiply that rate by 2 to find the third group's rate: 0.25 * 2 = 0.5. Then multiply the third group's rate by its size: 0.5 * 500 = 250. Now add the successful cases from each group: 180 + 50 + 250 = 480. Add the sizes of all groups: 300 + 200 + 500 = 1,000. Finally, divide successful cases by total cases and multiply by 100%: 480 / 1,000 * 100% = 48%.",
+    "answer": "48"
+  },
+  {
+    "question": "A battery factory checks three production lines. 750 out of 1,000 batteries from line A pass inspection, and 150 out of 500 batteries from line B pass inspection. Line C produces 1,500 batteries with a pass rate three times line B's pass rate. What is the overall pass rate?",
+    "cot": "First find the rate for the second group: 150 / 500 = 0.3. Then multiply that rate by 3 to find the third group's rate: 0.3 * 3 = 0.9. Then multiply the third group's rate by its size: 0.9 * 1,500 = 1,350. Now add the successful cases from each group: 750 + 150 + 1,350 = 2,250. Add the sizes of all groups: 1,000 + 500 + 1,500 = 3,000. Finally, divide successful cases by total cases and multiply by 100%: 2,250 / 3,000 * 100% = 75%.",
+    "answer": "75"
+  },
+  {
+    "question": "A race organizer records qualifying results from three waves. In the first wave, 210 out of 350 runners qualify. In the second wave, 36 out of 120 runners qualify. The third wave has 250 runners and a qualifying rate twice the second wave's rate. What is the overall qualifying rate?",
+    "cot": "First find the rate for the second group: 36 / 120 = 0.3. Then multiply that rate by 2 to find the third group's rate: 0.3 * 2 = 0.6. Then multiply the third group's rate by its size: 0.6 * 250 = 150. Now add the successful cases from each group: 210 + 36 + 150 = 396. Add the sizes of all groups: 350 + 120 + 250 = 720. Finally, divide successful cases by total cases and multiply by 100%: 396 / 720 * 100% = 55%.",
+    "answer": "55"
+  },
+  {
+    "question": "An app team studies onboarding completion across three cohorts. 1,200 out of 2,000 users in the first cohort finish onboarding, and 240 out of 800 users in the second cohort finish onboarding. The 1,200 users in the third cohort finish at three times the second cohort's rate. What is the overall completion rate?",
+    "cot": "First find the rate for the second group: 240 / 800 = 0.3. Then multiply that rate by 3 to find the third group's rate: 0.3 * 3 = 0.9. Then multiply the third group's rate by its size: 0.9 * 1,200 = 1,080. Now add the successful cases from each group: 1,200 + 240 + 1,080 = 2,520. Add the sizes of all groups: 2,000 + 800 + 1,200 = 4,000. Finally, divide successful cases by total cases and multiply by 100%: 2,520 / 4,000 * 100% = 63%.",
+    "answer": "63"
+  },
+  {
+    "question": "A warehouse audits three shipments. In the first shipment, 2,700 out of 3,000 packages pass the check. In the second shipment, 400 out of 2,000 packages pass the check. The third shipment contains 5,000 packages and has a pass rate twice the second shipment's rate. What is the overall pass rate?",
+    "cot": "First find the rate for the second group: 400 / 2,000 = 0.2. Then multiply that rate by 2 to find the third group's rate: 0.2 * 2 = 0.4. Then multiply the third group's rate by its size: 0.4 * 5,000 = 2,000. Now add the successful cases from each group: 2,700 + 400 + 2,000 = 5,100. Add the sizes of all groups: 3,000 + 2,000 + 5,000 = 10,000. Finally, divide successful cases by total cases and multiply by 100%: 5,100 / 10,000 * 100% = 51%.",
+    "answer": "51"
+  },
+  {
+    "question": "A library tracks on-time returns in three branches. The first branch has 75 on-time returns out of 150 loans, and the second branch has 80 on-time returns out of 400 loans. The third branch has 450 loans with an on-time rate three times the second branch's rate. What is the overall on-time return rate?",
+    "cot": "First find the rate for the second group: 80 / 400 = 0.2. Then multiply that rate by 3 to find the third group's rate: 0.2 * 3 = 0.6. Then multiply the third group's rate by its size: 0.6 * 450 = 270. Now add the successful cases from each group: 75 + 80 + 270 = 425. Add the sizes of all groups: 150 + 400 + 450 = 1,000. Finally, divide successful cases by total cases and multiply by 100%: 425 / 1,000 * 100% = 42.5%.",
+    "answer": "42.5"
+  },
+  {
+    "question": "An airport reviews baggage scans from three gates. Gate A has 560 clear scans out of 700 bags, and Gate B has 90 clear scans out of 300 bags. Gate C handles 1,000 bags with a clear-scan rate twice Gate B's rate. What is the airport's overall clear-scan rate?",
+    "cot": "First find the rate for the second group: 90 / 300 = 0.3. Then multiply that rate by 2 to find the third group's rate: 0.3 * 2 = 0.6. Then multiply the third group's rate by its size: 0.6 * 1,000 = 600. Now add the successful cases from each group: 560 + 90 + 600 = 1,250. Add the sizes of all groups: 700 + 300 + 1,000 = 2,000. Finally, divide successful cases by total cases and multiply by 100%: 1,250 / 2,000 * 100% = 62.5%.",
+    "answer": "62.5"
+  },
+  {
+    "question": "A science fair committee checks entries from three regions. Region A has 48 approved entries out of 80, and Region B has 25 approved entries out of 100. Region C sends 220 entries with an approval rate three times Region B's rate. What is the overall approval rate?",
+    "cot": "First find the rate for the second group: 25 / 100 = 0.25. Then multiply that rate by 3 to find the third group's rate: 0.25 * 3 = 0.75. Then multiply the third group's rate by its size: 0.75 * 220 = 165. Now add the successful cases from each group: 48 + 25 + 165 = 238. Add the sizes of all groups: 80 + 100 + 220 = 400. Finally, divide successful cases by total cases and multiply by 100%: 238 / 400 * 100% = 59.5%.",
+    "answer": "59.5"
+  },
+  {
+    "question": "An online course records quiz completion in three modules. In the first module, 1,050 out of 1,500 learners complete the quiz. In the second module, 160 out of 400 learners complete it. The third module has 600 learners with a completion rate twice the second module's rate. What is the overall completion rate?",
+    "cot": "First find the rate for the second group: 160 / 400 = 0.4. Then multiply that rate by 2 to find the third group's rate: 0.4 * 2 = 0.8. Then multiply the third group's rate by its size: 0.8 * 600 = 480. Now add the successful cases from each group: 1,050 + 160 + 480 = 1,690. Add the sizes of all groups: 1,500 + 400 + 600 = 2,500. Finally, divide successful cases by total cases and multiply by 100%: 1,690 / 2,500 * 100% = 67.6%.",
+    "answer": "67.6"
+  },
+  {
+    "question": "Janet is collecting the results of Herbert Hoover Elementary School's annual standardized test. 340 out of 500 third-graders passed, along with 40 out of 100 fourth graders. The 400 fifth graders had a pass rate that was twice the fourth grades' pass rate. What is the school's overall pass rate?",
+    "cot": "The first group has rate 340 / 500 = 0.68. The second group has rate 40 / 100 = 0.4. The third group has 2 times the second group's rate, so its rate is 0.4 * 2 = 0.8. The total size is 500 + 100 + 400 = 1,000. The weighted overall rate is (500/1,000) * 0.68 + (100/1,000) * 0.4 + (400/1,000) * 0.8 = 0.7. Converting this to a percent gives 70%.",
+    "answer": "70"
+  },
+  {
+    "question": "A clinic reviews test samples from three stations. At the first station, 180 out of 300 samples meet the standard. At the second station, 50 out of 200 samples meet the standard. The 500 samples at the third station have a success rate twice the second station's rate. What is the clinic's overall success rate?",
+    "cot": "The first group has rate 180 / 300 = 0.6. The second group has rate 50 / 200 = 0.25. The third group has 2 times the second group's rate, so its rate is 0.25 * 2 = 0.5. The total size is 300 + 200 + 500 = 1,000. The weighted overall rate is (300/1,000) * 0.6 + (200/1,000) * 0.25 + (500/1,000) * 0.5 = 0.48. Converting this to a percent gives 48%.",
+    "answer": "48"
+  },
+  {
+    "question": "A battery factory checks three production lines. 750 out of 1,000 batteries from line A pass inspection, and 150 out of 500 batteries from line B pass inspection. Line C produces 1,500 batteries with a pass rate three times line B's pass rate. What is the overall pass rate?",
+    "cot": "The first group has rate 750 / 1,000 = 0.75. The second group has rate 150 / 500 = 0.3. The third group has 3 times the second group's rate, so its rate is 0.3 * 3 = 0.9. The total size is 1,000 + 500 + 1,500 = 3,000. The weighted overall rate is (1,000/3,000) * 0.75 + (500/3,000) * 0.3 + (1,500/3,000) * 0.9 = 0.75. Converting this to a percent gives 75%.",
+    "answer": "75"
+  },
+  {
+    "question": "A race organizer records qualifying results from three waves. In the first wave, 210 out of 350 runners qualify. In the second wave, 36 out of 120 runners qualify. The third wave has 250 runners and a qualifying rate twice the second wave's rate. What is the overall qualifying rate?",
+    "cot": "The first group has rate 210 / 350 = 0.6. The second group has rate 36 / 120 = 0.3. The third group has 2 times the second group's rate, so its rate is 0.3 * 2 = 0.6. The total size is 350 + 120 + 250 = 720. The weighted overall rate is (350/720) * 0.6 + (120/720) * 0.3 + (250/720) * 0.6 = 0.55. Converting this to a percent gives 55%.",
+    "answer": "55"
+  },
+  {
+    "question": "An app team studies onboarding completion across three cohorts. 1,200 out of 2,000 users in the first cohort finish onboarding, and 240 out of 800 users in the second cohort finish onboarding. The 1,200 users in the third cohort finish at three times the second cohort's rate. What is the overall completion rate?",
+    "cot": "The first group has rate 1,200 / 2,000 = 0.6. The second group has rate 240 / 800 = 0.3. The third group has 3 times the second group's rate, so its rate is 0.3 * 3 = 0.9. The total size is 2,000 + 800 + 1,200 = 4,000. The weighted overall rate is (2,000/4,000) * 0.6 + (800/4,000) * 0.3 + (1,200/4,000) * 0.9 = 0.63. Converting this to a percent gives 63%.",
+    "answer": "63"
+  },
+  {
+    "question": "A warehouse audits three shipments. In the first shipment, 2,700 out of 3,000 packages pass the check. In the second shipment, 400 out of 2,000 packages pass the check. The third shipment contains 5,000 packages and has a pass rate twice the second shipment's rate. What is the overall pass rate?",
+    "cot": "The first group has rate 2,700 / 3,000 = 0.9. The second group has rate 400 / 2,000 = 0.2. The third group has 2 times the second group's rate, so its rate is 0.2 * 2 = 0.4. The total size is 3,000 + 2,000 + 5,000 = 10,000. The weighted overall rate is (3,000/10,000) * 0.9 + (2,000/10,000) * 0.2 + (5,000/10,000) * 0.4 = 0.51. Converting this to a percent gives 51%.",
+    "answer": "51"
+  },
+  {
+    "question": "A library tracks on-time returns in three branches. The first branch has 75 on-time returns out of 150 loans, and the second branch has 80 on-time returns out of 400 loans. The third branch has 450 loans with an on-time rate three times the second branch's rate. What is the overall on-time return rate?",
+    "cot": "The first group has rate 75 / 150 = 0.5. The second group has rate 80 / 400 = 0.2. The third group has 3 times the second group's rate, so its rate is 0.2 * 3 = 0.6. The total size is 150 + 400 + 450 = 1,000. The weighted overall rate is (150/1,000) * 0.5 + (400/1,000) * 0.2 + (450/1,000) * 0.6 = 0.425. Converting this to a percent gives 42.5%.",
+    "answer": "42.5"
+  },
+  {
+    "question": "An airport reviews baggage scans from three gates. Gate A has 560 clear scans out of 700 bags, and Gate B has 90 clear scans out of 300 bags. Gate C handles 1,000 bags with a clear-scan rate twice Gate B's rate. What is the airport's overall clear-scan rate?",
+    "cot": "The first group has rate 560 / 700 = 0.8. The second group has rate 90 / 300 = 0.3. The third group has 2 times the second group's rate, so its rate is 0.3 * 2 = 0.6. The total size is 700 + 300 + 1,000 = 2,000. The weighted overall rate is (700/2,000) * 0.8 + (300/2,000) * 0.3 + (1,000/2,000) * 0.6 = 0.625. Converting this to a percent gives 62.5%.",
+    "answer": "62.5"
+  },
+  {
+    "question": "A science fair committee checks entries from three regions. Region A has 48 approved entries out of 80, and Region B has 25 approved entries out of 100. Region C sends 220 entries with an approval rate three times Region B's rate. What is the overall approval rate?",
+    "cot": "The first group has rate 48 / 80 = 0.6. The second group has rate 25 / 100 = 0.25. The third group has 3 times the second group's rate, so its rate is 0.25 * 3 = 0.75. The total size is 80 + 100 + 220 = 400. The weighted overall rate is (80/400) * 0.6 + (100/400) * 0.25 + (220/400) * 0.75 = 0.595. Converting this to a percent gives 59.5%.",
+    "answer": "59.5"
+  },
+  {
+    "question": "An online course records quiz completion in three modules. In the first module, 1,050 out of 1,500 learners complete the quiz. In the second module, 160 out of 400 learners complete it. The third module has 600 learners with a completion rate twice the second module's rate. What is the overall completion rate?",
+    "cot": "The first group has rate 1,050 / 1,500 = 0.7. The second group has rate 160 / 400 = 0.4. The third group has 2 times the second group's rate, so its rate is 0.4 * 2 = 0.8. The total size is 1,500 + 400 + 600 = 2,500. The weighted overall rate is (1,500/2,500) * 0.7 + (400/2,500) * 0.4 + (600/2,500) * 0.8 = 0.676. Converting this to a percent gives 67.6%.",
+    "answer": "67.6"
+  },
+    {
+    "question": "Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He bought 17 fish from a mixed tank. After adding them to the pond, he had twice as many orange fish as white fish. How many white fish did Bob buy?",
+    "cot": "The final total is 3 + 4 + 17 = 24. The final total consists of 2 + 1 = 3 equal groups because the first group is 2 times the second group. Each group therefore contains 24 / 3 = 8 items. The number added to the second group is 8 - 4 = 4.",
+    "answer": "4"
+  },
+  {
+    "question": "A storage room contains 12 red boxes and 8 blue boxes. An additional 25 boxes of mixed colors are placed inside. The final number of red boxes is twice the final number of blue boxes. How many blue boxes were added?",
+    "cot": "The final total is 12 + 8 + 25 = 45. The final total consists of 2 + 1 = 3 equal groups because the first group is 2 times the second group. Each group therefore contains 45 / 3 = 15 items. The number added to the second group is 15 - 8 = 7.",
+    "answer": "7"
+  },
+  {
+    "question": "A display case holds 21 silver medals and 9 gold medals. Another 30 medals of the two types are placed in the case. The final number of silver medals is three times the final number of gold medals. How many gold medals were added?",
+    "cot": "The final total is 21 + 9 + 30 = 60. The final total consists of 3 + 1 = 4 equal groups because the first group is 3 times the second group. Each group therefore contains 60 / 4 = 15 items. The number added to the second group is 15 - 9 = 6.",
+    "answer": "6"
+  },
+  {
+    "question": "A warehouse shelf has 36 large bolts and 14 small bolts. A shipment adds 40 bolts of the two sizes. Afterward, the number of large bolts is twice the number of small bolts. How many small bolts were in the shipment?",
+    "cot": "The final total is 36 + 14 + 40 = 90. The final total consists of 2 + 1 = 3 equal groups because the first group is 2 times the second group. Each group therefore contains 90 / 3 = 30 items. The number added to the second group is 30 - 14 = 16.",
+    "answer": "16"
+  },
+  {
+    "question": "A prize box contains 18 star stickers and 12 circle stickers. A mixed batch of 42 stickers is added. The final number of star stickers is twice the final number of circle stickers. How many circle stickers were added?",
+    "cot": "The final total is 18 + 12 + 42 = 72. The final total consists of 2 + 1 = 3 equal groups because the first group is 2 times the second group. Each group therefore contains 72 / 3 = 24 items. The number added to the second group is 24 - 12 = 12.",
+    "answer": "12"
+  },
+  {
+    "question": "A laboratory tray holds 54,321 clear tubes and 1,234 amber tubes. Another 44,444 tubes of the two types are placed on the tray. The final number of clear tubes is twice the final number of amber tubes. How many amber tubes were added?",
+    "cot": "The final total is 54,321 + 1,234 + 44,444 = 99,999. The final total consists of 2 + 1 = 3 equal groups because the first group is 2 times the second group. Each group therefore contains 99,999 / 3 = 33,333 items. The number added to the second group is 33,333 - 1,234 = 32,099.",
+    "answer": "32099"
+  },
+  {
+    "question": "A game inventory contains 98,765 iron shields and 21,098 bronze shields. A reward supplies 23,461 more shields of the two materials. The final number of iron shields is three times the final number of bronze shields. How many bronze shields were received?",
+    "cot": "The final total is 98,765 + 21,098 + 23,461 = 143,324. The final total consists of 3 + 1 = 4 equal groups because the first group is 3 times the second group. Each group therefore contains 143,324 / 4 = 35,831 items. The number added to the second group is 35,831 - 21,098 = 14,733.",
+    "answer": "14733"
+  },
+  {
+    "question": "A museum drawer contains 34,567 labeled coins and 8,901 unlabeled coins. A collection of 56,789 mixed coins is placed in the drawer. The final number of labeled coins is twice the final number of unlabeled coins. How many unlabeled coins were added?",
+    "cot": "The final total is 34,567 + 8,901 + 56,789 = 100,257. The final total consists of 2 + 1 = 3 equal groups because the first group is 2 times the second group. Each group therefore contains 100,257 / 3 = 33,419 items. The number added to the second group is 33,419 - 8,901 = 24,518.",
+    "answer": "24518"
+  },
+  {
+    "question": "A theater costume rack has 89,012 adult costumes and 3,456 child costumes. Another 76,532 costumes of the two sizes are delivered. The final number of adult costumes is three times the final number of child costumes. How many child costumes were delivered?",
+    "cot": "The final total is 89,012 + 3,456 + 76,532 = 169,000. The final total consists of 3 + 1 = 4 equal groups because the first group is 3 times the second group. Each group therefore contains 169,000 / 4 = 42,250 items. The number added to the second group is 42,250 - 3,456 = 38,794.",
+    "answer": "38794"
+  },
+  {
+    "question": "A server queue contains 76,543 priority jobs and 21,098 regular jobs. Another 23,459 jobs of the two types enter the queue. The final number of priority jobs is four times the final number of regular jobs. How many regular jobs entered the queue?",
+    "cot": "The final total is 76,543 + 21,098 + 23,459 = 121,100. The final total consists of 4 + 1 = 5 equal groups because the first group is 4 times the second group. Each group therefore contains 121,100 / 5 = 24,220 items. The number added to the second group is 24,220 - 21,098 = 3,122.",
+    "answer": "3122"
+  },
+  {
+    "question": "Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He bought 17 fish from a mixed tank. After adding them to the pond, he had twice as many orange fish as white fish. How many white fish did Bob buy?",
+    "cot": "Let x be the number of items from the second group that were added, so 17 - x items from the first group were added. The final counts are 3 + 17 - x for the first group and 4 + x for the second group. Because the first group is 2 times the second group, 3 + 17 - x = 2(4 + x). Solving this equation gives x = 4, so 4 items from the second group were added.",
+    "answer": "4"
+  },
+  {
+    "question": "A storage room contains 12 red boxes and 8 blue boxes. An additional 25 boxes of mixed colors are placed inside. The final number of red boxes is twice the final number of blue boxes. How many blue boxes were added?",
+    "cot": "Let x be the number of items from the second group that were added, so 25 - x items from the first group were added. The final counts are 12 + 25 - x for the first group and 8 + x for the second group. Because the first group is 2 times the second group, 12 + 25 - x = 2(8 + x). Solving this equation gives x = 7, so 7 items from the second group were added.",
+    "answer": "7"
+  },
+  {
+    "question": "A display case holds 21 silver medals and 9 gold medals. Another 30 medals of the two types are placed in the case. The final number of silver medals is three times the final number of gold medals. How many gold medals were added?",
+    "cot": "Let x be the number of items from the second group that were added, so 30 - x items from the first group were added. The final counts are 21 + 30 - x for the first group and 9 + x for the second group. Because the first group is 3 times the second group, 21 + 30 - x = 3(9 + x). Solving this equation gives x = 6, so 6 items from the second group were added.",
+    "answer": "6"
+  },
+  {
+    "question": "A warehouse shelf has 36 large bolts and 14 small bolts. A shipment adds 40 bolts of the two sizes. Afterward, the number of large bolts is twice the number of small bolts. How many small bolts were in the shipment?",
+    "cot": "Let x be the number of items from the second group that were added, so 40 - x items from the first group were added. The final counts are 36 + 40 - x for the first group and 14 + x for the second group. Because the first group is 2 times the second group, 36 + 40 - x = 2(14 + x). Solving this equation gives x = 16, so 16 items from the second group were added.",
+    "answer": "16"
+  },
+  {
+    "question": "A prize box contains 18 star stickers and 12 circle stickers. A mixed batch of 42 stickers is added. The final number of star stickers is twice the final number of circle stickers. How many circle stickers were added?",
+    "cot": "Let x be the number of items from the second group that were added, so 42 - x items from the first group were added. The final counts are 18 + 42 - x for the first group and 12 + x for the second group. Because the first group is 2 times the second group, 18 + 42 - x = 2(12 + x). Solving this equation gives x = 12, so 12 items from the second group were added.",
+    "answer": "12"
+  },
+    {
+    "question": "A laboratory tray holds 54,321 clear tubes and 1,234 amber tubes. Another 44,444 tubes of the two types are placed on the tray. The final number of clear tubes is twice the final number of amber tubes. How many amber tubes were added?",
+    "cot": "Let x be the number of items from the second group that were added, so 44,444 - x items from the first group were added. The final counts are 54,321 + 44,444 - x for the first group and 1,234 + x for the second group. Because the first group is 2 times the second group, 54,321 + 44,444 - x = 2(1,234 + x). Solving this equation gives x = 32,099, so 32,099 items from the second group were added.",
+    "answer": "32099"
+  },
+  {
+    "question": "A game inventory contains 98,765 iron shields and 21,098 bronze shields. A reward supplies 23,461 more shields of the two materials. The final number of iron shields is three times the final number of bronze shields. How many bronze shields were received?",
+    "cot": "Let x be the number of items from the second group that were added, so 23,461 - x items from the first group were added. The final counts are 98,765 + 23,461 - x for the first group and 21,098 + x for the second group. Because the first group is 3 times the second group, 98,765 + 23,461 - x = 3(21,098 + x). Solving this equation gives x = 14,733, so 14,733 items from the second group were added.",
+    "answer": "14733"
+  },
+  {
+    "question": "A museum drawer contains 34,567 labeled coins and 8,901 unlabeled coins. A collection of 56,789 mixed coins is placed in the drawer. The final number of labeled coins is twice the final number of unlabeled coins. How many unlabeled coins were added?",
+    "cot": "Let x be the number of items from the second group that were added, so 56,789 - x items from the first group were added. The final counts are 34,567 + 56,789 - x for the first group and 8,901 + x for the second group. Because the first group is 2 times the second group, 34,567 + 56,789 - x = 2(8,901 + x). Solving this equation gives x = 24,518, so 24,518 items from the second group were added.",
+    "answer": "24518"
+  },
+  {
+    "question": "A theater costume rack has 89,012 adult costumes and 3,456 child costumes. Another 76,532 costumes of the two sizes are delivered. The final number of adult costumes is three times the final number of child costumes. How many child costumes were delivered?",
+    "cot": "Let x be the number of items from the second group that were added, so 76,532 - x items from the first group were added. The final counts are 89,012 + 76,532 - x for the first group and 3,456 + x for the second group. Because the first group is 3 times the second group, 89,012 + 76,532 - x = 3(3,456 + x). Solving this equation gives x = 38,794, so 38,794 items from the second group were added.",
+    "answer": "38794"
+  },
+  {
+    "question": "A server queue contains 76,543 priority jobs and 21,098 regular jobs. Another 23,459 jobs of the two types enter the queue. The final number of priority jobs is four times the final number of regular jobs. How many regular jobs entered the queue?",
+    "cot": "Let x be the number of items from the second group that were added, so 23,459 - x items from the first group were added. The final counts are 76,543 + 23,459 - x for the first group and 21,098 + x for the second group. Because the first group is 4 times the second group, 76,543 + 23,459 - x = 4(21,098 + x). Solving this equation gives x = 3,122, so 3,122 items from the second group were added.",
+    "answer": "3122"
+  }
+]

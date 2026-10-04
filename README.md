@@ -2,6 +2,8 @@
 
 The result plotly diagrams can be found in `./plots/`.
 
+> :warning:Note: Plotly cannot directly render in the preview mode. Download the directories under `./plots/` (with assets) and open the HTMLs instead. 
+
 # Quantitative results
 
 Just open the JSONs in any folder under `./results/` and search for the key `final_accuracy`.

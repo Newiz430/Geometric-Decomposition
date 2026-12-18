@@ -1,11 +1,14 @@
 # Geometric Decomposition of Reasoning Logic in Latent Spaces
 
 <div align="center">
+
 [![Demo](https://img.shields.io/badge/Demo-page-purple?style=for-the-badge&logo=moleculer)](https://newiz430.github.io/Geometric-Decomposition)
 [![Github](https://img.shields.io/badge/GitHub-repo-blue?style=for-the-badge&logo=github)](https://github.com/Newiz430/Geometric-Decomposition)
 [![Paper](https://img.shields.io/badge/Paper-2612.28819-red?style=for-the-badge&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.28819)
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face%20Papers-Link-yellow?style=for-the-badge&logo=huggingface)](https://huggingface.co/papers/2612.28819)
+
 </div>
+
 Code implementation and results of [Geometric Decomposition of Reasoning Logic in Latent Spaces](https://arxiv.org/abs/2612.28819). We introduce a geometric decomposition of latent reasoning chains, linking their principal directions to the core logical form and their orthogonal subspaces to semantic transitions in reasoning.
 
 We theoretically and empirically show that outcome-based supervision can cause intermediate latent states to converge toward a single "ideal exit", leading to spectral collapse. To mitigate this collapse, we align latent reasoning with the principal direction of language CoT and uniformly expand the orthogonal subspace, improving reasoning accuracy on difficult mathematical problems.

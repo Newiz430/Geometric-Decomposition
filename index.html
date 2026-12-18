@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Geometric Decomposition of Reasoning Logic in Latent Spaces</title>
+  <script>
+    const systemDark = matchMedia("(prefers-color-scheme: dark)");
+    let themeChoice;
+    try { themeChoice = localStorage.getItem("reasoning-theme"); } catch {}
+    document.documentElement.dataset.theme = themeChoice || (systemDark.matches ? "dark" : "light");
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/plotly.min.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="questions.js"></script>
+  <script defer src="figures.js"></script>
+</head>
+<body>
+  <video id="orbit" src="orbit.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <button id="motion-toggle" title="Play background video" aria-label="Play background video">
+    <img src="icons/play.svg" alt="">
+  </button>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <!-- Fade the white matte while retaining the two institutions' colors. -->
+      <filter id="dark-logo" color-interpolation-filters="sRGB">
+        <feColorMatrix values="1.35 0 0 0 0  0 1.4 0 0 0  0 0 1.5 0 0  -.4 -.8 -.4 1.6 0"/>
+      </filter>
+      <!-- Reverse lightness while keeping the original hues and lifting faint trajectories. -->
+      <filter id="dark-plot" color-interpolation-filters="sRGB">
+        <feColorMatrix values=".4 -.8 -.6 0 1  -.6 .2 -.6 0 1  -.6 -.8 .4 0 1  0 0 0 1 0"/>
+        <feComponentTransfer>
+          <feFuncR type="gamma" amplitude=".79" exponent=".60" offset=".114"/>
+          <feFuncG type="gamma" amplitude=".79" exponent=".60" offset=".114"/>
+          <feFuncB type="gamma" amplitude=".79" exponent=".60" offset=".114"/>
+        </feComponentTransfer>
+      </filter>
+    </defs>
+  </svg>
+  <button id="theme-toggle" aria-label="Toggle color theme">
+    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path class="moon" d="M20.8 13.2A9 9 0 0 1 10.8 3.2a9 9 0 1 0 10 10Z"/>
+      <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/></g>
+    </svg>
+  </button>
+  <header>
+    <div>
+      <h1>Geometric Decomposition<br>of Reasoning Logic<br>in <em>Latent Spaces</em></h1>
+      <p class="authors">
+        <span><a href="mailto:zzhao681@connect.hkust-gz.edu.cn">Ziwen Zhao</a><sup><img src="icons/hkust.png" alt="HKUST(GZ)"><img src="icons/xingchen.png" alt="Xingchen AGI Lab"></sup></span>
+        <span><a href="mailto:hehw1@chinatelecom.cn">Haowei He</a><sup><img src="icons/xingchen.png" alt="Xingchen AGI Lab"></sup></span>
+        <span><a href="mailto:songshy@chinatelecom.cn">Shuangyong Song</a><sup><img src="icons/xingchen.png" alt="Xingchen AGI Lab"></sup></span>
+        <span><a href="mailto:menglinyang@hkust-gz.edu.cn">Menglin Yang<sup><img src="icons/hkust.png" alt="HKUST(GZ)"><span class="mail" role="img" aria-label="Corresponding author" title="Corresponding author">✉︎</span></sup></a></span>
+      </p>
+      <p class="affiliations">
+        <img src="icons/hkust.png" alt=""> The Hong Kong University of Science and Technology (Guangzhou)<br>
+        <img src="icons/xingchen.png" alt=""> Xingchen AGI Lab, China Telecom
+      </p>
+      <nav aria-label="Project links">
+        <a href="https://arxiv.org/abs/2612.28819" target="_blank" rel="noopener"><img src="icons/file-alt.svg" alt="">Paper</a>
+        <a href="https://github.com/Newiz430/Geometric-Decomposition" target="_blank" rel="noopener"><img src="icons/github.svg" alt="">Code</a>
+        <a href="#figures">Figures <span aria-hidden="true">↓</span></a>
+        <a href="#results">Results <span aria-hidden="true">↓</span></a>
+      </nav>
+    </div>
+    <img class="diagram" src="geometry.svg" width="570" height="374" alt="Schematic of a latent chain in blue and its principal direction in orange. Dashed segments show deviations from this direction.">
+  </header>
+
+  <main>
+    <section id="overview" aria-labelledby="overview-title">
+      <div>
+        <h2 id="overview-title">Geometric decomposition of the latent reasoning chain</h2>
+        <p>We empirically show that the <strong>principal direction</strong> is connected to the main logical form, while the <strong>orthogonal subspace</strong> is associated with semantic transitions. Our geometric decomposition objective alleviates latent chain convergence and improves latent reasoning on difficult mathematical problems.</p>
+      </div>
+      <div class="overview-figure">
+        <div class="overview-image">
+          <img src="fig1.png" width="2418" height="1110" alt="Figure 1. Latent reasoning and answer spaces, geometric decomposition and its use in latent supervised fine-tuning.">
+          <div id="overview-panels" role="group" aria-label="Figure 1 panels">
+            <button aria-controls="fig1-a" aria-expanded="false" aria-label="(a) Latent reasoning and answer spaces"></button>
+            <button aria-controls="fig1-b" aria-expanded="false" aria-label="(b) Geometric decomposition"></button>
+            <button aria-controls="fig1-c" aria-expanded="false" aria-label="(c) Outcome-rewarding latent SFT"></button>
+            <button aria-controls="fig1-d" aria-expanded="false" aria-label="(d) Geometric decomposition for latent SFT"></button>
+            <button aria-controls="fig1-e" aria-expanded="false" aria-label="(e) Latent reasoning spaces"></button>
+          </div>
+        </div>
+        <div class="overview-caption">
+          <span id="overview-hint">Select a panel (a)–(e) for details.</span>
+          <button id="overview-clear" hidden>Clear selection ×</button>
+        </div>
+      </div>
+      <div id="overview-notes" aria-live="polite">
+        <div id="fig1-a" hidden>
+          <h3>(a) Latent reasoning and answer spaces</h3>
+          <p>The latent space contains the <strong>reasoning space</strong> and the <strong>answer space</strong>. Each point in the reasoning space denotes a sentence-level reasoning step. For a language chain of thought (CoT), we average the token states in each sentence to obtain one point. The answer space contains the latent states of answer anchors, the tokens immediately before answers.</p>
+        </div>
+        <div id="fig1-b" hidden>
+          <h3>(b) Geometric decomposition</h3>
+          <p>We apply compact singular value decomposition to the centered latent chain. The first right singular vector gives the <strong>principal direction</strong>, along which the latent chain moves the most. The remaining right singular vectors span the <strong>orthogonal subspace</strong>.</p>
+        </div>
+        <div id="fig1-c" hidden>
+          <h3>(c) Outcome-rewarding latent SFT</h3>
+          <p>Latent language modeling and answer distillation mainly supervise whether the latent chain reaches an answer state. Intermediate states can <strong>crowd near an “ideal exit”</strong>. The reasoning space then has large spectral mass along the entrance-to-exit direction, while <strong>the masses in the orthogonal directions are strongly suppressed</strong>.</p>
+        </div>
+        <div id="fig1-d" hidden>
+          <h3>(d) Geometric decomposition for latent SFT</h3>
+          <p>Our geometric decomposition objective ℒ<sub>GD</sub> combines <strong>principal direction alignment</strong> and <strong>orthogonal subspace uniformization</strong>. It matches the student’s spectral mass along the teacher’s principal direction to that of the teacher itself. We uniformly expand the student chain over the effective dimensions in the teacher’s orthogonal subspace.</p>
+        </div>
+        <div id="fig1-e" hidden>
+          <h3>(e) Latent reasoning spaces</h3>
+          <p>Visualization examples of reasoning and answer spaces from NuminaMath-CoT and MATH (<img class="model-icon" src="icons/llama.png" alt="">Llama 3.1-8B-Instruct). <strong>The answer space of MATH is more dispersed</strong> as its answers are more diverse numbers and expressions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="figures" aria-labelledby="figure-title">
+      <div class="section-title">
+        <h2 id="figure-title">Latent reasoning geometry</h2>
+        <span id="hint"><img src="icons/arrows-alt.svg" alt="">Drag to rotate · Scroll to zoom · Hover for details</span>
+      </div>
+      <div class="tabs" role="group" aria-label="Select a figure">
+        <button data-fig="2" aria-pressed="true"><span>Fig. 2</span>Principal directions</button>
+        <button data-fig="3" aria-pressed="false"><span>Fig. 3</span>Orthogonal displacement</button>
+        <button data-fig="4" aria-pressed="false"><span>Fig. 4</span>Training-time convergence</button>
+        <button data-fig="5" aria-pressed="false"><span>Fig. 5</span>Teacher–student alignment</button>
+      </div>
+      <noscript>Enable JavaScript to explore the figures.</noscript>
+      <div class="viewer">
+        <aside>
+          <h3 id="finding"></h3>
+          <p id="description"></p>
+          <div id="controls"></div>
+        </aside>
+        <figure>
+          <div id="toolbar">
+            <div id="legend"></div>
+            <div id="tools">
+              <button id="rotate" hidden title="Pause automatic rotation" aria-label="Pause automatic rotation"><img src="icons/pause.svg" alt=""></button>
+              <button id="reset" title="Reset view" aria-label="Reset view"><img src="icons/undo.svg" alt=""></button>
+              <button id="expand" title="Expand figure" aria-label="Expand figure" aria-pressed="false"><img src="icons/expand.svg" alt=""></button>
+            </div>
+          </div>
+          <div id="plots"></div>
+          <figcaption aria-live="polite"></figcaption>
+        </figure>
+        <div id="reader" hidden>
+          <div id="browse" role="group" aria-label="Browse questions"></div>
+          <div id="readout" aria-live="polite"></div>
+        </div>
+      </div>
+      <div id="step-tip" role="tooltip" hidden></div>
+    </section>
+
+    <section id="results" aria-labelledby="result-title">
+      <h2 id="result-title">Main results</h2>
+      <p>Latent SFT with ℒ<sub>GD</sub> consistently outperforms outcome-rewarding methods on mathematical reasoning.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Pass@1 (%) with six fixed latent states. Changes in parentheses are in percentage points relative to + Answer distill.</caption>
+          <thead>
+            <tr><th rowspan="2" scope="col">Model</th><th colspan="3" scope="colgroup">MATH</th><th colspan="3" scope="colgroup">NuminaMath-CoT (10%)</th></tr>
+            <tr><th>Latent-LM</th><th>+ Answer distill.</th><th>+ ℒ<sub>GD</sub></th><th>Latent-LM</th><th>+ Answer distill.</th><th>+ ℒ<sub>GD</sub></th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><img class="model-icon" src="icons/llama.png" alt="">Llama 3.2-1B-Instruct</th><td>8.30</td><td>8.02</td><td>9.74</td><td>12.82</td><td>12.82</td><td>14.10</td></tr>
+            <tr><th scope="row"><img class="model-icon" src="icons/llama.png" alt="">Llama 3.1-8B-Instruct</th><td>11.54</td><td>6.40</td><td>12.92</td><td>14.10</td><td>12.82</td><td>19.23</td></tr>
+            <tr><th scope="row"><img class="model-icon" src="icons/qwen.png" alt="">Qwen 3-0.6B</th><td>9.72</td><td>10.12</td><td>11.62</td><td>16.67</td><td>17.95</td><td>20.51</td></tr>
+            <tr><th scope="row"><img class="model-icon" src="icons/qwen.png" alt="">Qwen 3-8B</th><td>27.06</td><td>26.64</td><td>27.62</td><td>29.49</td><td>28.21</td><td>34.62</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <a class="back" href="#figures">Back to figures ↑</a>
+    </section>
+  </main>
+</body>
+</html>

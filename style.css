@@ -1,0 +1,282 @@
+:root {
+  color-scheme: light;
+  --paper: #fff;
+  --ink: #172137;
+  --muted: #526074;
+  --blue: #2059c3;
+  --gain: #147046;
+  --loss: #b22f40;
+  --line: #dce2ec;
+  --shade: #edf4ff;
+  --dim: rgb(255 255 255 / 62%);
+  --plot-filter: none;
+  --serif: Georgia, "Times New Roman", serif;
+  font: 16px/1.55 "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #1d1d1d;
+  --ink: #e8e8e8;
+  --muted: #b9bec7;
+  --blue: #94bbff;
+  --gain: #79d8a8;
+  --loss: #ff919c;
+  --line: #42454a;
+  --shade: #28374c;
+  --dim: rgb(29 29 29 / 62%);
+  --plot-filter: url(#dark-plot);
+}
+#orbit {
+  position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%;
+  object-fit: cover; pointer-events: none; opacity: .09; filter: saturate(.72);
+}
+[data-theme="dark"] #orbit { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; opacity: .12 }
+#theme-toggle, #motion-toggle {
+  position: fixed; top: 12px; right: clamp(6px, 1.4vw, 23px); z-index: 4;
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+  color: var(--muted); background: transparent;
+}
+#motion-toggle { margin-right: 36px }
+@media (max-width: 1360px) {
+  #motion-toggle { margin: 36px 0 0 }
+  #theme-toggle, #motion-toggle { right: max(1px, 2.5vw - 18px) }
+}
+#theme-toggle:hover, #motion-toggle:hover { color: var(--ink); background: var(--shade) }
+[data-theme="light"] .sun, [data-theme="dark"] .moon { display: none }
+[data-theme="dark"] :is(#tools, #hint, #motion-toggle, nav a:nth-child(2)) img { filter: brightness(0) invert(.9) }
+[data-theme="dark"] nav a:first-child img { filter: brightness(0) invert(.1) }
+[data-theme="dark"] .model-icon { filter: brightness(1.3) }
+[data-theme="dark"] :is(.affiliations img, .authors sup img) { filter: url(#dark-logo) }
+.model-icon { width: 1.34em; height: 1.28em; vertical-align: -.28em; object-fit: contain; margin-right: .32em }
+[data-theme="dark"] #overview-panels::after,
+[data-theme="dark"] :is(.diagram, .overview-image img) { filter: invert(1) hue-rotate(180deg) contrast(.772) }
+#plots img, .panel .plot,
+#legend svg, .palette::before, .palette span::before, .panel small span { filter: var(--plot-filter) }
+.panel small span { display: inline-block }
+* { box-sizing: border-box }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+  .scroll-fade { opacity: var(--visibility, 1); transition: opacity .22s ease-out }
+  .scroll-fade:is(:focus-visible, :has(:focus-visible)) { opacity: 1 }
+  #overview-panels button { transition: background-color .18s, box-shadow .18s }
+}
+body, h1, h2, h3, figure, p { margin: 0 }
+header, section { width: min(1160px, 90%); margin: auto }
+header { display: grid; grid-template-columns: 54% 46%; align-items: center; padding: 52px 0 46px }
+h1, h2, h3 { font-family: var(--serif); font-weight: normal; text-wrap: balance }
+h1 { font-size: clamp(35px, 4.25vw, 55px); line-height: 1.1; letter-spacing: -.043em }
+h1 em, a { color: var(--blue) }
+.diagram { display: block; width: 100%; height: auto }
+.authors { display: flex; flex-wrap: wrap; gap: .3em 1.1em; margin: 24px 0 7px; font-size: clamp(14px, 1.25vw, 17px); font-weight: 500 }
+sup { line-height: 0 }
+sup img { height: 15px; margin-left: 3px; vertical-align: -1px }
+.mail { display: inline-block; width: 16px; font: 16px/1 "Segoe UI Symbol", sans-serif; color: var(--ink); text-align: center }
+sup .mail { margin-left: 4px }
+.authors a { color: inherit }
+.authors a:hover { color: var(--blue) }
+.affiliations img { width: 16px; height: 17px; object-fit: contain; vertical-align: -3px; margin-right: 4px }
+.affiliations { font-size: 14px; color: var(--muted); line-height: 1.7 }
+nav, nav a, #legend, #tools, #toolbar, .section-title, #hint { display: flex; align-items: center }
+nav { gap: 12px; margin-top: 24px }
+a { text-decoration: none }
+a:hover { text-decoration: underline }
+nav a { font-size: 15px; font-weight: 500; gap: 9px; padding: 8px 18px; border-radius: 7px }
+nav a:nth-child(-n+2) { border: 1px solid var(--line); color: var(--ink) }
+nav a:first-child { color: var(--paper); background: var(--ink); border-color: var(--ink) }
+nav a:first-child img { filter: brightness(0) invert(1) }
+nav a:nth-child(-n+2):hover { border-color: var(--blue); text-decoration: none }
+nav a:first-child:hover { background: var(--blue) }
+nav img { height: 17px }
+nav span { font-size: 18px }
+nav a[href^="#"] { padding-inline: 8px }
+section { padding: 34px 0 48px; border-top: 1px solid var(--line) }
+#overview p { color: var(--muted); margin-top: 10px }
+#overview strong { color: var(--ink); font-weight: 600 }
+.overview-figure, #overview-notes { width: min(100%, 1080px); margin-inline: auto }
+.overview-image { position: relative; margin-top: 20px }
+.overview-image img { display: block; width: 100%; height: auto }
+/* Tracks follow the panel boundaries in the original 2418 × 1110 image. */
+#overview-panels {
+  position: absolute; inset: 0; display: grid;
+  grid-template-columns: 468fr 572fr 24fr 600fr 22fr 674fr 58fr;
+  grid-template-rows: 28fr 510fr 548fr 24fr;
+}
+#overview-panels button { background: transparent; border-radius: clamp(5px, 1vw, 12px) }
+#overview-panels [aria-controls="fig1-a"] { grid-area: 2 / 2 }
+#overview-panels [aria-controls="fig1-b"] { grid-area: 2 / 4 }
+#overview-panels [aria-controls="fig1-c"] { grid-area: 3 / 2 }
+#overview-panels [aria-controls="fig1-d"] { grid-area: 3 / 4 }
+#overview-panels [aria-controls="fig1-e"] { grid-area: 2 / 6 / 4 }
+/* The teacher and student labels straddle the four panel borders. */
+#overview-panels::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: url("fig1.png") center / 100% 100% no-repeat;
+  clip-path: inset(40% 53.5% 43% 40.35% round 4px);
+}
+#overview-panels:has([aria-expanded=true]) [aria-expanded=false] { background: var(--dim) }
+@media (hover: hover) {
+  #overview-panels [aria-expanded=false]:hover { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--blue) 55%, transparent) }
+}
+#overview-panels [aria-expanded=true] { box-shadow: inset 0 0 0 2px var(--blue) }
+.overview-caption { display: flex; justify-content: space-between; gap: 10px; margin: 6px 2% 0; color: var(--muted); font-size: 14px }
+#overview-notes > div { margin: 18px 2% 0; scroll-margin-bottom: 24px }
+#overview-notes h3 { font-size: 22px }
+.section-title, #toolbar { justify-content: space-between; gap: 12px }
+h2 { font-size: clamp(29px, 2.45vw, 34px); line-height: 1.25; letter-spacing: -.03em }
+#hint { font-size: 14px; color: var(--muted); gap: 9px }
+#hint img, button img { height: 14px; opacity: .7 }
+button, select { font: inherit; color: inherit; cursor: pointer; border: 0; background: var(--paper); padding: 0 }
+button:hover { color: var(--blue) }
+.tabs { display: flex; justify-content: space-between; margin: 12px 0 29px; border-bottom: 1px solid var(--line) }
+.tabs button { font-size: clamp(14px, 1.25vw, 16px); font-weight: 600; padding: 14px 0; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; background: transparent }
+.tabs span { font-size: .88em; margin-right: .65em; font-weight: 500 }
+.tabs button:hover, .tabs [aria-pressed=true] { color: var(--blue); border-color: currentColor }
+.viewer { display: grid; grid-template-columns: 27% minmax(0,1fr); gap: 16px 4%; overflow-anchor: none }
+aside { padding: 8px 0 }
+h3 { font-size: 26px; letter-spacing: -.025em; line-height: 1.23 }
+aside p, #results p { color: var(--muted); margin: 14px 0 }
+aside p { font-size: 15px }
+select { padding: 8px; border: 1px solid var(--line); border-radius: 5px; width: 100%; font-size: 14px; min-width: 0 }
+select:hover { border-color: var(--blue) }
+.model-select { background: var(--paper) var(--logo) 8px center / 19px auto no-repeat; padding-left: 32px }
+@supports (appearance: base-select) {
+  .model-select, .model-select::picker(select) { appearance: base-select }
+  .model-select { padding-left: 8px; background: var(--paper); align-items: center }
+  .model-select::picker(select) { background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 5px; padding-block: 4px }
+  .model-select option { display: block; padding: 7px 10px; white-space: nowrap; cursor: pointer }
+  .model-select option:checked { color: var(--blue) }
+  .model-select option:is(:hover, :focus) { background: var(--shade) }
+  .model-select option::checkmark { display: none }
+}
+#controls { display: grid; gap: 9px; margin: 21px 0 16px }
+.back, caption { font-size: 14px }
+figure { display: flex; flex-direction: column; transform-origin: top left; border: 1px solid var(--line); background: var(--paper); border-radius: 10px; padding: 12px 19px 16px }
+#toolbar { min-height: 32px }
+#legend { font-size: 14px; gap: 5px 20px; flex-wrap: wrap }
+#legend > span { display: inline-flex; align-items: center; gap: 7px }
+#legend svg { flex: none; height: 12px }
+#legend i { display: inline-block; width: 11px; height: 10px; margin-right: 6px }
+#legend:has(.palette) { flex: 1; padding-inline: 10px }
+.palette { flex: 1; height: 12px; border-radius: 10px; position: relative; margin: 6px 0 24px }
+.palette::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--spectrum) }
+.palette span { position: absolute; top: 100%; transform: translateX(-50%); font-size: 11px; color: var(--muted) }
+.palette span::before { content: ""; display: block; height: 6px; border-left: 1px solid var(--tick); width: 0; margin: 0 auto 2px }
+.palette .active { font-weight: bold; color: var(--ink) }
+#legend button { font-size: 13px; color: var(--blue); text-decoration: underline }
+#legend .pivot-type { font: inherit; color: inherit; padding-block: 4px; text-decoration: underline dotted #a7b3c5; text-underline-offset: 4px }
+#legend .pivot-type:is(:hover, :focus-visible, [aria-pressed=true]) { color: var(--blue); text-decoration: underline }
+figure:has(.pivot-type) #plots { order: 1 }
+[data-theme="dark"] #plots .bartext { font-weight: 650 }
+figure:has(.pivot-type) figcaption { display: grid; grid-template-columns: 78px 1fr; gap: 8px 12px; align-items: center; margin-top: 8px; font-size: 14px; text-align: left }
+.pivot-axis { align-self: end; text-align: center; font-size: 12px; line-height: 1.25; color: var(--ink) }
+/* Reserve space for the longest definition without moving the bars. */
+figcaption > span[aria-hidden] { grid-area: 1 / 2 }
+figcaption > span[aria-hidden=true] { visibility: hidden }
+figure:has(.pivot-type) figcaption strong { color: var(--ink) }
+#tools button { height: 32px; width: 32px; display: grid; place-items: center; border-radius: 5px }
+#tools button:is(:hover,[aria-pressed=true]) { background: var(--shade) }
+#plots { display: grid; grid-template-columns: repeat(var(--columns), minmax(0,1fr)); align-content: center; flex: 1 }
+.panel { text-align: center; min-width: 0; container-type: inline-size }
+.panel .plot { max-height: 100cqw }
+.plot { height: clamp(270px, 25vw, 345px) }
+.panel strong { font-size: 15px; font-weight: 600 }
+.panel small { display: block; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums }
+.panel math { margin-top: 6px; font-size: 17px; color: var(--ink) }
+#plots img { display: block; width: 100%; margin: 16px auto }
+figcaption { margin-top: 16px; text-align: center; font-size: 13px; color: var(--muted); overflow-wrap: anywhere }
+#step-tip { position: fixed; z-index: 3; pointer-events: none; width: max-content; max-width: min(320px, 92vw); padding: 9px 13px; color: var(--paper); background: var(--ink); border-radius: 5px; font-size: 14px; overflow-wrap: anywhere }
+#step-tip strong { display: block; font-size: 12px; margin-bottom: 3px }
+#reader { grid-column: 1 / -1; min-width: 0; font-size: 15px; overflow-wrap: anywhere }
+#browse { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 14px; color: var(--muted) }
+#browse button { min-width: 30px; padding: 4px; border-radius: 4px; font-variant-numeric: tabular-nums }
+#browse span { margin-right: 6px }
+#browse button:last-child { margin-left: auto; color: var(--blue) }
+#browse button:hover, #browse [aria-pressed=true], #readout .current { background: var(--shade); color: var(--blue) }
+#readout article { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3%; border-top: 1px solid var(--line); margin-top: 10px; padding: 14px 0 6px }
+#readout article:has(> :nth-child(2):last-child) { grid-template-columns: 37% 1fr }
+#readout strong, #readout button { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px }
+#readout button { color: var(--blue) }
+#readout button:hover, #readout button[aria-pressed=true] { text-decoration: underline; text-underline-offset: 3px }
+#readout article:has([aria-pressed=true]) [aria-pressed=false] + ol { color: var(--muted) }
+#readout ol { padding-left: 1.6em; margin: 0 }
+#readout li::marker { color: var(--muted); font-size: .9em }
+#readout li + li { margin-top: 3px }
+.wide { grid-template-columns: 1fr; gap: 10px }
+.wide aside { order: 2 }
+.wide #controls { grid-template-columns: repeat(auto-fit,minmax(250px,1fr)) }
+.wide .plot { height: clamp(345px, 55vh, 590px) }
+#results { padding-bottom: 80px }
+#results p { text-wrap: pretty }
+.table-wrap { overflow: auto; margin: 26px 0 20px }
+table { width: min(100%, 980px); margin: auto; font-variant-numeric: tabular-nums; border-collapse: collapse; font-size: 15px }
+caption { text-align: left; color: var(--muted); padding-bottom: 8px }
+th, td { padding: 10px; white-space: nowrap; text-align: center }
+td { text-align: right; padding-right: 20px }
+thead tr+tr th { text-align: right; padding-right: 20px }
+th { font-weight: 600 }
+[scope=row], [rowspan] { text-align: left }
+thead, tbody { border-block: 1px solid var(--line) }
+td:nth-child(3n+1) { color: var(--blue); font-weight: 600; background: var(--shade) }
+.delta { font-size: .9em; color: var(--muted) }
+.gain { color: var(--gain) }
+.loss { color: var(--loss) }
+[hidden] { display: none !important }
+
+@media (max-width: 1060px) {
+  .tabs span { display: block }
+  .tabs button { flex: 1 }
+  .viewer { grid-template-columns: 1fr; gap: 10px }
+  .wide aside { order: 0 }
+  .wide figure { margin-inline: -4vw }
+  #controls { grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); margin: 12px 0 }
+  .plot { height: 34vw }
+  .authors { gap: 4px 12px }
+  header { padding: 38px 0 }
+}
+@media (max-width: 760px) {
+  figure:has(.pivot-type) figcaption { grid-template-columns: 1fr }
+  figcaption > span[aria-hidden] { grid-area: 1 / 1 }
+  .pivot-axis { grid-area: 2 / 1; text-align: left }
+  .overview-caption { font-size: 12px }
+  header { grid-template-columns: 1fr; gap: 22px; padding: 44px 0 12px }
+  #theme-toggle { position: absolute; top: 4px; right: 6px }
+  #motion-toggle { top: auto; right: 4px; bottom: calc(6px + env(safe-area-inset-bottom)); background: var(--paper) }
+  h1 { font-size: clamp(25px, 7.7vw, 43px) }
+  .authors { margin-top: 18px }
+  .diagram { width: min(100%, 430px); justify-self: center }
+  nav { gap: 6px; margin-top: 16px; flex-wrap: wrap }
+  nav a { padding: 7px 12px }
+  nav a[href^="#"] { padding-inline: 4px }
+  #legend:has(.palette) { flex-basis: 100%; gap: 4px }
+  .palette { min-width: 100% }
+  #toolbar:has(.palette) { flex-wrap: wrap; position: relative }
+  #toolbar:has(.palette) #tools { position: absolute; top: -5px; right: 0 }
+  section { padding: 24px 0 }
+  .section-title { display: block }
+  #hint { font-size: 12px; margin-top: 9px }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 14px; margin-bottom: 10px }
+  .tabs button { text-align: left; line-height: 1.3; font-size: 13px; padding: 9px 0; align-self: stretch }
+  .tabs span { margin-bottom: 3px }
+  h3 { font-size: 23px }
+  #plots { grid-template-columns: minmax(0,1fr); gap: 16px }
+  .plot { height: min(78vw, 380px) }
+  .wide .plot { height: min(94vw, 540px) }
+  figure { padding: 10px }
+  #legend { font-size: 13px; column-gap: 10px }
+  #legend:has(svg) { flex: 1 1 218px }
+  #legend svg { height: 10px }
+  #toolbar:has(#legend svg) { flex-wrap: wrap }
+  #toolbar:has(#legend svg) #tools { margin-left: auto }
+  #plots img { margin: 6px 0 }
+  #readout article, #readout article:has(> :nth-child(2):last-child) { grid-template-columns: 1fr; grid-auto-flow: row; gap: 14px }
+  #browse { gap: 1px }
+  #browse button { min-width: 26px }
+}
+@media (max-width: 500px) {
+  .authors { display: grid; grid-template-columns: max-content 1fr; column-gap: 22px }
+  #browse { display: grid; grid-template-columns: repeat(10, 1fr) }
+  #browse span { grid-column: span 5 }
+  #browse button:last-child { grid-column: 6 / -1; grid-row: 1 }
+}

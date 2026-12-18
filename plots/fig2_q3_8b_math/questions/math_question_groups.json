@@ -1,0 +1,952 @@
+[
+  {
+    "question": "Four distinct integers $a$, $b$, $c$ and $d$ have the property that when added in pairs, the sums 10, 18, 19, 20, 21, and 29 are obtained. What are the four integers in increasing order? (place a comma and then a space between each integer)",
+    "steps": [
+      "Let the integers satisfy $a<b<c<d$.",
+      "The smallest pair sum is $a+b=10$, and the second-smallest pair sum is $a+c=18$.",
+      "The largest pair sum is $c+d=29$, and the second-largest pair sum is $b+d=21$.",
+      "The two unused sums must be $a+d$ and $b+c$.",
+      "First suppose $a+d=19$ and $b+c=20$.",
+      "Then $(a+b)+(b+c)-(a+c)=10+20-18=12$, so $2b=12$ and $b=6$.",
+      "This gives $a=10-6=4$, $c=18-4=14$, and $d=29-14=15$.",
+      "Next suppose $a+d=20$ and $b+c=19$.",
+      "Then $(a+b)+(b+c)-(a+c)=10+19-18=11$, so $2b=11$ and $b=5.5$.",
+      "This case is impossible because $b$ must be an integer.",
+      "Therefore the four integers are $\\boxed{4,6,14,15}$."
+    ],
+    "answer": "4,6,14,15"
+  },
+  {
+    "question": "During an inventory audit, a warehouse has four bins of sealed packages. The bins contain distinct positive integer numbers $a$, $b$, $c$ and $d$, respectively, where $a<b<c<d$. When the auditor combines the counts from two bins at a time, the six totals are 16, 19, 20, 21, 22, and 25. How many packages are in the four bins, listed from fewest to most? (place a comma and then a space between each integer)",
+    "steps": [
+      "Let the integers satisfy $a<b<c<d$.",
+      "The smallest pair sum is $a+b=16$, and the second-smallest pair sum is $a+c=19$.",
+      "The largest pair sum is $c+d=25$, and the second-largest pair sum is $b+d=22$.",
+      "The two unused sums must be $a+d$ and $b+c$.",
+      "First suppose $a+d=20$ and $b+c=21$.",
+      "Then $(a+b)+(b+c)-(a+c)=16+21-19=18$, so $2b=18$ and $b=9$.",
+      "This gives $a=16-9=7$, $c=19-7=12$, and $d=25-12=13$.",
+      "Next suppose $a+d=21$ and $b+c=20$.",
+      "Then $(a+b)+(b+c)-(a+c)=16+20-19=17$, so $2b=17$ and $b=8.5$.",
+      "This case is impossible because $b$ must be an integer.",
+      "Therefore the four integers are $\\boxed{7,9,12,13}$."
+    ],
+    "answer": "7,9,12,13"
+  },
+  {
+    "question": "Four sensors are installed along a test rig. Their calibration offsets are distinct positive integer values $a$, $b$, $c$ and $d$, with $a<b<c<d$. Engineers compare two sensors at a time, producing combined offsets of 11, 20, 25, 30, 35, and 44. What are the four calibration offsets in increasing order? (place a comma and then a space between each integer)",
+    "steps": [
+      "Let the integers satisfy $a<b<c<d$.",
+      "The smallest pair sum is $a+b=11$, and the second-smallest pair sum is $a+c=20$.",
+      "The largest pair sum is $c+d=44$, and the second-largest pair sum is $b+d=35$.",
+      "The two unused sums must be $a+d$ and $b+c$.",
+      "First suppose $a+d=30$ and $b+c=25$.",
+      "Then $(a+b)+(b+c)-(a+c)=11+25-20=16$, so $2b=16$ and $b=8$.",
+      "This gives $a=11-8=3$, $c=20-3=17$, and $d=44-17=27$.",
+      "Next suppose $a+d=25$ and $b+c=30$.",
+      "Then $(a+b)+(b+c)-(a+c)=11+30-20=21$, so $2b=21$ and $b=10.5$.",
+      "This case is impossible because $b$ must be an integer.",
+      "Therefore the four integers are $\\boxed{3,8,17,27}$."
+    ],
+    "answer": "3,8,17,27"
+  },
+  {
+    "question": "During a library move, four archive crates are weighed. Their weights in standard units are distinct positive integers $a$, $b$, $c$ and $d$, with $a<b<c<d$. The scale reports only the combined weight of each pair, giving 317, 492, 599, 760, 867, and 1042. What are the four crate weights in increasing order? (place a comma and then a space between each integer)",
+    "steps": [
+      "Let the integers satisfy $a<b<c<d$.",
+      "The smallest pair sum is $a+b=317$, and the second-smallest pair sum is $a+c=492$.",
+      "The largest pair sum is $c+d=1,042$, and the second-largest pair sum is $b+d=867$.",
+      "The two unused sums must be $a+d$ and $b+c$.",
+      "First suppose $a+d=760$ and $b+c=599$.",
+      "Then $(a+b)+(b+c)-(a+c)=317+599-492=424$, so $2b=424$ and $b=212$.",
+      "This gives $a=317-212=105$, $c=492-105=387$, and $d=1,042-387=655$.",
+      "Next suppose $a+d=599$ and $b+c=760$.",
+      "Then $(a+b)+(b+c)-(a+c)=317+760-492=585$, so $2b=585$ and $b=292.5$.",
+      "This case is impossible because $b$ must be an integer.",
+      "Therefore the four integers are $\\boxed{105,212,387,655}$."
+    ],
+    "answer": "105,212,387,655"
+  },
+  {
+    "question": "A delivery center dispatches four drones for a test run. Each drone carries a distinct positive integer number of payload units, represented by $a$, $b$, $c$ and $d$ in increasing order. Because individual telemetry is unavailable, only the combined payloads for each pair are recorded: 1323, 2010, 2517, 3158, 3665, and 4352. What are the four payload values in increasing order? (place a comma and then a space between each integer)",
+    "steps": [
+      "Let the integers satisfy $a<b<c<d$.",
+      "The smallest pair sum is $a+b=1,323$, and the second-smallest pair sum is $a+c=2,010$.",
+      "The largest pair sum is $c+d=4,352$, and the second-largest pair sum is $b+d=3,665$.",
+      "The two unused sums must be $a+d$ and $b+c$.",
+      "First suppose $a+d=3,158$ and $b+c=2,517$.",
+      "Then $(a+b)+(b+c)-(a+c)=1,323+2,517-2,010=1,830$, so $2b=1,830$ and $b=915$.",
+      "This gives $a=1,323-915=408$, $c=2,010-408=1,602$, and $d=4,352-1,602=2,750$.",
+      "Next suppose $a+d=2,517$ and $b+c=3,158$.",
+      "Then $(a+b)+(b+c)-(a+c)=1,323+3,158-2,010=2,471$, so $2b=2,471$ and $b=1235.5$.",
+      "This case is impossible because $b$ must be an integer.",
+      "Therefore the four integers are $\\boxed{408,915,1602,2750}$."
+    ],
+    "answer": "408,915,1602,2750"
+  },
+  {
+    "question": "A factory runs four production lines at fixed rates. Their outputs per shift are distinct positive integers $a$, $b$, $c$ and $d$, with $a<b<c<d$. The supervisor records the output of every pair of lines, obtaining 4650, 9050, 11200, 13851, 16001, and 20401. What are the four line outputs in increasing order? (place a comma and then a space between each integer)",
+    "steps": [
+      "Let the integers satisfy $a<b<c<d$.",
+      "The smallest pair sum is $a+b=4,650$, and the second-smallest pair sum is $a+c=9,050$.",
+      "The largest pair sum is $c+d=20,401$, and the second-largest pair sum is $b+d=16,001$.",
+      "The two unused sums must be $a+d$ and $b+c$.",
+      "First suppose $a+d=13,851$ and $b+c=11,200$.",
+      "Then $(a+b)+(b+c)-(a+c)=4,650+11,200-9,050=6,800$, so $2b=6,800$ and $b=3,400$.",
+      "This gives $a=4,650-3,400=1,250$, $c=9,050-1,250=7,800$, and $d=20,401-7,800=12,601$.",
+      "Next suppose $a+d=11,200$ and $b+c=13,851$.",
+      "Then $(a+b)+(b+c)-(a+c)=4,650+13,851-9,050=9,451$, so $2b=9,451$ and $b=4725.5$.",
+      "This case is impossible because $b$ must be an integer.",
+      "Therefore the four integers are $\\boxed{1250,3400,7800,12601}$."
+    ],
+    "answer": "1250,3400,7800,12601"
+  },
+  {
+    "question": "A stadium manager is planning four seating sections. The sections contain distinct positive integer numbers of seats $a$, $b$, $c$ and $d$, with $a<b<c<d$. To keep the section plans separate, the manager records only the capacity of each pair of sections: 18100, 33400, 40300, 51901, 58801, and 74101. What are the four section capacities in increasing order? (place a comma and then a space between each integer)",
+    "steps": [
+      "Let the integers satisfy $a<b<c<d$.",
+      "The smallest pair sum is $a+b=18,100$, and the second-smallest pair sum is $a+c=33,400$.",
+      "The largest pair sum is $c+d=74,101$, and the second-largest pair sum is $b+d=58,801$.",
+      "The two unused sums must be $a+d$ and $b+c$.",
+      "First suppose $a+d=51,901$ and $b+c=40,300$.",
+      "Then $(a+b)+(b+c)-(a+c)=18,100+40,300-33,400=25,000$, so $2b=25,000$ and $b=12,500$.",
+      "This gives $a=18,100-12,500=5,600$, $c=33,400-5,600=27,800$, and $d=74,101-27,800=46,301$.",
+      "Next suppose $a+d=40,300$ and $b+c=51,901$.",
+      "Then $(a+b)+(b+c)-(a+c)=18,100+51,901-33,400=36,601$, so $2b=36,601$ and $b=18300.5$.",
+      "This case is impossible because $b$ must be an integer.",
+      "Therefore the four integers are $\\boxed{5600,12500,27800,46301}$."
+    ],
+    "answer": "5600,12500,27800,46301"
+  },
+  {
+    "question": "A water-treatment plant monitors four storage tanks. Their capacities are distinct positive integer numbers of liters $a$, $b$, $c$ and $d$, with $a<b<c<d$. The monitoring system gives the combined capacity for every pair of tanks as 31500, 69000, 85500, 105501, 122001, and 159501. What are the four tank capacities in increasing order? (place a comma and then a space between each integer)",
+    "steps": [
+      "Let the integers satisfy $a<b<c<d$.",
+      "The smallest pair sum is $a+b=31,500$, and the second-smallest pair sum is $a+c=69,000$.",
+      "The largest pair sum is $c+d=159,501$, and the second-largest pair sum is $b+d=122,001$.",
+      "The two unused sums must be $a+d$ and $b+c$.",
+      "First suppose $a+d=105,501$ and $b+c=85,500$.",
+      "Then $(a+b)+(b+c)-(a+c)=31,500+85,500-69,000=48,000$, so $2b=48,000$ and $b=24,000$.",
+      "This gives $a=31,500-24,000=7,500$, $c=69,000-7,500=61,500$, and $d=159,501-61,500=98,001$.",
+      "Next suppose $a+d=85,500$ and $b+c=105,501$.",
+      "Then $(a+b)+(b+c)-(a+c)=31,500+105,501-69,000=68,001$, so $2b=68,001$ and $b=34000.5$.",
+      "This case is impossible because $b$ must be an integer.",
+      "Therefore the four integers are $\\boxed{7500,24000,61500,98001}$."
+    ],
+    "answer": "7500,24000,61500,98001"
+  },
+  {
+    "question": "During a regional vaccination drive, four supply batches contain distinct positive integer numbers of units $a$, $b$, $c$ and $d$, with $a<b<c<d$. The inventory system reports the total units for each pair of batches as 227000, 502000, 645000, 952001, 1095001, and 1370001. What are the four batch sizes in increasing order? (place a comma and then a space between each integer)",
+    "steps": [
+      "Let the integers satisfy $a<b<c<d$.",
+      "The smallest pair sum is $a+b=227,000$, and the second-smallest pair sum is $a+c=502,000$.",
+      "The largest pair sum is $c+d=1,370,001$, and the second-largest pair sum is $b+d=1,095,001$.",
+      "The two unused sums must be $a+d$ and $b+c$.",
+      "First suppose $a+d=952,001$ and $b+c=645,000$.",
+      "Then $(a+b)+(b+c)-(a+c)=227,000+645,000-502,000=370,000$, so $2b=370,000$ and $b=185,000$.",
+      "This gives $a=227,000-185,000=42,000$, $c=502,000-42,000=460,000$, and $d=1,370,001-460,000=910,001$.",
+      "Next suppose $a+d=645,000$ and $b+c=952,001$.",
+      "Then $(a+b)+(b+c)-(a+c)=227,000+952,001-502,000=677,001$, so $2b=677,001$ and $b=338500.5$.",
+      "This case is impossible because $b$ must be an integer.",
+      "Therefore the four integers are $\\boxed{42000,185000,460000,910001}$."
+    ],
+    "answer": "42000,185000,460000,910001"
+  },
+  {
+    "question": "Four distinct positive integers $a$, $b$, $c$ and $d$ have the property that their pairwise sums are 802467, 1024579, 1135690, 1333333, 1444444, and 1666556. What are the four integers in increasing order? (place a comma and then a space between each integer)",
+    "steps": [
+      "Let the integers satisfy $a<b<c<d$.",
+      "The smallest pair sum is $a+b=802,467$, and the second-smallest pair sum is $a+c=1,024,579$.",
+      "The largest pair sum is $c+d=1,666,556$, and the second-largest pair sum is $b+d=1,444,444$.",
+      "The two unused sums must be $a+d$ and $b+c$.",
+      "First suppose $a+d=1,333,333$ and $b+c=1,135,690$.",
+      "Then $(a+b)+(b+c)-(a+c)=802,467+1,135,690-1,024,579=913,578$, so $2b=913,578$ and $b=456,789$.",
+      "This gives $a=802,467-456,789=345,678$, $c=1,024,579-345,678=678,901$, and $d=1,666,556-678,901=987,655$.",
+      "Next suppose $a+d=1,135,690$ and $b+c=1,333,333$.",
+      "Then $(a+b)+(b+c)-(a+c)=802,467+1,333,333-1,024,579=1,111,221$, so $2b=1,111,221$ and $b=555610.5$.",
+      "This case is impossible because $b$ must be an integer.",
+      "Therefore the four integers are $\\boxed{345678,456789,678901,987655}$."
+    ],
+    "answer": "345678,456789,678901,987655"
+  },
+  {
+    "question": "Four distinct integers $a$, $b$, $c$ and $d$ have the property that when added in pairs, the sums 10, 18, 19, 20, 21, and 29 are obtained. What are the four integers in increasing order? (place a comma and then a space between each integer)",
+    "steps": [
+      "Let the integers satisfy $a<b<c<d$.",
+      "The smallest pair sum is $a+b=10$, and the second-smallest pair sum is $a+c=18$.",
+      "Subtracting these two equations gives $c-b=18-10=8$.",
+      "Since $a<b$ and $a+b=10$, $b$ must be at least $6$.",
+      "Since $c<d$ and $c+d=29$, $c$ can be at most $14$.",
+      "But $c=b+8$, so $b+8\\leq14$ and $b\\leq6$.",
+      "Therefore $b$ is an integer between $6$ and $6$.",
+      "Checking these candidates against the remaining pair sums gives $b=6$.",
+      "Then $c=b+8=14$.",
+      "From $a+b=10$, we get $a=4$.",
+      "From $c+d=29$, we get $d=15$.",
+      "Thus the four integers are $\\boxed{4,6,14,15}$."
+    ],
+    "answer": "4,6,14,15"
+  },
+  {
+    "question": "During an inventory audit, a warehouse has four bins of sealed packages. The bins contain distinct positive integer numbers $a$, $b$, $c$ and $d$, respectively, where $a<b<c<d$. When the auditor combines the counts from two bins at a time, the six totals are 16, 19, 20, 21, 22, and 25. How many packages are in the four bins, listed from fewest to most? (place a comma and then a space between each integer)",
+    "steps": [
+      "Let the integers satisfy $a<b<c<d$.",
+      "The smallest pair sum is $a+b=16$, and the second-smallest pair sum is $a+c=19$.",
+      "Subtracting these two equations gives $c-b=19-16=3$.",
+      "Since $a<b$ and $a+b=16$, $b$ must be at least $9$.",
+      "Since $c<d$ and $c+d=25$, $c$ can be at most $12$.",
+      "But $c=b+3$, so $b+3\\leq12$ and $b\\leq9$.",
+      "Therefore $b$ is an integer between $9$ and $9$.",
+      "Checking these candidates against the remaining pair sums gives $b=9$.",
+      "Then $c=b+3=12$.",
+      "From $a+b=16$, we get $a=7$.",
+      "From $c+d=25$, we get $d=13$.",
+      "Thus the four integers are $\\boxed{7,9,12,13}$."
+    ],
+    "answer": "7,9,12,13"
+  },
+  {
+    "question": "Four sensors are installed along a test rig. Their calibration offsets are distinct positive integer values $a$, $b$, $c$ and $d$, with $a<b<c<d$. Engineers compare two sensors at a time, producing combined offsets of 11, 20, 25, 30, 35, and 44. What are the four calibration offsets in increasing order? (place a comma and then a space between each integer)",
+    "steps": [
+      "Let the integers satisfy $a<b<c<d$.",
+      "The smallest pair sum is $a+b=11$, and the second-smallest pair sum is $a+c=20$.",
+      "Subtracting these two equations gives $c-b=20-11=9$.",
+      "Since $a<b$ and $a+b=11$, $b$ must be at least $6$.",
+      "Since $c<d$ and $c+d=44$, $c$ can be at most $21$.",
+      "But $c=b+9$, so $b+9\\leq21$ and $b\\leq12$.",
+      "Therefore $b$ is an integer between $6$ and $12$.",
+      "Checking these candidates against the remaining pair sums gives $b=8$.",
+      "Then $c=b+9=17$.",
+      "From $a+b=11$, we get $a=3$.",
+      "From $c+d=44$, we get $d=27$.",
+      "Thus the four integers are $\\boxed{3,8,17,27}$."
+    ],
+    "answer": "3,8,17,27"
+  },
+  {
+    "question": "During a library move, four archive crates are weighed. Their weights in standard units are distinct positive integers $a$, $b$, $c$ and $d$, with $a<b<c<d$. The scale reports only the combined weight of each pair, giving 317, 492, 599, 760, 867, and 1042. What are the four crate weights in increasing order? (place a comma and then a space between each integer)",
+    "steps": [
+      "Let the integers satisfy $a<b<c<d$.",
+      "The smallest pair sum is $a+b=317$, and the second-smallest pair sum is $a+c=492$.",
+      "Subtracting these two equations gives $c-b=492-317=175$.",
+      "Since $a<b$ and $a+b=317$, $b$ must be at least $159$.",
+      "Since $c<d$ and $c+d=1,042$, $c$ can be at most $520$.",
+      "But $c=b+175$, so $b+175\\leq520$ and $b\\leq345$.",
+      "Therefore $b$ is an integer between $159$ and $345$.",
+      "Checking these candidates against the remaining pair sums gives $b=212$.",
+      "Then $c=b+175=387$.",
+      "From $a+b=317$, we get $a=105$.",
+      "From $c+d=1,042$, we get $d=655$.",
+      "Thus the four integers are $\\boxed{105,212,387,655}$."
+    ],
+    "answer": "105,212,387,655"
+  },
+  {
+    "question": "A delivery center dispatches four drones for a test run. Each drone carries a distinct positive integer number of payload units, represented by $a$, $b$, $c$ and $d$ in increasing order. Because individual telemetry is unavailable, only the combined payloads for each pair are recorded: 1323, 2010, 2517, 3158, 3665, and 4352. What are the four payload values in increasing order? (place a comma and then a space between each integer)",
+    "steps": [
+      "Let the integers satisfy $a<b<c<d$.",
+      "The smallest pair sum is $a+b=1,323$, and the second-smallest pair sum is $a+c=2,010$.",
+      "Subtracting these two equations gives $c-b=2,010-1,323=687$.",
+      "Since $a<b$ and $a+b=1,323$, $b$ must be at least $662$.",
+      "Since $c<d$ and $c+d=4,352$, $c$ can be at most $2,175$.",
+      "But $c=b+687$, so $b+687\\leq2,175$ and $b\\leq1,488$.",
+      "Therefore $b$ is an integer between $662$ and $1,488$.",
+      "Checking these candidates against the remaining pair sums gives $b=915$.",
+      "Then $c=b+687=1,602$.",
+      "From $a+b=1,323$, we get $a=408$.",
+      "From $c+d=4,352$, we get $d=2,750$.",
+      "Thus the four integers are $\\boxed{408,915,1602,2750}$."
+    ],
+    "answer": "408,915,1602,2750"
+  },
+  {
+    "question": "A factory runs four production lines at fixed rates. Their outputs per shift are distinct positive integers $a$, $b$, $c$ and $d$, with $a<b<c<d$. The supervisor records the output of every pair of lines, obtaining 4650, 9050, 11200, 13851, 16001, and 20401. What are the four line outputs in increasing order? (place a comma and then a space between each integer)",
+    "steps": [
+      "Let the integers satisfy $a<b<c<d$.",
+      "The smallest pair sum is $a+b=4,650$, and the second-smallest pair sum is $a+c=9,050$.",
+      "Subtracting these two equations gives $c-b=9,050-4,650=4,400$.",
+      "Since $a<b$ and $a+b=4,650$, $b$ must be at least $2,326$.",
+      "Since $c<d$ and $c+d=20,401$, $c$ can be at most $10,200$.",
+      "But $c=b+4,400$, so $b+4,400\\leq10,200$ and $b\\leq5,800$.",
+      "Therefore $b$ is an integer between $2,326$ and $5,800$.",
+      "Checking these candidates against the remaining pair sums gives $b=3,400$.",
+      "Then $c=b+4,400=7,800$.",
+      "From $a+b=4,650$, we get $a=1,250$.",
+      "From $c+d=20,401$, we get $d=12,601$.",
+      "Thus the four integers are $\\boxed{1250,3400,7800,12601}$."
+    ],
+    "answer": "1250,3400,7800,12601"
+  },
+  {
+    "question": "A stadium manager is planning four seating sections. The sections contain distinct positive integer numbers of seats $a$, $b$, $c$ and $d$, with $a<b<c<d$. To keep the section plans separate, the manager records only the capacity of each pair of sections: 18100, 33400, 40300, 51901, 58801, and 74101. What are the four section capacities in increasing order? (place a comma and then a space between each integer)",
+    "steps": [
+      "Let the integers satisfy $a<b<c<d$.",
+      "The smallest pair sum is $a+b=18,100$, and the second-smallest pair sum is $a+c=33,400$.",
+      "Subtracting these two equations gives $c-b=33,400-18,100=15,300$.",
+      "Since $a<b$ and $a+b=18,100$, $b$ must be at least $9,051$.",
+      "Since $c<d$ and $c+d=74,101$, $c$ can be at most $37,050$.",
+      "But $c=b+15,300$, so $b+15,300\\leq37,050$ and $b\\leq21,750$.",
+      "Therefore $b$ is an integer between $9,051$ and $21,750$.",
+      "Checking these candidates against the remaining pair sums gives $b=12,500$.",
+      "Then $c=b+15,300=27,800$.",
+      "From $a+b=18,100$, we get $a=5,600$.",
+      "From $c+d=74,101$, we get $d=46,301$.",
+      "Thus the four integers are $\\boxed{5600,12500,27800,46301}$."
+    ],
+    "answer": "5600,12500,27800,46301"
+  },
+  {
+    "question": "A water-treatment plant monitors four storage tanks. Their capacities are distinct positive integer numbers of liters $a$, $b$, $c$ and $d$, with $a<b<c<d$. The monitoring system gives the combined capacity for every pair of tanks as 31500, 69000, 85500, 105501, 122001, and 159501. What are the four tank capacities in increasing order? (place a comma and then a space between each integer)",
+    "steps": [
+      "Let the integers satisfy $a<b<c<d$.",
+      "The smallest pair sum is $a+b=31,500$, and the second-smallest pair sum is $a+c=69,000$.",
+      "Subtracting these two equations gives $c-b=69,000-31,500=37,500$.",
+      "Since $a<b$ and $a+b=31,500$, $b$ must be at least $15,751$.",
+      "Since $c<d$ and $c+d=159,501$, $c$ can be at most $79,750$.",
+      "But $c=b+37,500$, so $b+37,500\\leq79,750$ and $b\\leq42,250$.",
+      "Therefore $b$ is an integer between $15,751$ and $42,250$.",
+      "Checking these candidates against the remaining pair sums gives $b=24,000$.",
+      "Then $c=b+37,500=61,500$.",
+      "From $a+b=31,500$, we get $a=7,500$.",
+      "From $c+d=159,501$, we get $d=98,001$.",
+      "Thus the four integers are $\\boxed{7500,24000,61500,98001}$."
+    ],
+    "answer": "7500,24000,61500,98001"
+  },
+  {
+    "question": "During a regional vaccination drive, four supply batches contain distinct positive integer numbers of units $a$, $b$, $c$ and $d$, with $a<b<c<d$. The inventory system reports the total units for each pair of batches as 227000, 502000, 645000, 952001, 1095001, and 1370001. What are the four batch sizes in increasing order? (place a comma and then a space between each integer)",
+    "steps": [
+      "Let the integers satisfy $a<b<c<d$.",
+      "The smallest pair sum is $a+b=227,000$, and the second-smallest pair sum is $a+c=502,000$.",
+      "Subtracting these two equations gives $c-b=502,000-227,000=275,000$.",
+      "Since $a<b$ and $a+b=227,000$, $b$ must be at least $113,501$.",
+      "Since $c<d$ and $c+d=1,370,001$, $c$ can be at most $685,000$.",
+      "But $c=b+275,000$, so $b+275,000\\leq685,000$ and $b\\leq410,000$.",
+      "Therefore $b$ is an integer between $113,501$ and $410,000$.",
+      "Checking these candidates against the remaining pair sums gives $b=185,000$.",
+      "Then $c=b+275,000=460,000$.",
+      "From $a+b=227,000$, we get $a=42,000$.",
+      "From $c+d=1,370,001$, we get $d=910,001$.",
+      "Thus the four integers are $\\boxed{42000,185000,460000,910001}$."
+    ],
+    "answer": "42000,185000,460000,910001"
+  },
+  {
+    "question": "Four distinct positive integers $a$, $b$, $c$ and $d$ have the property that their pairwise sums are 802467, 1024579, 1135690, 1333333, 1444444, and 1666556. What are the four integers in increasing order? (place a comma and then a space between each integer)",
+    "steps": [
+      "Let the integers satisfy $a<b<c<d$.",
+      "The smallest pair sum is $a+b=802,467$, and the second-smallest pair sum is $a+c=1,024,579$.",
+      "Subtracting these two equations gives $c-b=1,024,579-802,467=222,112$.",
+      "Since $a<b$ and $a+b=802,467$, $b$ must be at least $401,234$.",
+      "Since $c<d$ and $c+d=1,666,556$, $c$ can be at most $833,277$.",
+      "But $c=b+222,112$, so $b+222,112\\leq833,277$ and $b\\leq611,165$.",
+      "Therefore $b$ is an integer between $401,234$ and $611,165$.",
+      "Checking these candidates against the remaining pair sums gives $b=456,789$.",
+      "Then $c=b+222,112=678,901$.",
+      "From $a+b=802,467$, we get $a=345,678$.",
+      "From $c+d=1,666,556$, we get $d=987,655$.",
+      "Thus the four integers are $\\boxed{345678,456789,678901,987655}$."
+    ],
+    "answer": "345678,456789,678901,987655"
+  },
+  {
+    "question": "In an equation of the form $k = ax^2 + bx + c$ with $a > 0$, the least possible value of $k$ occurs at $x = -b/(2a)$. In the equation $k = (6x + 12)(x - 8)$, what is the least possible value for $k$?",
+    "steps": [
+      "Let $k=(6x + 12)(x - 8)$.",
+      "Expanding the product gives $k=6x^2 - 36x - 96$.",
+      "The coefficient of $x^2$ is $6$.",
+      "The coefficient of $x$ is $-36$.",
+      "The vertex formula gives $x=-(-36)/(2\\times6)$.",
+      "Therefore $x=3$.",
+      "At this value, $x^2=3^2=9$.",
+      "Substituting into the expanded equation gives $k=6\\times9-36\\times3-96=\\boxed{-150}$."
+    ],
+    "answer": "-150"
+  },
+  {
+    "question": "A game designer uses the real parameter $x$ to adjust a score $k$. The score is defined by $k = (-3x + 15)(x + 1)$. What is the greatest possible value of $k$?",
+    "steps": [
+      "Let $k=(-3x + 15)(x + 1)$.",
+      "Expanding the product gives $k=-3x^2 + 12x + 15$.",
+      "The coefficient of $x^2$ is $-3$.",
+      "The coefficient of $x$ is $12$.",
+      "The vertex formula gives $x=-(12)/(2\\times-3)$.",
+      "Therefore $x=2$.",
+      "At this value, $x^2=2^2=4$.",
+      "Substituting into the expanded equation gives $k=-3\\times4+12\\times2+15=\\boxed{27}$."
+    ],
+    "answer": "27"
+  },
+  {
+    "question": "A robot moves along a guide rail, and its vertical offset is represented by $k = (4x - 20)(x - 5)$. What is the least possible value of $k$?",
+    "steps": [
+      "Let $k=(4x - 20)(x - 5)$.",
+      "Expanding the product gives $k=4x^2 - 40x + 100$.",
+      "The coefficient of $x^2$ is $4$.",
+      "The coefficient of $x$ is $-40$.",
+      "The vertex formula gives $x=-(-40)/(2\\times4)$.",
+      "Therefore $x=5$.",
+      "At this value, $x^2=5^2=25$.",
+      "Substituting into the expanded equation gives $k=4\\times25-40\\times5+100=\\boxed{0}$."
+    ],
+    "answer": "0"
+  },
+  {
+    "question": "During sensor calibration, a response quantity is modeled by $k = (2x + 1)(x - 4)$ for real $x$. What is the least possible value of $k$?",
+    "steps": [
+      "Let $k=(2x + 1)(x - 4)$.",
+      "Expanding the product gives $k=2x^2 - 7x - 4$.",
+      "The coefficient of $x^2$ is $2$.",
+      "The coefficient of $x$ is $-7$.",
+      "The vertex formula gives $x=-(-7)/(2\\times2)$.",
+      "Therefore $x=1.75$.",
+      "At this value, $x^2=1.75^2=3.0625$.",
+      "Substituting into the expanded equation gives $k=2\\times3.0625-7\\times1.75-4=\\boxed{-10.125}$."
+    ],
+    "answer": "-10.125"
+  },
+  {
+    "question": "A graphic filter assigns an intensity index $k = (-2x + 3)(x - 5)$ to each real setting $x$. What is the greatest possible value of the intensity index?",
+    "steps": [
+      "Let $k=(-2x + 3)(x - 5)$.",
+      "Expanding the product gives $k=-2x^2 + 13x - 15$.",
+      "The coefficient of $x^2$ is $-2$.",
+      "The coefficient of $x$ is $13$.",
+      "The vertex formula gives $x=-(13)/(2\\times-2)$.",
+      "Therefore $x=3.25$.",
+      "At this value, $x^2=3.25^2=10.5625$.",
+      "Substituting into the expanded equation gives $k=-2\\times10.5625+13\\times3.25-15=\\boxed{6.125}$."
+    ],
+    "answer": "6.125"
+  },
+  {
+    "question": "For real $x$, let $k = (25x + 125)(x - 35)$. What is the least possible value of $k$?",
+    "steps": [
+      "Let $k=(25x + 125)(x - 35)$.",
+      "Expanding the product gives $k=25x^2 - 750x - 4,375$.",
+      "The coefficient of $x^2$ is $25$.",
+      "The coefficient of $x$ is $-750$.",
+      "The vertex formula gives $x=-(-750)/(2\\times25)$.",
+      "Therefore $x=15$.",
+      "At this value, $x^2=15^2=225$.",
+      "Substituting into the expanded equation gives $k=25\\times225-750\\times15-4,375=\\boxed{-10,000}$."
+    ],
+    "answer": "-10000"
+  },
+  {
+    "question": "An energy study defines a net-output index by $k = (-12x + 84)(x + 16)$. What is the greatest possible value of the index over all real values of $x$?",
+    "steps": [
+      "Let $k=(-12x + 84)(x + 16)$.",
+      "Expanding the product gives $k=-12x^2 - 108x + 1,344$.",
+      "The coefficient of $x^2$ is $-12$.",
+      "The coefficient of $x$ is $-108$.",
+      "The vertex formula gives $x=-(-108)/(2\\times-12)$.",
+      "Therefore $x=-4.5$.",
+      "At this value, $x^2=(-4.5)^2=20.25$.",
+      "Substituting into the expanded equation gives $k=-12\\times20.25-108\\times(-4.5)+1,344=\\boxed{1,587}$."
+    ],
+    "answer": "1587"
+  },
+  {
+    "question": "The height difference between two curves is given by $k = (x + 1)(x - 2)$. What is the least possible value of this difference?",
+    "steps": [
+      "Let $k=(x + 1)(x - 2)$.",
+      "Expanding the product gives $k=x^2 - x - 2$.",
+      "The coefficient of $x^2$ is $1$.",
+      "The coefficient of $x$ is $-1$.",
+      "The vertex formula gives $x=-(-1)/(2\\times1)$.",
+      "Therefore $x=0.5$.",
+      "At this value, $x^2=0.5^2=0.25$.",
+      "Substituting into the expanded equation gives $k=1\\times0.25-1\\times0.5-2=\\boxed{-2.25}$."
+    ],
+    "answer": "-2.25"
+  },
+  {
+    "question": "A logistics simulator uses $k = (-x + 2)(x + 4)$ as a delivery-balance score. What is the greatest possible score?",
+    "steps": [
+      "Let $k=(-x + 2)(x + 4)$.",
+      "Expanding the product gives $k=-x^2 - 2x + 8$.",
+      "The coefficient of $x^2$ is $-1$.",
+      "The coefficient of $x$ is $-2$.",
+      "The vertex formula gives $x=-(-2)/(2\\times-1)$.",
+      "Therefore $x=-1$.",
+      "At this value, $x^2=(-1)^2=1$.",
+      "Substituting into the expanded equation gives $k=-1\\times1-2\\times(-1)+8=\\boxed{9}$."
+    ],
+    "answer": "9"
+  },
+  {
+    "question": "For a chemical process setting $x$, a derived measure is defined by $k = (8x - 24)(x + 12)$. What is the least possible value of the measure?",
+    "steps": [
+      "Let $k=(8x - 24)(x + 12)$.",
+      "Expanding the product gives $k=8x^2 + 72x - 288$.",
+      "The coefficient of $x^2$ is $8$.",
+      "The coefficient of $x$ is $72$.",
+      "The vertex formula gives $x=-(72)/(2\\times8)$.",
+      "Therefore $x=-4.5$.",
+      "At this value, $x^2=(-4.5)^2=20.25$.",
+      "Substituting into the expanded equation gives $k=8\\times20.25+72\\times(-4.5)-288=\\boxed{-450}$."
+    ],
+    "answer": "-450"
+  },
+  {
+    "question": "In an equation of the form $k = ax^2 + bx + c$ with $a > 0$, the least possible value of $k$ occurs at $x = -b/(2a)$. In the equation $k = (6x + 12)(x - 8)$, what is the least possible value for $k$?",
+    "steps": [
+      "Let $k=(6x + 12)(x - 8)$.",
+      "The first factor is zero when $6x+12=0$.",
+      "Thus the first root is $x=-2$.",
+      "The second factor is zero when $x-8=0$.",
+      "Thus the second root is $x=8$.",
+      "The vertex lies halfway between the two roots.",
+      "Therefore $x=((-2)+8)/2=3$.",
+      "At this value, the first factor is $6\\times3+12=30$.",
+      "The second factor is $3-8=-5$.",
+      "Multiplying the two factors gives $k=30\\times(-5)=\\boxed{-150}$."
+    ],
+    "answer": "-150"
+  },
+  {
+    "question": "A game designer uses the real parameter $x$ to adjust a score $k$. The score is defined by $k = (-3x + 15)(x + 1)$. What is the greatest possible value of $k$?",
+    "steps": [
+      "Let $k=(-3x + 15)(x + 1)$.",
+      "The first factor is zero when $-3x+15=0$.",
+      "Thus the first root is $x=5$.",
+      "The second factor is zero when $x+1=0$.",
+      "Thus the second root is $x=-1$.",
+      "The vertex lies halfway between the two roots.",
+      "Therefore $x=(5+(-1))/2=2$.",
+      "At this value, the first factor is $(-3)\\times2+15=9$.",
+      "The second factor is $2+1=3$.",
+      "Multiplying the two factors gives $k=9\\times3=\\boxed{27}$."
+    ],
+    "answer": "27"
+  },
+  {
+    "question": "A robot moves along a guide rail, and its vertical offset is represented by $k = (4x - 20)(x - 5)$. What is the least possible value of $k$?",
+    "steps": [
+      "Let $k=(4x - 20)(x - 5)$.",
+      "The first factor is zero when $4x-20=0$.",
+      "Thus the first root is $x=5$.",
+      "The second factor is zero when $x-5=0$.",
+      "Thus the second root is $x=5$.",
+      "The vertex lies halfway between the two roots.",
+      "Therefore $x=(5+5)/2=5$.",
+      "At this value, the first factor is $4\\times5-20=0$.",
+      "The second factor is $5-5=0$.",
+      "Multiplying the two factors gives $k=0\\times0=\\boxed{0}$."
+    ],
+    "answer": "0"
+  },
+  {
+    "question": "During sensor calibration, a response quantity is modeled by $k = (2x + 1)(x - 4)$ for real $x$. What is the least possible value of $k$?",
+    "steps": [
+      "Let $k=(2x + 1)(x - 4)$.",
+      "The first factor is zero when $2x+1=0$.",
+      "Thus the first root is $x=-0.5$.",
+      "The second factor is zero when $x-4=0$.",
+      "Thus the second root is $x=4$.",
+      "The vertex lies halfway between the two roots.",
+      "Therefore $x=((-0.5)+4)/2=1.75$.",
+      "At this value, the first factor is $2\\times1.75+1=4.5$.",
+      "The second factor is $1.75-4=-2.25$.",
+      "Multiplying the two factors gives $k=4.5\\times(-2.25)=\\boxed{-10.125}$."
+    ],
+    "answer": "-10.125"
+  },
+  {
+    "question": "A graphic filter assigns an intensity index $k = (-2x + 3)(x - 5)$ to each real setting $x$. What is the greatest possible value of the intensity index?",
+    "steps": [
+      "Let $k=(-2x + 3)(x - 5)$.",
+      "The first factor is zero when $-2x+3=0$.",
+      "Thus the first root is $x=1.5$.",
+      "The second factor is zero when $x-5=0$.",
+      "Thus the second root is $x=5$.",
+      "The vertex lies halfway between the two roots.",
+      "Therefore $x=(1.5+5)/2=3.25$.",
+      "At this value, the first factor is $(-2)\\times3.25+3=-3.5$.",
+      "The second factor is $3.25-5=-1.75$.",
+      "Multiplying the two factors gives $k=(-3.5)\\times(-1.75)=\\boxed{6.125}$."
+    ],
+    "answer": "6.125"
+  },
+  {
+    "question": "For real $x$, let $k = (25x + 125)(x - 35)$. What is the least possible value of $k$?",
+    "steps": [
+      "Let $k=(25x + 125)(x - 35)$.",
+      "The first factor is zero when $25x+125=0$.",
+      "Thus the first root is $x=-5$.",
+      "The second factor is zero when $x-35=0$.",
+      "Thus the second root is $x=35$.",
+      "The vertex lies halfway between the two roots.",
+      "Therefore $x=((-5)+35)/2=15$.",
+      "At this value, the first factor is $25\\times15+125=500$.",
+      "The second factor is $15-35=-20$.",
+      "Multiplying the two factors gives $k=500\\times(-20)=\\boxed{-10,000}$."
+    ],
+    "answer": "-10000"
+  },
+  {
+    "question": "An energy study defines a net-output index by $k = (-12x + 84)(x + 16)$. What is the greatest possible value of the index over all real values of $x$?",
+    "steps": [
+      "Let $k=(-12x + 84)(x + 16)$.",
+      "The first factor is zero when $-12x+84=0$.",
+      "Thus the first root is $x=7$.",
+      "The second factor is zero when $x+16=0$.",
+      "Thus the second root is $x=-16$.",
+      "The vertex lies halfway between the two roots.",
+      "Therefore $x=(7+(-16))/2=-4.5$.",
+      "At this value, the first factor is $(-12)\\times(-4.5)+84=138$.",
+      "The second factor is $(-4.5)+16=11.5$.",
+      "Multiplying the two factors gives $k=138\\times11.5=\\boxed{1,587}$."
+    ],
+    "answer": "1587"
+  },
+  {
+    "question": "The height difference between two curves is given by $k = (x + 1)(x - 2)$. What is the least possible value of this difference?",
+    "steps": [
+      "Let $k=(x + 1)(x - 2)$.",
+      "The first factor is zero when $x+1=0$.",
+      "Thus the first root is $x=-1$.",
+      "The second factor is zero when $x-2=0$.",
+      "Thus the second root is $x=2$.",
+      "The vertex lies halfway between the two roots.",
+      "Therefore $x=((-1)+2)/2=0.5$.",
+      "At this value, the first factor is $0.5+1=1.5$.",
+      "The second factor is $0.5-2=-1.5$.",
+      "Multiplying the two factors gives $k=1.5\\times(-1.5)=\\boxed{-2.25}$."
+    ],
+    "answer": "-2.25"
+  },
+  {
+    "question": "A logistics simulator uses $k = (-x + 2)(x + 4)$ as a delivery-balance score. What is the greatest possible score?",
+    "steps": [
+      "Let $k=(-x + 2)(x + 4)$.",
+      "The first factor is zero when $-x+2=0$.",
+      "Thus the first root is $x=2$.",
+      "The second factor is zero when $x+4=0$.",
+      "Thus the second root is $x=-4$.",
+      "The vertex lies halfway between the two roots.",
+      "Therefore $x=(2+(-4))/2=-1$.",
+      "At this value, the first factor is $-(-1)+2=3$.",
+      "The second factor is $(-1)+4=3$.",
+      "Multiplying the two factors gives $k=3\\times3=\\boxed{9}$."
+    ],
+    "answer": "9"
+  },
+  {
+    "question": "For a chemical process setting $x$, a derived measure is defined by $k = (8x - 24)(x + 12)$. What is the least possible value of the measure?",
+    "steps": [
+      "Let $k=(8x - 24)(x + 12)$.",
+      "The first factor is zero when $8x-24=0$.",
+      "Thus the first root is $x=3$.",
+      "The second factor is zero when $x+12=0$.",
+      "Thus the second root is $x=-12$.",
+      "The vertex lies halfway between the two roots.",
+      "Therefore $x=(3+(-12))/2=-4.5$.",
+      "At this value, the first factor is $8\\times(-4.5)-24=-60$.",
+      "The second factor is $(-4.5)+12=7.5$.",
+      "Multiplying the two factors gives $k=(-60)\\times7.5=\\boxed{-450}$."
+    ],
+    "answer": "-450"
+  },
+  {
+    "question": "The vertices of a triangle are the points of intersection of the line $y = -x-1$, the line $x=2$, and $y = \\frac{1}{5}x+\\frac{13}{5}$. Find an equation of the circle passing through all three vertices.",
+    "steps": [
+      "Write the three given lines as $L_1=x+y+1$, $L_2=x-2$, and $L_3=-x+5y-13$, each equal to $0$.",
+      "Let $A$, $B$, and $C$ be the intersections of $L_1,L_2$, $L_2,L_3$, and $L_1,L_3$, respectively.",
+      "Solving $L_1=0$ and $L_2=0$ gives $A=(2,-3)$.",
+      "Solving $L_2=0$ and $L_3=0$ gives $B=(2,3)$.",
+      "Solving $L_1=0$ and $L_3=0$ gives $C=(-3,2)$.",
+      "The perpendicular bisector of $AB$ is $y=0$.",
+      "The perpendicular bisector of $AC$ is $x-y=0$.",
+      "The two perpendicular bisectors intersect at $(0,0)$, so this is the center of the circle.",
+      "The squared radius is $2^2+(-3)^2=13$, so the circle is $\\boxed{x^2+y^2=13}$."
+    ],
+    "answer": "x^2 + y^2 = 13"
+  },
+  {
+    "question": "A campus map uses coordinate axes $a$ and $b$. Three pedestrian routes follow the lines $4a+b=17$, $a-4b=-17$, and $3a+5b=0$. Their pairwise crossings mark the corners of a triangular plaza. Find an equation of the circle through the three corners.",
+    "steps": [
+      "Write the three given lines as $L_1=4a+b-17$, $L_2=a-4b+17$, and $L_3=3a+5b$, each equal to $0$.",
+      "Let $A$, $B$, and $C$ be the intersections of $L_1,L_2$, $L_2,L_3$, and $L_1,L_3$, respectively.",
+      "Solving $L_1=0$ and $L_2=0$ gives $A=(3,5)$.",
+      "Solving $L_2=0$ and $L_3=0$ gives $B=(-5,3)$.",
+      "Solving $L_1=0$ and $L_3=0$ gives $C=(5,-3)$.",
+      "The perpendicular bisector of $AB$ is $4a+b=0$.",
+      "The perpendicular bisector of $AC$ is $a-4b=0$.",
+      "The two perpendicular bisectors intersect at $(0,0)$, so this is the center of the circle.",
+      "The squared radius is $3^2+(5)^2=34$, so the circle is $\\boxed{a^2+b^2=34}$."
+    ],
+    "answer": "a^2 + b^2 = 34"
+  },
+  {
+    "question": "A navigation display uses a $p$-$q$ coordinate grid. Three route boundaries follow $q=0$, $p+q=\\frac{1}{2}$, and $p-q=-\\frac{1}{2}$. Their pairwise intersections determine three checkpoints. Find an equation of the circle through all three checkpoints.",
+    "steps": [
+      "Write the three given lines as $L_1=q$, $L_2=p+q-\\frac{1}{2}$, and $L_3=p-q+\\frac{1}{2}$, each equal to $0$.",
+      "Let $A$, $B$, and $C$ be the intersections of $L_1,L_2$, $L_2,L_3$, and $L_1,L_3$, respectively.",
+      "Solving $L_1=0$ and $L_2=0$ gives $A=(\\frac{1}{2},0)$.",
+      "Solving $L_2=0$ and $L_3=0$ gives $B=(0,\\frac{1}{2})$.",
+      "Solving $L_1=0$ and $L_3=0$ gives $C=(-\\frac{1}{2},0)$.",
+      "The perpendicular bisector of $AB$ is $p-q=0$.",
+      "The perpendicular bisector of $AC$ is $p=0$.",
+      "The two perpendicular bisectors intersect at $(0,0)$, so this is the center of the circle.",
+      "The squared radius is $\\frac{1}{2}^2+(0)^2=\\frac{1}{4}$, so the circle is $\\boxed{p^2+q^2=0.25}$."
+    ],
+    "answer": "p^2 + q^2 = 0.25"
+  },
+  {
+    "question": "In an engineering drawing with coordinates $u$ and $v$, three support bars lie on $21u+v=221$, $u-21v=-221$, and $10u+11v=0$. Their pairwise junctions form a triangular frame. Find an equation of the circle through the three junctions.",
+    "steps": [
+      "Write the three given lines as $L_1=21u+v-221$, $L_2=u-21v+221$, and $L_3=10u+11v$, each equal to $0$.",
+      "Let $A$, $B$, and $C$ be the intersections of $L_1,L_2$, $L_2,L_3$, and $L_1,L_3$, respectively.",
+      "Solving $L_1=0$ and $L_2=0$ gives $A=(10,11)$.",
+      "Solving $L_2=0$ and $L_3=0$ gives $B=(-11,10)$.",
+      "Solving $L_1=0$ and $L_3=0$ gives $C=(11,-10)$.",
+      "The perpendicular bisector of $AB$ is $21u+v=0$.",
+      "The perpendicular bisector of $AC$ is $u-21v=0$.",
+      "The two perpendicular bisectors intersect at $(0,0)$, so this is the center of the circle.",
+      "The squared radius is $10^2+(11)^2=221$, so the circle is $\\boxed{u^2+v^2=221}$."
+    ],
+    "answer": "u^2 + v^2 = 221"
+  },
+  {
+    "question": "A robotic arm workspace is modeled on a $c$-$d$ plane. Three motion limits follow $17c+15d=257$, $15c-17d=-257$, and $c+16d=0$. Their pairwise crossings define a triangular operating region. Find an equation of the circle through its three vertices.",
+    "steps": [
+      "Write the three given lines as $L_1=17c+15d-257$, $L_2=15c-17d+257$, and $L_3=c+16d$, each equal to $0$.",
+      "Let $A$, $B$, and $C$ be the intersections of $L_1,L_2$, $L_2,L_3$, and $L_1,L_3$, respectively.",
+      "Solving $L_1=0$ and $L_2=0$ gives $A=(1,16)$.",
+      "Solving $L_2=0$ and $L_3=0$ gives $B=(-16,1)$.",
+      "Solving $L_1=0$ and $L_3=0$ gives $C=(16,-1)$.",
+      "The perpendicular bisector of $AB$ is $17c+15d=0$.",
+      "The perpendicular bisector of $AC$ is $15c-17d=0$.",
+      "The two perpendicular bisectors intersect at $(0,0)$, so this is the center of the circle.",
+      "The squared radius is $1^2+(16)^2=257$, so the circle is $\\boxed{c^2+d^2=257}$."
+    ],
+    "answer": "c^2 + d^2 = 257"
+  },
+  {
+    "question": "On a large-scale logistics map with axes $g$ and $t$, three shipping corridors follow $t=5g-91$, $t=84$, and $5g+t=-91$. Their pairwise crossings form a triangular zone. Find an equation of the circle through the three crossings.",
+    "steps": [
+      "Write the three given lines as $L_1=-5g+t+91$, $L_2=t-84$, and $L_3=5g+t+91$, each equal to $0$.",
+      "Let $A$, $B$, and $C$ be the intersections of $L_1,L_2$, $L_2,L_3$, and $L_1,L_3$, respectively.",
+      "Solving $L_1=0$ and $L_2=0$ gives $A=(35,84)$.",
+      "Solving $L_2=0$ and $L_3=0$ gives $B=(-35,84)$.",
+      "Solving $L_1=0$ and $L_3=0$ gives $C=(0,-91)$.",
+      "The perpendicular bisector of $AB$ is $g=0$.",
+      "The perpendicular bisector of $AC$ is $g+5t=0$.",
+      "The two perpendicular bisectors intersect at $(0,0)$, so this is the center of the circle.",
+      "The squared radius is $35^2+(84)^2=8281$, so the circle is $\\boxed{g^2+t^2=8281}$."
+    ],
+    "answer": "g^2 + t^2 = 8281"
+  },
+  {
+    "question": "A stage designer works in a $q$-$r$ coordinate system. Three lighting rails follow $21q+19r=401$, $19q-21r=-401$, and $q+20r=0$. The rail crossings form a triangle. Find an equation of the circle through its three vertices.",
+    "steps": [
+      "Write the three given lines as $L_1=21q+19r-401$, $L_2=19q-21r+401$, and $L_3=q+20r$, each equal to $0$.",
+      "Let $A$, $B$, and $C$ be the intersections of $L_1,L_2$, $L_2,L_3$, and $L_1,L_3$, respectively.",
+      "Solving $L_1=0$ and $L_2=0$ gives $A=(1,20)$.",
+      "Solving $L_2=0$ and $L_3=0$ gives $B=(-20,1)$.",
+      "Solving $L_1=0$ and $L_3=0$ gives $C=(20,-1)$.",
+      "The perpendicular bisector of $AB$ is $21q+19r=0$.",
+      "The perpendicular bisector of $AC$ is $19q-21r=0$.",
+      "The two perpendicular bisectors intersect at $(0,0)$, so this is the center of the circle.",
+      "The squared radius is $1^2+(20)^2=401$, so the circle is $\\boxed{q^2+r^2=401}$."
+    ],
+    "answer": "q^2 + r^2 = 401"
+  },
+  {
+    "question": "A radar calibration display uses coordinates $v$ and $w$. Three reference lines are $v=17$, $w=17$, and $v+w=0$. Their pairwise intersections define a triangular calibration region. Find an equation of the circle through its three vertices.",
+    "steps": [
+      "Write the three given lines as $L_1=v-17$, $L_2=w-17$, and $L_3=v+w$, each equal to $0$.",
+      "Let $A$, $B$, and $C$ be the intersections of $L_1,L_2$, $L_2,L_3$, and $L_1,L_3$, respectively.",
+      "Solving $L_1=0$ and $L_2=0$ gives $A=(17,17)$.",
+      "Solving $L_2=0$ and $L_3=0$ gives $B=(-17,17)$.",
+      "Solving $L_1=0$ and $L_3=0$ gives $C=(17,-17)$.",
+      "The perpendicular bisector of $AB$ is $v=0$.",
+      "The perpendicular bisector of $AC$ is $w=0$.",
+      "The two perpendicular bisectors intersect at $(0,0)$, so this is the center of the circle.",
+      "The squared radius is $17^2+(17)^2=578$, so the circle is $\\boxed{v^2+w^2=578}$."
+    ],
+    "answer": "v^2 + w^2 = 578"
+  },
+  {
+    "question": "A circuit-board layout uses coordinates $b$ and $c$. Three traces follow $b=1$, $c=1$, and $b+c=0$. Their pairwise crossings form a triangular signal region. Find an equation of the circle through the three crossings.",
+    "steps": [
+      "Write the three given lines as $L_1=b-1$, $L_2=c-1$, and $L_3=b+c$, each equal to $0$.",
+      "Let $A$, $B$, and $C$ be the intersections of $L_1,L_2$, $L_2,L_3$, and $L_1,L_3$, respectively.",
+      "Solving $L_1=0$ and $L_2=0$ gives $A=(1,1)$.",
+      "Solving $L_2=0$ and $L_3=0$ gives $B=(-1,1)$.",
+      "Solving $L_1=0$ and $L_3=0$ gives $C=(1,-1)$.",
+      "The perpendicular bisector of $AB$ is $b=0$.",
+      "The perpendicular bisector of $AC$ is $c=0$.",
+      "The two perpendicular bisectors intersect at $(0,0)$, so this is the center of the circle.",
+      "The squared radius is $1^2+(1)^2=2$, so the circle is $\\boxed{b^2+c^2=2}$."
+    ],
+    "answer": "b^2 + c^2 = 2"
+  },
+  {
+    "question": "A botanical garden plan uses an $l$-$m$ coordinate grid. Three hedge lines are $9l+m=41$, $l-9m=-41$, and $4l+5m=0$. Their pairwise intersections mark a triangular planting bed. Find an equation of the circle through the three corners.",
+    "steps": [
+      "Write the three given lines as $L_1=9l+m-41$, $L_2=l-9m+41$, and $L_3=4l+5m$, each equal to $0$.",
+      "Let $A$, $B$, and $C$ be the intersections of $L_1,L_2$, $L_2,L_3$, and $L_1,L_3$, respectively.",
+      "Solving $L_1=0$ and $L_2=0$ gives $A=(4,5)$.",
+      "Solving $L_2=0$ and $L_3=0$ gives $B=(-5,4)$.",
+      "Solving $L_1=0$ and $L_3=0$ gives $C=(5,-4)$.",
+      "The perpendicular bisector of $AB$ is $9l+m=0$.",
+      "The perpendicular bisector of $AC$ is $l-9m=0$.",
+      "The two perpendicular bisectors intersect at $(0,0)$, so this is the center of the circle.",
+      "The squared radius is $4^2+(5)^2=41$, so the circle is $\\boxed{l^2+m^2=41}$."
+    ],
+    "answer": "l^2 + m^2 = 41"
+  },
+  {
+    "question": "The vertices of a triangle are the points of intersection of the line $y = -x-1$, the line $x=2$, and $y = \\frac{1}{5}x+\\frac{13}{5}$. Find an equation of the circle passing through all three vertices.",
+    "steps": [
+      "Write the three given lines as $L_1=x+y+1$, $L_2=x-2$, and $L_3=-x+5y-13$, each equal to $0$.",
+      "Any equation of the form $Q=\\alpha L_1L_2+\\beta L_2L_3+\\gamma L_3L_1=0$ passes through all three pairwise intersections.",
+      "Expanding gives $L_1L_2=x^{2}+xy-x-2y-2$.",
+      "Also, $L_2L_3=-x^{2}+5xy-11x-10y+26$.",
+      "Finally, $L_3L_1=-x^{2}+4xy-14x+5y^{2}-8y-13$.",
+      "For $Q$ to be a circle, its $xy$ coefficient must be $0$ and its $x^2$ and $y^2$ coefficients must be equal, giving $\\alpha+5\\beta+4\\gamma=0$ and $\\alpha-\\beta-6\\gamma=0$.",
+      "Choosing $\\gamma=3$ gives $\\alpha=13$ and $\\beta=-5$.",
+      "Thus $Q=13L_1L_2-5L_2L_3+3L_3L_1=0$.",
+      "Simplifying this equation gives $\\boxed{x^2+y^2=13}$."
+    ],
+    "answer": "x^2 + y^2 = 13"
+  },
+  {
+    "question": "A campus map uses coordinate axes $a$ and $b$. Three pedestrian routes follow the lines $4a+b=17$, $a-4b=-17$, and $3a+5b=0$. Their pairwise crossings mark the corners of a triangular plaza. Find an equation of the circle through the three corners.",
+    "steps": [
+      "Write the three given lines as $L_1=4a+b-17$, $L_2=a-4b+17$, and $L_3=3a+5b$, each equal to $0$.",
+      "Any equation of the form $Q=\\alpha L_1L_2+\\beta L_2L_3+\\gamma L_3L_1=0$ passes through all three pairwise intersections.",
+      "Expanding gives $L_1L_2=4a^{2}-15ab+51a-4b^{2}+85b-289$.",
+      "Also, $L_2L_3=3a^{2}-7ab+51a-20b^{2}+85b$.",
+      "Finally, $L_3L_1=12a^{2}+23ab-51a+5b^{2}-85b$.",
+      "For $Q$ to be a circle, its $ab$ coefficient must be $0$ and its $a^2$ and $b^2$ coefficients must be equal, giving $-15\\alpha-7\\beta+23\\gamma=0$ and $8\\alpha+23\\beta+7\\gamma=0$.",
+      "Choosing $\\gamma=1$ gives $\\alpha=2$ and $\\beta=-1$.",
+      "Thus $Q=2L_1L_2-L_2L_3+L_3L_1=0$.",
+      "Simplifying this equation gives $\\boxed{a^2+b^2=34}$."
+    ],
+    "answer": "a^2 + b^2 = 34"
+  },
+  {
+    "question": "A navigation display uses a $p$-$q$ coordinate grid. Three route boundaries follow $q=0$, $p+q=\\frac{1}{2}$, and $p-q=-\\frac{1}{2}$. Their pairwise intersections determine three checkpoints. Find an equation of the circle through all three checkpoints.",
+    "steps": [
+      "Write the three given lines as $L_1=q$, $L_2=p+q-\\frac{1}{2}$, and $L_3=p-q+\\frac{1}{2}$, each equal to $0$.",
+      "Any equation of the form $Q=\\alpha L_1L_2+\\beta L_2L_3+\\gamma L_3L_1=0$ passes through all three pairwise intersections.",
+      "Expanding gives $L_1L_2=pq+q^{2}-\\frac{q}{2}$.",
+      "Also, $L_2L_3=p^{2}-q^{2}+q-\\frac{1}{4}$.",
+      "Finally, $L_3L_1=pq-q^{2}+\\frac{q}{2}$.",
+      "For $Q$ to be a circle, its $pq$ coefficient must be $0$ and its $p^2$ and $q^2$ coefficients must be equal, giving $\\alpha+\\gamma=0$ and $-\\alpha+2\\beta+\\gamma=0$.",
+      "Choosing $\\gamma=1$ gives $\\alpha=-1$ and $\\beta=-1$.",
+      "Thus $Q=-L_1L_2-L_2L_3+L_3L_1=0$.",
+      "Simplifying this equation gives $\\boxed{p^2+q^2=0.25}$."
+    ],
+    "answer": "p^2 + q^2 = 0.25"
+  },
+  {
+    "question": "In an engineering drawing with coordinates $u$ and $v$, three support bars lie on $21u+v=221$, $u-21v=-221$, and $10u+11v=0$. Their pairwise junctions form a triangular frame. Find an equation of the circle through the three junctions.",
+    "steps": [
+      "Write the three given lines as $L_1=21u+v-221$, $L_2=u-21v+221$, and $L_3=10u+11v$, each equal to $0$.",
+      "Any equation of the form $Q=\\alpha L_1L_2+\\beta L_2L_3+\\gamma L_3L_1=0$ passes through all three pairwise intersections.",
+      "Expanding gives $L_1L_2=21u^{2}-440uv+4420u-21v^{2}+4862v-48841$.",
+      "Also, $L_2L_3=10u^{2}-199uv+2210u-231v^{2}+2431v$.",
+      "Finally, $L_3L_1=210u^{2}+241uv-2210u+11v^{2}-2431v$.",
+      "For $Q$ to be a circle, its $uv$ coefficient must be $0$ and its $u^2$ and $v^2$ coefficients must be equal, giving $-440\\alpha-199\\beta+241\\gamma=0$ and $42\\alpha+241\\beta+199\\gamma=0$.",
+      "Choosing $\\gamma=1$ gives $\\alpha=1$ and $\\beta=-1$.",
+      "Thus $Q=L_1L_2-L_2L_3+L_3L_1=0$.",
+      "Simplifying this equation gives $\\boxed{u^2+v^2=221}$."
+    ],
+    "answer": "u^2 + v^2 = 221"
+  },
+  {
+    "question": "A robotic arm workspace is modeled on a $c$-$d$ plane. Three motion limits follow $17c+15d=257$, $15c-17d=-257$, and $c+16d=0$. Their pairwise crossings define a triangular operating region. Find an equation of the circle through its three vertices.",
+    "steps": [
+      "Write the three given lines as $L_1=17c+15d-257$, $L_2=15c-17d+257$, and $L_3=c+16d$, each equal to $0$.",
+      "Any equation of the form $Q=\\alpha L_1L_2+\\beta L_2L_3+\\gamma L_3L_1=0$ passes through all three pairwise intersections.",
+      "Expanding gives $L_1L_2=255c^{2}-64cd+514c-255d^{2}+8224d-66049$.",
+      "Also, $L_2L_3=15c^{2}+223cd+257c-272d^{2}+4112d$.",
+      "Finally, $L_3L_1=17c^{2}+287cd-257c+240d^{2}-4112d$.",
+      "For $Q$ to be a circle, its $cd$ coefficient must be $0$ and its $c^2$ and $d^2$ coefficients must be equal, giving $-64\\alpha+223\\beta+287\\gamma=0$ and $510\\alpha+287\\beta-223\\gamma=0$.",
+      "Choosing $\\gamma=1$ gives $\\alpha=1$ and $\\beta=-1$.",
+      "Thus $Q=L_1L_2-L_2L_3+L_3L_1=0$.",
+      "Simplifying this equation gives $\\boxed{c^2+d^2=257}$."
+    ],
+    "answer": "c^2 + d^2 = 257"
+  },
+  {
+    "question": "On a large-scale logistics map with axes $g$ and $t$, three shipping corridors follow $t=5g-91$, $t=84$, and $5g+t=-91$. Their pairwise crossings form a triangular zone. Find an equation of the circle through the three crossings.",
+    "steps": [
+      "Write the three given lines as $L_1=-5g+t+91$, $L_2=t-84$, and $L_3=5g+t+91$, each equal to $0$.",
+      "Any equation of the form $Q=\\alpha L_1L_2+\\beta L_2L_3+\\gamma L_3L_1=0$ passes through all three pairwise intersections.",
+      "Expanding gives $L_1L_2=-5gt+420g+t^{2}+7t-7644$.",
+      "Also, $L_2L_3=5gt-420g+t^{2}+7t-7644$.",
+      "Finally, $L_3L_1=-25g^{2}+t^{2}+182t+8281$.",
+      "For $Q$ to be a circle, its $gt$ coefficient must be $0$ and its $g^2$ and $t^2$ coefficients must be equal, giving $-5\\alpha+5\\beta=0$ and $-\\alpha-\\beta-26\\gamma=0$.",
+      "Choosing $\\gamma=1$ gives $\\alpha=-13$ and $\\beta=-13$.",
+      "Thus $Q=-13L_1L_2-13L_2L_3+L_3L_1=0$.",
+      "Simplifying this equation gives $\\boxed{g^2+t^2=8281}$."
+    ],
+    "answer": "g^2 + t^2 = 8281"
+  },
+  {
+    "question": "A stage designer works in a $q$-$r$ coordinate system. Three lighting rails follow $21q+19r=401$, $19q-21r=-401$, and $q+20r=0$. The rail crossings form a triangle. Find an equation of the circle through its three vertices.",
+    "steps": [
+      "Write the three given lines as $L_1=21q+19r-401$, $L_2=19q-21r+401$, and $L_3=q+20r$, each equal to $0$.",
+      "Any equation of the form $Q=\\alpha L_1L_2+\\beta L_2L_3+\\gamma L_3L_1=0$ passes through all three pairwise intersections.",
+      "Expanding gives $L_1L_2=399q^{2}-80qr+802q-399r^{2}+16040r-160801$.",
+      "Also, $L_2L_3=19q^{2}+359qr+401q-420r^{2}+8020r$.",
+      "Finally, $L_3L_1=21q^{2}+439qr-401q+380r^{2}-8020r$.",
+      "For $Q$ to be a circle, its $qr$ coefficient must be $0$ and its $q^2$ and $r^2$ coefficients must be equal, giving $-80\\alpha+359\\beta+439\\gamma=0$ and $798\\alpha+439\\beta-359\\gamma=0$.",
+      "Choosing $\\gamma=1$ gives $\\alpha=1$ and $\\beta=-1$.",
+      "Thus $Q=L_1L_2-L_2L_3+L_3L_1=0$.",
+      "Simplifying this equation gives $\\boxed{q^2+r^2=401}$."
+    ],
+    "answer": "q^2 + r^2 = 401"
+  },
+  {
+    "question": "A radar calibration display uses coordinates $v$ and $w$. Three reference lines are $v=17$, $w=17$, and $v+w=0$. Their pairwise intersections define a triangular calibration region. Find an equation of the circle through its three vertices.",
+    "steps": [
+      "Write the three given lines as $L_1=v-17$, $L_2=w-17$, and $L_3=v+w$, each equal to $0$.",
+      "Any equation of the form $Q=\\alpha L_1L_2+\\beta L_2L_3+\\gamma L_3L_1=0$ passes through all three pairwise intersections.",
+      "Expanding gives $L_1L_2=vw-17v-17w+289$.",
+      "Also, $L_2L_3=vw-17v+w^{2}-17w$.",
+      "Finally, $L_3L_1=v^{2}+vw-17v-17w$.",
+      "For $Q$ to be a circle, its $vw$ coefficient must be $0$ and its $v^2$ and $w^2$ coefficients must be equal, giving $\\alpha+\\beta+\\gamma=0$ and $-\\beta+\\gamma=0$.",
+      "Choosing $\\gamma=1$ gives $\\alpha=-2$ and $\\beta=1$.",
+      "Thus $Q=-2L_1L_2+L_2L_3+L_3L_1=0$.",
+      "Simplifying this equation gives $\\boxed{v^2+w^2=578}$."
+    ],
+    "answer": "v^2 + w^2 = 578"
+  },
+  {
+    "question": "A circuit-board layout uses coordinates $b$ and $c$. Three traces follow $b=1$, $c=1$, and $b+c=0$. Their pairwise crossings form a triangular signal region. Find an equation of the circle through the three crossings.",
+    "steps": [
+      "Write the three given lines as $L_1=b-1$, $L_2=c-1$, and $L_3=b+c$, each equal to $0$.",
+      "Any equation of the form $Q=\\alpha L_1L_2+\\beta L_2L_3+\\gamma L_3L_1=0$ passes through all three pairwise intersections.",
+      "Expanding gives $L_1L_2=bc-b-c+1$.",
+      "Also, $L_2L_3=bc-b+c^{2}-c$.",
+      "Finally, $L_3L_1=b^{2}+bc-b-c$.",
+      "For $Q$ to be a circle, its $bc$ coefficient must be $0$ and its $b^2$ and $c^2$ coefficients must be equal, giving $\\alpha+\\beta+\\gamma=0$ and $-\\beta+\\gamma=0$.",
+      "Choosing $\\gamma=1$ gives $\\alpha=-2$ and $\\beta=1$.",
+      "Thus $Q=-2L_1L_2+L_2L_3+L_3L_1=0$.",
+      "Simplifying this equation gives $\\boxed{b^2+c^2=2}$."
+    ],
+    "answer": "b^2 + c^2 = 2"
+  },
+  {
+    "question": "A botanical garden plan uses an $l$-$m$ coordinate grid. Three hedge lines are $9l+m=41$, $l-9m=-41$, and $4l+5m=0$. Their pairwise intersections mark a triangular planting bed. Find an equation of the circle through the three corners.",
+    "steps": [
+      "Write the three given lines as $L_1=9l+m-41$, $L_2=l-9m+41$, and $L_3=4l+5m$, each equal to $0$.",
+      "Any equation of the form $Q=\\alpha L_1L_2+\\beta L_2L_3+\\gamma L_3L_1=0$ passes through all three pairwise intersections.",
+      "Expanding gives $L_1L_2=9l^{2}-80lm+328l-9m^{2}+410m-1681$.",
+      "Also, $L_2L_3=4l^{2}-31lm+164l-45m^{2}+205m$.",
+      "Finally, $L_3L_1=36l^{2}+49lm-164l+5m^{2}-205m$.",
+      "For $Q$ to be a circle, its $lm$ coefficient must be $0$ and its $l^2$ and $m^2$ coefficients must be equal, giving $-80\\alpha-31\\beta+49\\gamma=0$ and $18\\alpha+49\\beta+31\\gamma=0$.",
+      "Choosing $\\gamma=1$ gives $\\alpha=1$ and $\\beta=-1$.",
+      "Thus $Q=L_1L_2-L_2L_3+L_3L_1=0$.",
+      "Simplifying this equation gives $\\boxed{l^2+m^2=41}$."
+    ],
+    "answer": "l^2 + m^2 = 41"
+  }
+]

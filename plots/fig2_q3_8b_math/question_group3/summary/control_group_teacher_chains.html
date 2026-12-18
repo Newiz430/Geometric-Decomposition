@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Teacher Reasoning Trajectories | group_03 | chains</title>
+  <script src="../_assets/plotly.min.js"></script>
+</head>
+<body style="margin:0; background:#ffffff;">
+  
+    <div style="padding: 12px 16px; border-bottom: 1px solid #ddd; font-family: sans-serif; display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+      <label for="chain-highlight-input"><strong>Highlight Task ID:</strong></label>
+      <input id="chain-highlight-input" type="text" inputmode="numeric" placeholder="e.g. 12" style="padding:6px 8px; min-width:120px; border:1px solid #bbb; border-radius:4px;" />
+      <button id="chain-highlight-apply" type="button" style="padding:6px 12px;">Highlight</button>
+      <button id="chain-highlight-clear" type="button" style="padding:6px 12px;">Clear</button>
+      <span id="chain-highlight-status" style="color:#555;">Matches the task_id shown in hover text.</span>
+    </div>
+    <div style="padding: 10px 16px; border-bottom: 1px solid #ddd; font-family: sans-serif; display:flex; flex-direction:column; gap:6px;">
+      <div><strong>PCA explained variance:</strong> PC1=48.96%, PC2=13.17%, PC3=4.13% | cumulative=66.26% | fit points: 521</div><div><strong>Teacher first-segment pairwise angle mean (high-dim):</strong> 89.43° | valid chains: 9 | pairs: 36</div><div><strong>Teacher principal-direction pairwise angle mean (high-dim):</strong> 63.50° | valid chains: 9 | pairs: 36</div><div><strong>Teacher principal-direction mean resultant length (high-dim, length-weighted):</strong> 0.3406 | valid chains: 9</div>
+    </div>
+    
+    
+  <div id="plot" style="width:100%; height:85vh;"></div>
+  
+  <script>
+    const data = [{"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#537da6", "width": 3}, "meta": {"task_id": 20, "chain_role": "teacher", "trace_role": "segment", "segment_index": 0}, "x": [9.417136192321777, 34.55575942993164], "y": [-6.8984150886535645, 2.6704931259155273], "z": [-7.051666736602783, -0.8974436521530151]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#08306b", "width": 3}, "meta": {"task_id": 20, "chain_role": "teacher", "trace_role": "segment", "segment_index": 1}, "x": [34.55575942993164, 11.668299674987793], "y": [2.6704931259155273, 14.728474617004395], "z": [-0.8974436521530151, -1.718403935432434]}, {"type": "scatter3d", "mode": "markers", "name": "task_20_teacher", "showlegend": false, "text": ["task_id: 20<br>step_index: 0<br>step: The denominator of the rational function factors into $x^2+x-6=(x-2)(x+3)$.<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 20<br>step_index: 1<br>step: Since the numerator is always nonzero, there is a vertical asymptote whenever the denominator is $0$, which occurs for $x = 2$ and $x = -3$.<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 20<br>step_index: 2<br>step: Therefore, the graph has $\\boxed{2}$ vertical asymptotes.<br>student_accuracy: correct<br>student_prediction: (teacher-only)"], "hoverinfo": "text", "marker": {"size": 4, "color": ["#9ecae1", "#537da6", "#08306b"], "symbol": "circle", "line": {"width": 0.4, "color": "#ffffff"}}, "meta": {"task_id": 20, "chain_role": "teacher", "trace_role": "marker"}, "x": [9.417136192321777, 34.55575942993164, 11.668299674987793], "y": [-6.8984150886535645, 2.6704931259155273, 14.728474617004395], "z": [-7.051666736602783, -0.8974436521530151, -1.718403935432434]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#08306b", "width": 3}, "meta": {"task_id": 21, "chain_role": "teacher", "trace_role": "segment", "segment_index": 0}, "x": [-0.2567882239818573, 26.305252075195312], "y": [-7.122160911560059, -7.470229625701904], "z": [-5.9973835945129395, -4.795533180236816]}, {"type": "scatter3d", "mode": "markers", "name": "task_21_teacher", "showlegend": false, "text": ["task_id: 21<br>step_index: 0<br>step: One hundred twenty percent of 30 is $120\\cdot30\\cdot\\frac{1}{100}=36$, and $130\\%$ of 20 is $ 130\\cdot 20\\cdot\\frac{1}{100}=26$.<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 21<br>step_index: 1<br>step: The difference between 36 and 26 is $\\boxed{10}$.<br>student_accuracy: correct<br>student_prediction: (teacher-only)"], "hoverinfo": "text", "marker": {"size": 4, "color": ["#9ecae1", "#08306b"], "symbol": "circle", "line": {"width": 0.4, "color": "#ffffff"}}, "meta": {"task_id": 21, "chain_role": "teacher", "trace_role": "marker"}, "x": [-0.2567882239818573, 26.305252075195312], "y": [-7.122160911560059, -7.470229625701904], "z": [-5.9973835945129395, -4.795533180236816]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#85b0cd", "width": 3}, "meta": {"task_id": 22, "chain_role": "teacher", "trace_role": "segment", "segment_index": 0}, "x": [26.35826301574707, 21.662456512451172], "y": [12.05473804473877, 6.290555953979492], "z": [-4.677028656005859, -6.175334930419922]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#6c97ba", "width": 3}, "meta": {"task_id": 22, "chain_role": "teacher", "trace_role": "segment", "segment_index": 1}, "x": [21.662456512451172, 1.04584538936615], "y": [6.290555953979492, 6.927700042724609], "z": [-6.175334930419922, -5.402853012084961]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#537da6", "width": 3}, "meta": {"task_id": 22, "chain_role": "teacher", "trace_role": "segment", "segment_index": 2}, "x": [1.04584538936615, -9.184893608093262], "y": [6.927700042724609, 7.662839412689209], "z": [-5.402853012084961, -4.223330497741699]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#3a6392", "width": 3}, "meta": {"task_id": 22, "chain_role": "teacher", "trace_role": "segment", "segment_index": 3}, "x": [-9.184893608093262, -25.348491668701172], "y": [7.662839412689209, 4.2047200202941895], "z": [-4.223330497741699, -7.699904918670654]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#214a7f", "width": 3}, "meta": {"task_id": 22, "chain_role": "teacher", "trace_role": "segment", "segment_index": 4}, "x": [-25.348491668701172, 16.81559181213379], "y": [4.2047200202941895, -0.7702730298042297], "z": [-7.699904918670654, -7.090129852294922]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#08306b", "width": 3}, "meta": {"task_id": 22, "chain_role": "teacher", "trace_role": "segment", "segment_index": 5}, "x": [16.81559181213379, -17.65753746032715], "y": [-0.7702730298042297, 11.249678611755371], "z": [-7.090129852294922, -6.349833011627197]}, {"type": "scatter3d", "mode": "markers", "name": "task_22_teacher", "showlegend": false, "text": ["task_id: 22<br>step_index: 0<br>step: First, we note that $x$ must be positive, since otherwise $\\lceil x \\rceil + x$ is nonpositive.<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 22<br>step_index: 1<br>step: Next, we know that the decimal part of $x$ must be $\\dfrac{2}{7}$.<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 22<br>step_index: 2<br>step: We write $x$ as $n+\\dfrac{2}{7}$, where $n$ is the greatest integer less than $x.$<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 22<br>step_index: 3<br>step: Then, $\\lceil x \\rceil = n + 1.$<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 22<br>step_index: 4<br>step: Therefore, we can write $\\lceil x \\rceil + x$ as $n+1+n+\\dfrac{2}{7}=\\dfrac{23}{7}$.<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 22<br>step_index: 5<br>step: Solving, we get $n=1$.<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 22<br>step_index: 6<br>step: Therefore, the only value $x$ that satisfies the equation is $1+\\dfrac{2}{7}=\\boxed{\\dfrac{9}{7}}$.<br>student_accuracy: correct<br>student_prediction: (teacher-only)"], "hoverinfo": "text", "marker": {"size": 4, "color": ["#9ecae1", "#85b0cd", "#6c97ba", "#537da6", "#3a6392", "#214a7f", "#08306b"], "symbol": "circle", "line": {"width": 0.4, "color": "#ffffff"}}, "meta": {"task_id": 22, "chain_role": "teacher", "trace_role": "marker"}, "x": [26.35826301574707, 21.662456512451172, 1.04584538936615, -9.184893608093262, -25.348491668701172, 16.81559181213379, -17.65753746032715], "y": [12.05473804473877, 6.290555953979492, 6.927700042724609, 7.662839412689209, 4.2047200202941895, -0.7702730298042297, 11.249678611755371], "z": [-4.677028656005859, -6.175334930419922, -5.402853012084961, -4.223330497741699, -7.699904918670654, -7.090129852294922, -6.349833011627197]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#537da6", "width": 3}, "meta": {"task_id": 23, "chain_role": "teacher", "trace_role": "segment", "segment_index": 0}, "x": [24.006309509277344, -0.9220448732376099], "y": [-25.679981231689453, -13.310336112976074], "z": [-6.637340068817139, -6.262564659118652]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#08306b", "width": 3}, "meta": {"task_id": 23, "chain_role": "teacher", "trace_role": "segment", "segment_index": 1}, "x": [-0.9220448732376099, 5.727542877197266], "y": [-13.310336112976074, -10.3690767288208], "z": [-6.262564659118652, -5.331408500671387]}, {"type": "scatter3d", "mode": "markers", "name": "task_23_teacher", "showlegend": false, "text": ["task_id: 23<br>step_index: 0<br>step: We have $i^5 = i^4\\cdot i = 1\\cdot (i) = i$.<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 23<br>step_index: 1<br>step: We also have $i^{-25} = 1/i^{25} = 1/(i^{24}\\cdot i) = 1/[1\\cdot (i)] = 1/i = \\frac1{i}\\cdot\\frac{i}{i} = i/(-1) = -i$ and $i^{45} = (i^{44})\\cdot i= 1\\cdot i =i$, and .<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 23<br>step_index: 2<br>step: So, adding these three results gives $i^5 + i^{-25} + i^{45} = i+-i+i = \\boxed{i}$.<br>student_accuracy: correct<br>student_prediction: (teacher-only)"], "hoverinfo": "text", "marker": {"size": 4, "color": ["#9ecae1", "#537da6", "#08306b"], "symbol": "circle", "line": {"width": 0.4, "color": "#ffffff"}}, "meta": {"task_id": 23, "chain_role": "teacher", "trace_role": "marker"}, "x": [24.006309509277344, -0.9220448732376099, 5.727542877197266], "y": [-25.679981231689453, -13.310336112976074, -10.3690767288208], "z": [-6.637340068817139, -6.262564659118652, -5.331408500671387]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#08306b", "width": 3}, "meta": {"task_id": 24, "chain_role": "teacher", "trace_role": "segment", "segment_index": 0}, "x": [24.755502700805664, 16.36277198791504], "y": [-21.981708526611328, -16.74045181274414], "z": [-13.33012580871582, -12.186843872070312]}, {"type": "scatter3d", "mode": "markers", "name": "task_24_teacher", "showlegend": false, "text": ["task_id: 24<br>step_index: 0<br>step: Rewrite $4$ as $2^2$ to find $4^x=2^{2x}$.<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 24<br>step_index: 1<br>step: Since $2^8=2^{2x}$, we have $2x=8$ which implies $x=\\boxed{4}$.<br>student_accuracy: correct<br>student_prediction: (teacher-only)"], "hoverinfo": "text", "marker": {"size": 4, "color": ["#9ecae1", "#08306b"], "symbol": "circle", "line": {"width": 0.4, "color": "#ffffff"}}, "meta": {"task_id": 24, "chain_role": "teacher", "trace_role": "marker"}, "x": [24.755502700805664, 16.36277198791504], "y": [-21.981708526611328, -16.74045181274414], "z": [-13.33012580871582, -12.186843872070312]}, {"type": "scatter3d", "mode": "markers", "name": "task_25_teacher", "showlegend": false, "text": ["task_id: 25<br>step_index: 0<br>step: The common difference is $10 - 6 = 4$, so the 100th term is $6+99\\cdot 4=\\boxed{402}$.<br>student_accuracy: correct<br>student_prediction: (teacher-only)"], "hoverinfo": "text", "marker": {"size": 4, "color": ["#08306b"], "symbol": "circle", "line": {"width": 0.4, "color": "#ffffff"}}, "meta": {"task_id": 25, "chain_role": "teacher", "trace_role": "marker"}, "x": [23.638946533203125], "y": [-9.653451919555664], "z": [-4.859341144561768]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#537da6", "width": 3}, "meta": {"task_id": 26, "chain_role": "teacher", "trace_role": "segment", "segment_index": 0}, "x": [-3.999077558517456, 8.300982475280762], "y": [2.838029384613037, -0.63592928647995], "z": [-7.247588157653809, -4.698726177215576]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#08306b", "width": 3}, "meta": {"task_id": 26, "chain_role": "teacher", "trace_role": "segment", "segment_index": 1}, "x": [8.300982475280762, 10.124143600463867], "y": [-0.63592928647995, 2.659527063369751], "z": [-4.698726177215576, -4.857274532318115]}, {"type": "scatter3d", "mode": "markers", "name": "task_26_teacher", "showlegend": false, "text": ["task_id: 26<br>step_index: 0<br>step: Re-arranging, $x^2 - 5x - 14 \\le 0$.<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 26<br>step_index: 1<br>step: The left-hand quadratic factors as $x^2 - 5x - 14 = (x - 7)(x + 2) \\le 0$.<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 26<br>step_index: 2<br>step: Thus, $x-7$ and $x+2$ have opposite signs, so $-2 \\le x \\le 7$ and $\\boxed{x \\in [-2,7]}$.<br>student_accuracy: correct<br>student_prediction: (teacher-only)"], "hoverinfo": "text", "marker": {"size": 4, "color": ["#9ecae1", "#537da6", "#08306b"], "symbol": "circle", "line": {"width": 0.4, "color": "#ffffff"}}, "meta": {"task_id": 26, "chain_role": "teacher", "trace_role": "marker"}, "x": [-3.999077558517456, 8.300982475280762, 10.124143600463867], "y": [2.838029384613037, -0.63592928647995, 2.659527063369751], "z": [-7.247588157653809, -4.698726177215576, -4.857274532318115]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#6c97ba", "width": 3}, "meta": {"task_id": 27, "chain_role": "teacher", "trace_role": "segment", "segment_index": 0}, "x": [26.72587776184082, 37.6554069519043], "y": [26.895769119262695, 21.158557891845703], "z": [-0.626527726650238, 0.5486282706260681]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#3a6392", "width": 3}, "meta": {"task_id": 27, "chain_role": "teacher", "trace_role": "segment", "segment_index": 1}, "x": [37.6554069519043, -31.97445297241211], "y": [21.158557891845703, 11.852313041687012], "z": [0.5486282706260681, -5.3098225593566895]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#08306b", "width": 3}, "meta": {"task_id": 27, "chain_role": "teacher", "trace_role": "segment", "segment_index": 2}, "x": [-31.97445297241211, -35.156471252441406], "y": [11.852313041687012, 16.617795944213867], "z": [-5.3098225593566895, -4.503239154815674]}, {"type": "scatter3d", "mode": "markers", "name": "task_27_teacher", "showlegend": false, "text": ["task_id: 27<br>step_index: 0<br>step: Let $r$ be the annual interest rate.<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 27<br>step_index: 1<br>step: Then after three years, Mr.<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 27<br>step_index: 2<br>step: Madoff&#x27;s investment is $1000 \\cdot \\left( 1 + \\frac{r}{100} \\right)^3$, so \\[1000 \\cdot \\left( 1 + \\frac{r}{100} \\right)^3 = 1225.\\]<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 27<br>step_index: 3<br>step: Then \\[\\left( 1 + \\frac{r}{100} \\right)^3 = 1.225,\\]so \\[1 + \\frac{r}{100} = \\sqrt[3]{1.225} = 1.069987 \\dots,\\]which means $r = \\boxed{7}$, to the nearest integer.<br>student_accuracy: correct<br>student_prediction: (teacher-only)"], "hoverinfo": "text", "marker": {"size": 4, "color": ["#9ecae1", "#6c97ba", "#3a6392", "#08306b"], "symbol": "circle", "line": {"width": 0.4, "color": "#ffffff"}}, "meta": {"task_id": 27, "chain_role": "teacher", "trace_role": "marker"}, "x": [26.72587776184082, 37.6554069519043, -31.97445297241211, -35.156471252441406], "y": [26.895769119262695, 21.158557891845703, 11.852313041687012, 16.617795944213867], "z": [-0.626527726650238, 0.5486282706260681, -5.3098225593566895, -4.503239154815674]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#08306b", "width": 3}, "meta": {"task_id": 28, "chain_role": "teacher", "trace_role": "segment", "segment_index": 0}, "x": [24.502647399902344, -4.518808364868164], "y": [-13.468697547912598, 1.3512749671936035], "z": [-7.172660827636719, -8.379220008850098]}, {"type": "scatter3d", "mode": "markers", "name": "task_28_teacher", "showlegend": false, "text": ["task_id: 28<br>step_index: 0<br>step: There are two cases, when $5x-1=3x+2$ and when $5x-1=-(3x+2).$<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 28<br>step_index: 1<br>step: The two equations yield $x=\\frac{3}{2}$ and $x=-\\frac{1}{8},$ respectively, of which $x=\\boxed{-\\frac{1}{8}}$ is the smaller solution.<br>student_accuracy: correct<br>student_prediction: (teacher-only)"], "hoverinfo": "text", "marker": {"size": 4, "color": ["#9ecae1", "#08306b"], "symbol": "circle", "line": {"width": 0.4, "color": "#ffffff"}}, "meta": {"task_id": 28, "chain_role": "teacher", "trace_role": "marker"}, "x": [24.502647399902344, -4.518808364868164], "y": [-13.468697547912598, 1.3512749671936035], "z": [-7.172660827636719, -8.379220008850098]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#78a4c4", "width": 3}, "meta": {"task_id": 29, "chain_role": "teacher", "trace_role": "segment", "segment_index": 0}, "x": [-41.058868408203125, 0.5741440653800964], "y": [-8.385445594787598, -2.275918483734131], "z": [-13.683147430419922, -9.62391185760498]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#537da6", "width": 3}, "meta": {"task_id": 29, "chain_role": "teacher", "trace_role": "segment", "segment_index": 1}, "x": [0.5741440653800964, 23.163183212280273], "y": [-2.275918483734131, 23.447166442871094], "z": [-9.62391185760498, -2.2887089252471924]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#2e5688", "width": 3}, "meta": {"task_id": 29, "chain_role": "teacher", "trace_role": "segment", "segment_index": 2}, "x": [23.163183212280273, -29.718799591064453], "y": [23.447166442871094, -1.0040899515151978], "z": [-2.2887089252471924, -12.986761093139648]}, {"type": "scatter3d", "mode": "lines", "hoverinfo": "skip", "showlegend": false, "line": {"color": "#08306b", "width": 3}, "meta": {"task_id": 29, "chain_role": "teacher", "trace_role": "segment", "segment_index": 3}, "x": [-29.718799591064453, -14.93425464630127], "y": [-1.0040899515151978, 15.338800430297852], "z": [-12.986761093139648, -6.6649274826049805]}, {"type": "scatter3d", "mode": "markers", "name": "task_29_teacher", "showlegend": false, "text": ["task_id: 29<br>step_index: 0<br>step: \\[h(x)=f(g(x))=7(x-1)+5=7x-2.\\]<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 29<br>step_index: 1<br>step: Let&#x27;s replace $h(x)$ with $y$ for simplicity, so \\[y=7x-2.\\]<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 29<br>step_index: 2<br>step: In order to invert $h(x)$ we may solve this equation for $x$.<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 29<br>step_index: 3<br>step: That gives \\[y+2=7x\\]or  \\[x=\\frac{y+2}{7}.\\]<br>student_accuracy: correct<br>student_prediction: (teacher-only)", "task_id: 29<br>step_index: 4<br>step: Writing this in terms of $x$ gives the inverse function of $h$ as  \\[h^{-1}(x)=\\boxed{\\frac{x+2}{7}}.\\]<br>student_accuracy: correct<br>student_prediction: (teacher-only)"], "hoverinfo": "text", "marker": {"size": 4, "color": ["#9ecae1", "#78a4c4", "#537da6", "#2e5688", "#08306b"], "symbol": "circle", "line": {"width": 0.4, "color": "#ffffff"}}, "meta": {"task_id": 29, "chain_role": "teacher", "trace_role": "marker"}, "x": [-41.058868408203125, 0.5741440653800964, 23.163183212280273, -29.718799591064453, -14.93425464630127], "y": [-8.385445594787598, -2.275918483734131, 23.447166442871094, -1.0040899515151978, 15.338800430297852], "z": [-13.683147430419922, -9.62391185760498, -2.2887089252471924, -12.986761093139648, -6.6649274826049805]}];
+    const layout = {"title": {"text": "Teacher Reasoning Trajectories | group_03 | chains"}, "template": "plotly_white", "scene": {"xaxis": {"showgrid": true, "gridcolor": "#e8e8e8", "zeroline": false, "title": ""}, "yaxis": {"showgrid": true, "gridcolor": "#e8e8e8", "zeroline": false, "title": ""}, "zaxis": {"showgrid": true, "gridcolor": "#e8e8e8", "zeroline": false, "title": ""}}, "margin": {"l": 0, "r": 0, "t": 60, "b": 0}, "legend": {"orientation": "h"}, "hovermode": "closest"};
+    const plotDiv = document.getElementById('plot');
+    Plotly.newPlot(plotDiv, data, layout, {responsive: true, displaylogo: false});
+    
+    const highlightInput = document.getElementById('chain-highlight-input');
+    const highlightApply = document.getElementById('chain-highlight-apply');
+    const highlightClear = document.getElementById('chain-highlight-clear');
+    const highlightStatus = document.getElementById('chain-highlight-status');
+    const baseTraceStyles = plotDiv.data.map((trace) => ({
+      opacity: trace.opacity == null ? 1.0 : trace.opacity,
+      lineWidth: trace.line && trace.line.width != null ? trace.line.width : null,
+      markerSize: trace.marker && trace.marker.size != null ? trace.marker.size : null,
+    }));
+
+    function parseHighlightTarget(rawValue) {
+      const text = String(rawValue || '').trim();
+      if (!text) {
+        return null;
+      }
+      const parsed = Number.parseInt(text, 10);
+      return Number.isFinite(parsed) ? parsed : null;
+    }
+
+    function traceMatchesTarget(trace, target) {
+      if (!trace.meta || target === null) {
+        return false;
+      }
+      return Number(trace.meta.task_id) === target;
+    }
+
+    function restoreHighlight() {
+      plotDiv.data.forEach((trace, traceIndex) => {
+        const base = baseTraceStyles[traceIndex];
+        const update = {opacity: base.opacity};
+        if (trace.line && base.lineWidth != null) {
+          update['line.width'] = base.lineWidth;
+        }
+        if (trace.marker && base.markerSize != null) {
+          update['marker.size'] = base.markerSize;
+        }
+        Plotly.restyle(plotDiv, update, [traceIndex]);
+      });
+      if (highlightStatus) {
+        highlightStatus.textContent = 'Matches the task_id shown in hover text.';
+      }
+    }
+
+    function applyHighlight() {
+      const target = parseHighlightTarget(highlightInput ? highlightInput.value : '');
+      if (target === null) {
+        restoreHighlight();
+        return;
+      }
+      let matched = 0;
+      plotDiv.data.forEach((trace, traceIndex) => {
+        const base = baseTraceStyles[traceIndex];
+        const isMatch = traceMatchesTarget(trace, target);
+        if (isMatch) {
+          matched += 1;
+        }
+        const update = {opacity: isMatch ? base.opacity : 0.10};
+        if (trace.line && base.lineWidth != null) {
+          update['line.width'] = isMatch ? Math.max(base.lineWidth, 5) : Math.max(base.lineWidth * 0.6, 1);
+        }
+        if (trace.marker && base.markerSize != null) {
+          update['marker.size'] = isMatch ? base.markerSize + 2 : base.markerSize;
+        }
+        Plotly.restyle(plotDiv, update, [traceIndex]);
+      });
+      if (highlightStatus) {
+        highlightStatus.textContent = matched > 0
+          ? `Highlighted task ID ${target}.`
+          : `No chain found for task ID ${target}.`;
+      }
+    }
+
+    if (highlightApply) {
+      highlightApply.addEventListener('click', applyHighlight);
+    }
+    if (highlightClear) {
+      highlightClear.addEventListener('click', function() {
+        if (highlightInput) {
+          highlightInput.value = '';
+        }
+        restoreHighlight();
+      });
+    }
+    if (highlightInput) {
+      highlightInput.addEventListener('keydown', function(event) {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          applyHighlight();
+        }
+      });
+    }
+    
+    
+  </script>
+</body>
+</html>
